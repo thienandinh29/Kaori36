@@ -52,6 +52,10 @@ pointer here.
   one of them in the same change.
 - **Scope creep is the main risk (21 Nov 2026).** The contest's any-subject engine kept pulling work away from English. The owner
   froze it. **Rule:** build only on the English app; if a task seems to need frozen code, stop and ask.
+- **A mocked browser test cannot see the web proxy (28 Nov 2026).** The "báo lỗi" delete passed its Playwright test (the API is mocked) but returned 404 through the
+  real proxy: `app/api/backend/[...path]/route.ts` checks its general path allow-list before its DELETE list, and the new path was only in the second.
+  **Rule:** for every new route the browser calls, add the path to the proxy's allow-list (and its DELETE list for a DELETE) and check it once through the real proxy
+  (`curl` with an `Origin` header), not only with a mocked test.
 - **Load less context (20 Nov 2026).** Loading `MAP.md` every session cost context for little gain; it is now read on demand.
 
 ## Environment (cloud sessions)

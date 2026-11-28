@@ -30,6 +30,15 @@ class PracticeIn(BaseModel):
     previous_id: str | None = Field(default=None, max_length=64)  # a try to repeat
 
 
+class ReportIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    target: str = Field(max_length=20)  # hint, ai_point or transcript (checked in code)
+    kind: str = Field(max_length=20)
+    ref: dict[str, Any] = Field(default_factory=dict)
+    said: str | None = Field(default=None, max_length=4000)  # a transcript report only
+    note: str | None = Field(default=None, max_length=300)
+
+
 class FeedbackIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     consent: str = Field(min_length=1, max_length=40)  # the notice's version (step 5.3b)
@@ -123,6 +132,24 @@ def create_router(service: SpeakingTests) -> APIRouter:
         sitting_id: str, learner_id: str = LEARNER, session: str | None = SESSION
     ) -> Response:
         service.delete(learner_id, sitting_id, session)
+        return Response(status_code=204)
+
+    @router.post("/speaking/answers/{answer_id}/reports", status_code=201)
+    def report(
+        answer_id: str,
+        body: ReportIn,
+        learner_id: str = LEARNER,
+        session: str | None = SESSION,
+    ) -> dict[str, Any]:
+        return service.report(
+            learner_id, answer_id, body.target, body.kind, body.ref, body.said, body.note, session
+        )
+
+    @router.delete("/speaking/reports/{report_id}", status_code=204)
+    def unreport(
+        report_id: str, learner_id: str = LEARNER, session: str | None = SESSION
+    ) -> Response:
+        service.unreport(learner_id, report_id, session)
         return Response(status_code=204)
 
     @router.get("/speaking/answers/{answer_id}/feedback")

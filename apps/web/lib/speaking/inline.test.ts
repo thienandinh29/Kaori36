@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Feedback, Language, TimedWord } from "./exam";
-import { buildMarks, pieces, quoteRange, wordRange } from "./inline";
+import {
+  activeWord,
+  buildMarks,
+  pieces,
+  quoteRange,
+  wordRange,
+} from "./inline";
 
 /** "My sister have two cat and I talk to talk to God": one word every half second. */
 const WORDS: TimedWord[] = "My sister have two cat and I talk to talk to God"
@@ -215,5 +221,69 @@ describe("the sentence with its marks", () => {
     ]);
     expect(pieces(WORDS, [])).toHaveLength(WORDS.length);
     expect(pieces([], [])).toEqual([]);
+  });
+});
+
+describe("fillers in the sentence", () => {
+  const SAID: TimedWord[] = "Um I live uh in a city"
+    .split(" ")
+    .map((word, i) => ({
+      word,
+      start: i * 0.5,
+      end: i * 0.5 + 0.4,
+    }));
+
+  it("marks um and uh neutrally, with nothing to put in their place", () => {
+    const marks = buildMarks(SAID, null, null);
+    expect(marks.map((m) => [m.from, m.kind, m.replacement, m.source])).toEqual(
+      [
+        [0, "filler", null, "filler"],
+        [3, "filler", null, "filler"],
+      ],
+    );
+  });
+
+  it("gives way to a hint on the same word", () => {
+    const marks = buildMarks(
+      SAID,
+      language({ hints: [hint("uh", "in", 1.5, 1.9)] }),
+      null,
+    );
+    expect(marks.map((m) => [m.from, m.source])).toEqual([
+      [0, "filler"],
+      [3, "tool"],
+    ]);
+  });
+
+  it("is case-blind and does not take words that merely contain a filler", () => {
+    const words = ["UM,", "umbrella", "her", "Uh."].map((word, i) => ({
+      word,
+      start: i,
+      end: i + 0.5,
+    }));
+    expect(buildMarks(words, null, null).map((m) => m.from)).toEqual([0, 3]);
+  });
+});
+
+describe("the word that follows the audio", () => {
+  it("is the last word that has started, lit through a short gap and dark in a pause", () => {
+    expect(activeWord(WORDS, null)).toBeNull();
+    expect(activeWord(WORDS, 0.2)).toBe(0);
+    expect(activeWord(WORDS, 1.25)).toBe(2); // 'have' starts at 1.0
+    expect(activeWord(WORDS, 0.45)).toBe(0); // the gap before the next word
+    expect(activeWord(WORDS, 0.95)).toBe(1); // 'sister' started at 0.5, ended 0.9
+    // after the last word ends there is a half second of grace, then nothing
+    const last = WORDS[WORDS.length - 1]!;
+    expect(activeWord(WORDS, last.end + 0.3)).toBe(WORDS.length - 1);
+    expect(activeWord(WORDS, last.end + 2)).toBeNull();
+    expect(activeWord([], 1)).toBeNull();
+    expect(activeWord(WORDS, -3)).toBeNull();
+  });
+
+  it("keeps each word's place in the pieces so the page can light the right one", () => {
+    const out = pieces(WORDS, []);
+    expect(out.map((p) => (p.type === "word" ? p.index : -1))).toEqual(
+      WORDS.map((_, i) => i),
+    );
   });
 });

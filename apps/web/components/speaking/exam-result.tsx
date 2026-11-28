@@ -22,6 +22,7 @@ import { CriteriaPanel } from "./criteria-panel";
 import { makeExaminer } from "./examiner";
 import { InlineText } from "./inline-text";
 import { PauseStrip } from "./pause-strip";
+import { ReportButton, ReportProvider } from "./report-button";
 import { TrendTable } from "./trend-table";
 
 const t = vi.english.speakingTest;
@@ -123,7 +124,16 @@ function LanguageBlock({
                 >
                   {t.hintPlay}
                 </button>
-              )}
+              )}{" "}
+              <ReportButton
+                target="hint"
+                what={{
+                  text: h.text,
+                  suggestion: h.suggestion,
+                  start_s: h.start_s,
+                  end_s: h.end_s,
+                }}
+              />
             </li>
           ))}
         </ul>
@@ -166,6 +176,37 @@ export function AnswerView({
     () => buildMarks(answer.words, answer.language, feedback),
     [answer.words, answer.language, feedback],
   );
+  // the word being spoken lights up in the sentence while the recording plays (step 5.9)
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    const el = audio.current;
+    if (!el) return;
+    let frame = 0;
+    const tick = () => {
+      setNow(el.currentTime);
+      frame = window.requestAnimationFrame(tick);
+    };
+    const start = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(tick);
+    };
+    const stop = () => {
+      window.cancelAnimationFrame(frame);
+      setNow(el.currentTime > 0 && !el.ended ? el.currentTime : null);
+    };
+    const seek = () => setNow(el.currentTime);
+    el.addEventListener("play", start);
+    el.addEventListener("pause", stop);
+    el.addEventListener("ended", stop);
+    el.addEventListener("seeked", seek);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      el.removeEventListener("play", start);
+      el.removeEventListener("pause", stop);
+      el.removeEventListener("ended", stop);
+      el.removeEventListener("seeked", seek);
+    };
+  }, [answer.audio]);
   const play = (from: number, to: number) => {
     const el = audio.current;
     if (!el) return;
@@ -177,7 +218,7 @@ export function AnswerView({
     );
   };
   return (
-    <>
+    <ReportProvider answerId={answer.id} initial={answer.reports}>
       {answer.audio ? (
         <audio ref={audio} controls preload="none" src={url} />
       ) : (
@@ -190,11 +231,15 @@ export function AnswerView({
             <InlineText
               words={answer.words}
               marks={marks}
+              now={now}
               onPlay={answer.audio ? play : undefined}
             />
           ) : (
             <p lang="en">{answer.text}</p>
           )}
+          <p>
+            <ReportButton target="transcript" what={{}} />
+          </p>
         </div>
       )}
       {answer.measures && (
@@ -245,7 +290,7 @@ export function AnswerView({
           .map((p) => ` · ${p}`)
           .join("")}
       </p>
-    </>
+    </ReportProvider>
   );
 }
 

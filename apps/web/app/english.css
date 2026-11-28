@@ -2837,3 +2837,46 @@ li.is-flash {
     background: transparent;
   }
 }
+
+/* Step 5.9: fillers, the word that follows the audio, and the report form. */
+.nt-mark-filler {
+  background: rgba(60, 130, 200, 0.16);
+  border-radius: 4px;
+  padding: 0 3px;
+}
+.nt-now {
+  background: rgba(240, 190, 60, 0.45);
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px rgba(240, 190, 60, 0.45);
+}
+.nt-report {
+  display: inline;
+}
+.nt-report-link {
+  font: inherit;
+  font-size: 0.8rem;
+  background: none;
+  border: 0;
+  padding: 0 2px;
+  color: inherit;
+  opacity: 0.65;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.nt-report-form {
+  display: block;
+  margin: 6px 0;
+  padding: 8px 10px;
+  border: 1px solid var(--nt-line, #e5ded3);
+  border-radius: 8px;
+}
+.nt-report-form label {
+  display: block;
+  margin: 2px 0;
+}
+.nt-report-form textarea,
+.nt-report-form input[type="text"] {
+  width: 100%;
+  font: inherit;
+  margin: 4px 0;
+}

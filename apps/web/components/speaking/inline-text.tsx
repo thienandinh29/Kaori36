@@ -1,6 +1,6 @@
 "use client";
 import type { TimedWord } from "@/lib/speaking/exam";
-import { pieces, type Mark } from "@/lib/speaking/inline";
+import { activeWord, pieces, type Mark } from "@/lib/speaking/inline";
 import { vi } from "@/messages/vi";
 
 const t = vi.english.speakingTest;
@@ -11,14 +11,18 @@ const t = vi.english.speakingTest;
 export function InlineText({
   words,
   marks,
+  now,
   onPlay,
 }: {
   words: readonly TimedWord[];
   marks: readonly Mark[];
+  /** Where the recording is playing, in seconds: that word lights up. */
+  now?: number | null;
   /** Plays the recording between two moments; absent when the audio is gone. */
   onPlay?: (from: number, to: number) => void;
 }) {
   const out = pieces(words, marks);
+  const lit = activeWord(words, now ?? null);
   return (
     <>
       <p lang="en" className="nt-inline" data-testid="inline-text">
@@ -28,7 +32,9 @@ export function InlineText({
             return (
               <span key={i}>
                 {gap}
-                {p.text}
+                <span className={lit === p.index ? "nt-now" : undefined}>
+                  {p.text}
+                </span>
               </span>
             );
           const m = p.mark;
@@ -49,7 +55,8 @@ export function InlineText({
             ) : (
               p.text
             );
-          const cls = `nt-mark nt-mark-${m.kind}`;
+          const on = lit !== null && lit >= m.from && lit <= m.to;
+          const cls = `nt-mark nt-mark-${m.kind}${on ? " nt-now" : ""}`;
           return (
             <span key={i}>
               {gap}

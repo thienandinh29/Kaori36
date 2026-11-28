@@ -7,6 +7,7 @@ import {
   examSpeed,
   ms,
   parseFeedback,
+  parseReports,
   parseOverview,
   parseResult,
   parseSitting,
@@ -574,5 +575,45 @@ describe("the model's feedback on an answer (step 5.3b)", () => {
     expect(() =>
       parseFeedback({ ...done, points: [{ kind: "issue" }] }),
     ).toThrow();
+  });
+});
+
+describe("the reports on an answer (step 5.9)", () => {
+  it("reads each report with its target, kind and reference, and none as an empty list", () => {
+    const r = parseReports([
+      {
+        id: "r1",
+        target: "hint",
+        kind: "not_an_error",
+        ref: { text: "have", suggestion: "has", start_s: 1, end_s: 1.4 },
+        said: null,
+        note: "fine in speech",
+      },
+      {
+        id: "r2",
+        target: "transcript",
+        kind: "misheard",
+        ref: {},
+        said: "I go there to lift myself up",
+        note: null,
+      },
+    ]);
+    expect(r.map((x) => [x.id, x.target, x.kind])).toEqual([
+      ["r1", "hint", "not_an_error"],
+      ["r2", "transcript", "misheard"],
+    ]);
+    expect(r[1]?.said).toBe("I go there to lift myself up");
+    expect(parseReports(undefined)).toEqual([]);
+    expect(parseReports(null)).toEqual([]);
+  });
+
+  it("refuses a target or a kind it does not know", () => {
+    const base = { id: "r", ref: {}, said: null, note: null };
+    expect(() =>
+      parseReports([{ ...base, target: "band", kind: "other" }]),
+    ).toThrow(DataError);
+    expect(() =>
+      parseReports([{ ...base, target: "hint", kind: "rude" }]),
+    ).toThrow(DataError);
   });
 });

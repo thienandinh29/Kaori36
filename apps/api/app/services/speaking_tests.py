@@ -24,6 +24,7 @@ from app.pronunciation.quality import check
 from app.services.backend import learner_uuid
 from app.services.recordings import RETENTION
 from app.speaking import criteria
+from app.speaking import reports as reporting
 from app.speaking.feedback import CONSENT as FEEDBACK_CONSENT
 from app.speaking.feedback import MAX_TRIES as FEEDBACK_TRIES
 from app.speaking.feedback import part_of
@@ -552,6 +553,7 @@ class SpeakingTests:
             )
         answered = sum(1 for x in out if x["answer"] is not None)
         self._attach_feedback(learner, [x["answer"] for x in out if x["answer"] is not None])
+        self._attach_reports([x["answer"] for x in out if x["answer"] is not None])
         content = self._content(loaded)
         part = question.part
         words = {2: loaded.test.part2.words, 3: loaded.test.part3.words}.get(part, ())
@@ -605,6 +607,7 @@ class SpeakingTests:
                 }
             )
         self._attach_feedback(learner, [i["answer"] for i in items if i["answer"]])
+        self._attach_reports([i["answer"] for i in items if i["answer"]])
         return {
             "id": sitting_id,
             "test_id": loaded.test.id,
@@ -658,6 +661,49 @@ class SpeakingTests:
                 ),
                 "consent": FEEDBACK_CONSENT,
             }
+
+    def _attach_reports(self, answers: list[dict[str, Any]]) -> None:
+        """The reports the learner made on each answer (step 5.9), for the page's report buttons."""
+        if not answers:
+            return
+        with self.pool().connection() as conn:
+            found = reporting.for_answers(conn, [UUID(a["id"]) for a in answers])
+        for a in answers:
+            a["reports"] = found.get(a["id"], [])
+
+    def report(
+        self,
+        learner_id: str,
+        answer_id: str,
+        target: str,
+        kind: str,
+        ref: dict[str, Any],
+        said: str | None,
+        note: str | None,
+        session: str | None = None,
+    ) -> dict[str, Any]:
+        """Report that a hint, an AI point or the transcript of one's own answer is wrong."""
+        learner = self._owner(learner_id, session)
+        answer = _uuid(answer_id, "câu trả lời")
+        with self.pool().connection() as conn:
+            row = conn.execute(
+                "select 1 from speaking_answers a join speaking_tests t on t.id=a.sitting_id "
+                "where a.id=%s and t.learner_id=%s",
+                (answer, learner),
+            ).fetchone()
+            if row is None:
+                raise HTTPException(404, "Không tìm thấy câu trả lời.")
+            try:
+                made = reporting.save(conn, answer, learner, target, kind, ref, said, note)
+            except reporting.BadReport as exc:
+                raise HTTPException(422, str(exc)) from None
+        return {"id": str(made)}
+
+    def unreport(self, learner_id: str, report_id: str, session: str | None = None) -> None:
+        learner = self._owner(learner_id, session)
+        with self.pool().connection() as conn:
+            if not reporting.remove(conn, _uuid(report_id, "báo lỗi"), learner):
+                raise HTTPException(404, "Không tìm thấy báo lỗi.")
 
     def feedback_state(
         self, learner_id: str, answer_id: str, session: str | None = None

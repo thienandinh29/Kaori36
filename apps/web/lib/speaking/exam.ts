@@ -184,6 +184,19 @@ export interface Feedback {
   consent: string;
 }
 
+/** Step 5.9: "báo lỗi": the learner's report that a hint, an AI point or the transcript is wrong. */
+export type ReportTarget = "hint" | "ai_point" | "transcript";
+export type ReportKind =
+  "not_an_error" | "misheard" | "wrong_suggestion" | "invented" | "other";
+export interface Report {
+  id: string;
+  target: ReportTarget;
+  kind: ReportKind;
+  ref: Record<string, unknown>;
+  said: string | null;
+  note: string | null;
+}
+
 export interface Answered {
   id: string;
   seconds: number;
@@ -197,6 +210,7 @@ export interface Answered {
   measures: Measures | null;
   language: Language | null;
   feedback: Feedback | null;
+  reports: Report[];
 }
 export interface Result {
   id: string;
@@ -531,6 +545,34 @@ export function parseFeedback(value: unknown): Feedback | null {
   };
 }
 
+const TARGETS: readonly ReportTarget[] = ["hint", "ai_point", "transcript"];
+const REPORT_KINDS: readonly ReportKind[] = [
+  "not_an_error",
+  "misheard",
+  "wrong_suggestion",
+  "invented",
+  "other",
+];
+
+export function parseReports(value: unknown): Report[] {
+  if (value === null || value === undefined) return [];
+  return list(value).map((x) => {
+    const r = record(x);
+    const target = string(r.target) as ReportTarget;
+    const kind = string(r.kind) as ReportKind;
+    if (!TARGETS.includes(target) || !REPORT_KINDS.includes(kind))
+      throw new DataError("contract");
+    return {
+      id: string(r.id),
+      target,
+      kind,
+      ref: record(r.ref),
+      said: maybe(r.said),
+      note: maybe(r.note),
+    };
+  });
+}
+
 export function parseAnswered(value: unknown): Answered {
   const a = record(value);
   const answer: Answered = {
@@ -544,6 +586,7 @@ export function parseAnswered(value: unknown): Answered {
     measures: parseMeasures(a.measures),
     language: parseLanguage(a.language),
     feedback: parseFeedback(a.feedback),
+    reports: parseReports(a.reports),
     words: list(a.words).map((w) => {
       const x = record(w);
       return { word: string(x.word), start: num(x.start), end: num(x.end) };

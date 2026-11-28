@@ -5,6 +5,7 @@ import { useLearner } from "@/components/english/use-learner";
 import { englishClient } from "@/lib/english/client";
 import type { Feedback } from "@/lib/speaking/exam";
 import { vi } from "@/messages/vi";
+import { ReportButton } from "./report-button";
 
 const t = vi.english.speakingFeedback;
 const POLL_MS = 2000;
@@ -99,7 +100,8 @@ export function FeedbackBlock({
                   <span className="en-muted small">{t.better}: </span>
                   <span lang="en">{p.better}</span>
                 </>
-              )}
+              )}{" "}
+              <ReportButton target="ai_point" what={{ quote: p.quote }} />
             </li>
           ))}
         </ul>

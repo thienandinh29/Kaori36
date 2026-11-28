@@ -73,6 +73,8 @@ import {
   parseSitting,
   type Feedback,
   type MicCheck,
+  type ReportKind,
+  type ReportTarget,
   type Overview,
   type Result as SpeakingResult,
   type Sitting,
@@ -916,6 +918,31 @@ export function englishClient(fetcher: Fetch = (...a) => fetch(...a)) {
     async speakingTrend(learnerId: string): Promise<Trend> {
       const q = new URLSearchParams({ learner_id: learnerId });
       return parseTrend(await request(`speaking/trend?${q}`));
+    },
+    /** Step 5.9: report that a hint, an AI point or the transcript is wrong. */
+    async reportSpeaking(
+      learnerId: string,
+      answerId: string,
+      body: {
+        target: ReportTarget;
+        kind: ReportKind;
+        ref: Record<string, unknown>;
+        said: string | null;
+        note: string | null;
+      },
+    ): Promise<string> {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      const made = await post(
+        `speaking/answers/${encodeURIComponent(answerId)}/reports?${q}`,
+        body,
+      );
+      return string(record(made).id);
+    },
+    async unreportSpeaking(learnerId: string, reportId: string): Promise<void> {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      await request(`speaking/reports/${encodeURIComponent(reportId)}?${q}`, {
+        method: "DELETE",
+      });
     },
     speakingAudioUrl(learnerId: string, answerId: string): string {
       const q = new URLSearchParams({ learner_id: learnerId });

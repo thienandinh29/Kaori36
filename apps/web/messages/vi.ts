@@ -1428,7 +1428,7 @@ export const vi = {
         "Nói lặp là ngập ngừng, không phải lỗi ngữ pháp, nên chỉ được đếm ở đây.",
       repeatsCount: (n: number) => `${n} lần`,
       inlineLegend:
-        "Chữ gạch đỏ: gợi ý bỏ hoặc sửa · chữ xanh: gợi ý thay · nét đứt: đuôi -s/-ed có thể thiếu · nét chấm: nói lặp, không phải lỗi. Chỉ là gợi ý, có thể sai; chạm vào để nghe lại.",
+        "Chữ gạch đỏ: gợi ý bỏ hoặc sửa · chữ xanh: gợi ý thay · nét đứt: đuôi -s/-ed có thể thiếu · nét chấm: nói lặp · nền xanh nhạt: từ đệm (um, uh). Từ đệm và nói lặp được đếm, không phải lỗi. Chỉ là gợi ý, có thể sai; chạm vào để nghe lại.",
       pauseTitle: "Bạn nói và ngắt ở đâu",
       pauseLegend:
         "Đoạn đậm: lúc bạn nói. Khoảng trống: chỗ ngắt (viền cam: trong mệnh đề, xám: giữa hai mệnh đề, đỏ: từ 2 giây). Chỉ vẽ lại các số bên trên, không phải điểm; chạm vào để nghe từ chỗ đó.",
@@ -1439,6 +1439,24 @@ export const vi = {
       pauseLongTag: "từ 2 giây trở lên",
       improve: "Luyện lại câu này",
       improving: "Đang mở…",
+      report: "báo lỗi",
+      reportDone: (kind: string) => `Đã báo: ${kind}`,
+      reportUndo: "bỏ báo",
+      reportSend: "Gửi",
+      reportSending: "Đang gửi…",
+      reportNote: "Ghi chú ngắn (không bắt buộc)",
+      reportSaid:
+        "Bạn thực sự đã nói gì? Gõ từng từ (không bắt buộc, giúp đo máy chép sai bao nhiêu)",
+      reportThanks:
+        "Cảm ơn. Báo lỗi giúp chúng tôi biết gợi ý nào hay sai; chỉ là ý kiến của bạn, không phải kết luận.",
+      reportKinds: {
+        not_an_error: "Không phải lỗi",
+        misheard: "Máy chép sai",
+        wrong_suggestion: "Gợi ý sai",
+        invented: "AI bịa chi tiết",
+        other: "Khác",
+      } as Record<string, string>,
+      reportTranscript: "Máy chép sai chỗ nào đó",
       criteriaTitle: "Bốn tiêu chí IELTS",
       criteriaNote:
         "Không có điểm hay band ở đây: mỗi số có đơn vị riêng, không có màu tốt hay xấu. Điểm thật của bạn do người chấm cho (bảng dưới).",
