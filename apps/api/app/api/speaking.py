@@ -108,6 +108,10 @@ def create_router(service: SpeakingTests) -> APIRouter:
     ) -> dict[str, Any]:
         return service.finish(learner_id, sitting_id, session)
 
+    @router.get("/speaking/trend")
+    def trend(learner_id: str = LEARNER, session: str | None = SESSION) -> dict[str, Any]:
+        return service.trend(learner_id, session)
+
     @router.get("/speaking/tests/{sitting_id}")
     def result(
         sitting_id: str, learner_id: str = LEARNER, session: str | None = SESSION

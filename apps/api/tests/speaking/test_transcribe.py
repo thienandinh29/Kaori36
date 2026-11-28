@@ -255,6 +255,9 @@ def test_measures_are_made_with_the_transcript_and_shown_with_a_pooled_summary( 
     assert m["share_of_time"] == pytest.approx(0.03, abs=0.01)  # 1.1 s of the 40 s asked
     assert m["pauses"]["count"] == 0 and m["longest_run"]["words"] == 4
     assert not {"band", "score", "grade", "level"} & set(m)
+    # for the pause strip (step 5.7): the speech stretches of the recording, and no pause here
+    assert len(m["timeline"]) == 1 and m["pause_marks"] == []
+    assert 0 < m["timeline"][0][0] < m["timeline"][0][1] <= m["recording_seconds"]
     summary = out["summary"]
     assert summary["answers"] >= 2 and summary["words"] >= 8 and summary["fillers"] >= 2
 

@@ -76,6 +76,33 @@ def pauses(frames: Sequence[bool], minimum: float = PAUSE_SECONDS) -> list[Pause
     return out
 
 
+MAX_TIMELINE = 300  # stretches kept per answer (a 2-minute answer has far fewer)
+MAX_MARKS = 100
+
+
+def speech_runs(frames: Sequence[bool], merge_below: float = PAUSE_SECONDS) -> list[list[float]]:
+    """The stretches of speech, [start, end] in seconds. A gap shorter than a pause is not a gap, so
+    the stretches are separated exactly where `pauses` finds a pause."""
+    runs: list[list[float]] = []
+    start = None
+    gap = 0
+    for i, speech in enumerate(frames):
+        if speech:
+            if start is None:
+                start = i
+            elif gap * FRAME_SECONDS >= merge_below:
+                runs.append([round(start * FRAME_SECONDS, 2), round((i - gap) * FRAME_SECONDS, 2)])
+                start = i
+            gap = 0
+        elif start is not None:
+            gap += 1
+    if start is not None:
+        runs.append(
+            [round(start * FRAME_SECONDS, 2), round((len(frames) - gap) * FRAME_SECONDS, 2)]
+        )
+    return runs[:MAX_TIMELINE]
+
+
 def clean(word: str) -> str:
     return _EDGE_PUNCTUATION.sub("", word).strip().lower()
 
@@ -125,6 +152,7 @@ def measure(
             "longest_run": {"words": 0, "seconds": 0.0},
             "asked_seconds": asked_seconds,
             "share_of_time": None,
+            "pause_marks": [],
         }  # fmt: skip
     span = words[-1].end - words[0].start
     placed: list[tuple[Pause, int]] = []
@@ -165,6 +193,15 @@ def measure(
         "longest_run": {"words": run[0], "seconds": round(run[1], 2)},
         "asked_seconds": asked_seconds,
         "share_of_time": None if not asked_seconds else round(min(span / asked_seconds, 9.99), 2),
+        "pause_marks": [
+            {
+                "start": p.start,
+                "end": p.end,
+                "kind": "between" if i in boundaries else "inside",
+                "long": p.seconds >= LONG_PAUSE_SECONDS,
+            }
+            for p, i in placed[:MAX_MARKS]
+        ],
     }
 
 

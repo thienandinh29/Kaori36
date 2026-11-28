@@ -63,6 +63,7 @@ import {
   type Practice,
   type StartedTry,
 } from "@/lib/speaking/practice";
+import { parseTrend, type Trend } from "@/lib/speaking/criteria";
 import {
   parseAnswerSaved,
   parseMicCheck,
@@ -910,6 +911,11 @@ export function englishClient(fetcher: Fetch = (...a) => fetch(...a)) {
       );
       if (f === null) throw new DataError("contract");
       return f;
+    },
+    /** Step 5.8: the criteria numbers of the last finished tests and the rater's own criterion bands. */
+    async speakingTrend(learnerId: string): Promise<Trend> {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      return parseTrend(await request(`speaking/trend?${q}`));
     },
     speakingAudioUrl(learnerId: string, answerId: string): string {
       const q = new URLSearchParams({ learner_id: learnerId });

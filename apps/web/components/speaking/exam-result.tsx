@@ -1,21 +1,28 @@
 "use client";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Problem } from "@/components/english/problem";
 import { useLearner } from "@/components/english/use-learner";
 import { englishClient } from "@/lib/english/client";
-import type {
-  Answered,
-  Language,
-  Measures,
-  Part,
-  Result,
-  Summary,
+import {
+  CONSENT,
+  type Answered,
+  type Language,
+  type Measures,
+  type Part,
+  type Result,
+  type Summary,
 } from "@/lib/speaking/exam";
 import { vi } from "@/messages/vi";
+import type { Trend } from "@/lib/speaking/criteria";
+import { buildMarks } from "@/lib/speaking/inline";
 import { FeedbackBlock } from "./answer-feedback";
+import { CriteriaPanel } from "./criteria-panel";
 import { makeExaminer } from "./examiner";
+import { InlineText } from "./inline-text";
+import { PauseStrip } from "./pause-strip";
+import { TrendTable } from "./trend-table";
 
 const t = vi.english.speakingTest;
 
@@ -140,8 +147,25 @@ function LanguageBlock({
 }
 
 /** One answer: its recording, transcript, numbers and checks, with the audio the hints can play. */
-export function AnswerView({ answer, url }: { answer: Answered; url: string }) {
+export function AnswerView({
+  answer,
+  url,
+  onImprove,
+  improving,
+}: {
+  answer: Answered;
+  url: string;
+  /** Starts guided practice on this very question (a finished test only). */
+  onImprove?: () => void;
+  improving?: boolean;
+}) {
   const audio = useRef<HTMLAudioElement | null>(null);
+  // the AI points, once they exist, also go into the sentence (step 5.7)
+  const [feedback, setFeedback] = useState(answer.feedback);
+  const marks = useMemo(
+    () => buildMarks(answer.words, answer.language, feedback),
+    [answer.words, answer.language, feedback],
+  );
   const play = (from: number, to: number) => {
     const el = audio.current;
     if (!el) return;
@@ -162,8 +186,22 @@ export function AnswerView({ answer, url }: { answer: Answered; url: string }) {
       {answer.transcript === "done" && (
         <div className="nt-exam-transcript">
           <p className="en-muted small">{t.transcript}</p>
-          <p lang="en">{answer.text}</p>
+          {answer.words.length > 0 ? (
+            <InlineText
+              words={answer.words}
+              marks={marks}
+              onPlay={answer.audio ? play : undefined}
+            />
+          ) : (
+            <p lang="en">{answer.text}</p>
+          )}
         </div>
+      )}
+      {answer.measures && (
+        <PauseStrip
+          measures={answer.measures}
+          onPlay={answer.audio ? play : undefined}
+        />
       )}
       {answer.measures && <MeasuresLine m={answer.measures} />}
       {answer.language && (
@@ -174,13 +212,30 @@ export function AnswerView({ answer, url }: { answer: Answered; url: string }) {
       )}
       {answer.feedback &&
         (answer.feedback.status !== "none" || answer.feedback.can_ask) && (
-          <FeedbackBlock answerId={answer.id} initial={answer.feedback} />
+          <FeedbackBlock
+            answerId={answer.id}
+            initial={answer.feedback}
+            onChange={setFeedback}
+          />
         )}
       {answer.transcript === "waiting" && (
         <p className="en-muted small">{t.transcribing}</p>
       )}
       {answer.transcript === "failed" && (
         <p className="en-muted small">{t.transcriptFailed}</p>
+      )}
+      {onImprove && (
+        <p>
+          <button
+            type="button"
+            className="en-button small secondary"
+            disabled={improving}
+            data-testid="improve-answer"
+            onClick={onImprove}
+          >
+            {improving ? t.improving : t.improve}
+          </button>
+        </p>
       )}
       <p className="en-muted small">
         {t.seconds(answer.seconds)}
@@ -242,6 +297,9 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
   const [result, setResult] = useState<Result | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [playing, setPlaying] = useState(false);
+  const [improving, setImproving] = useState<string | null>(null);
+  const [trend, setTrend] = useState<Trend | null>(null);
+  const [flash, setFlash] = useState<string | null>(null);
   const stop = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -254,6 +312,18 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
     return () => {
       live = false;
       stop.current?.abort();
+    };
+  }, [learner, sittingId]);
+
+  useEffect(() => {
+    if (!learner) return;
+    let live = true;
+    englishClient()
+      .speakingTrend(learner)
+      .then((r) => live && setTrend(r))
+      .catch(() => undefined); // the trend is extra: the result stands without it
+    return () => {
+      live = false;
     };
   }, [learner, sittingId]);
 
@@ -280,6 +350,31 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
     setPlaying(false);
   }
 
+  async function improve(questionId: string) {
+    setImproving(questionId);
+    try {
+      const made = await client.startSpeakingPractice(learner!, {
+        testId: result!.test_id,
+        questionId,
+        consent: CONSENT,
+        keep: result!.keep,
+        previousId: null,
+      });
+      router.push(`/noi/luyen/${made.id}`);
+    } catch (e) {
+      setError(e);
+      setImproving(null);
+    }
+  }
+
+  function goTo(answerId: string) {
+    document
+      .getElementById(`answer-${answerId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setFlash(answerId);
+    window.setTimeout(() => setFlash(null), 1800);
+  }
+
   async function remove() {
     if (!window.confirm(t.confirmDelete)) return;
     try {
@@ -303,6 +398,14 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
       </p>
       <p className="en-muted">{t.resultIntro}</p>
       {result.summary && <SummaryBlock s={result.summary} />}
+      {result.criteria && result.criteria.answers > 0 && (
+        <CriteriaPanel
+          criteria={result.criteria}
+          onGo={goTo}
+          onPractice={(id) => void improve(id)}
+          busy={improving !== null}
+        />
+      )}
       {result.questions.some((q) => q.answer?.transcript === "done") && (
         <p className="en-muted small">{t.transcriptNote}</p>
       )}
@@ -348,7 +451,14 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
             {result.questions
               .filter((q) => q.part === part)
               .map((q) => (
-                <li key={q.id} data-testid="exam-answer">
+                <li
+                  key={q.id}
+                  id={q.answer ? `answer-${q.answer.id}` : undefined}
+                  className={
+                    q.answer && flash === q.answer.id ? "is-flash" : undefined
+                  }
+                  data-testid="exam-answer"
+                >
                   <p lang="en">{q.text}</p>
                   {q.answer === null ? (
                     <p className="en-muted">{t.notAnswered}</p>
@@ -356,6 +466,8 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
                     <AnswerView
                       answer={q.answer}
                       url={client.speakingAudioUrl(learner, q.answer.id)}
+                      onImprove={() => void improve(q.id)}
+                      improving={improving === q.id}
                     />
                   )}
                 </li>
@@ -363,6 +475,7 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
           </ol>
         </div>
       ))}
+      {trend && <TrendTable trend={trend} currentId={result.id} />}
       <div className="nt-actions">
         <button
           type="button"

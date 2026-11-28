@@ -16,7 +16,14 @@ from psycopg.types.json import Jsonb
 
 from app.speaking.clauses import clause_boundaries
 from app.speaking.language import LanguageStep
-from app.speaking.measures import FRAME_SECONDS, Word, measure, pauses, speech_frames
+from app.speaking.measures import (
+    FRAME_SECONDS,
+    Word,
+    measure,
+    pauses,
+    speech_frames,
+    speech_runs,
+)
 
 Transcribe = Callable[[bytes], dict[str, Any]]
 
@@ -82,7 +89,9 @@ def measures_of(
     words = [Word(w["word"], w["start"], w["end"]) for w in transcript.get("words", [])]
     frames = speech_frames(audio)
     boundaries = clause_boundaries([w.text for w in words], nlp or (lambda text: []))
-    return measure(words, pauses(frames), boundaries, len(frames) * FRAME_SECONDS)
+    out = measure(words, pauses(frames), boundaries, len(frames) * FRAME_SECONDS)
+    out["timeline"] = speech_runs(frames)  # for the pause strip (step 5.7)
+    return out
 
 
 MAX_ATTEMPTS = 3

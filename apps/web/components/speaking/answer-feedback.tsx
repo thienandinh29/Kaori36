@@ -15,9 +15,12 @@ const POLL_LIMIT = 60; // two minutes
 export function FeedbackBlock({
   answerId,
   initial,
+  onChange,
 }: {
   answerId: string;
   initial: Feedback;
+  /** Called with the feedback whenever it changes (the sentence above also shows the points). */
+  onChange?: (feedback: Feedback) => void;
 }) {
   const { learner } = useLearner();
   const [fb, setFb] = useState<Feedback>(initial);
@@ -26,6 +29,10 @@ export function FeedbackBlock({
   const [sending, setSending] = useState(false);
   const [late, setLate] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    onChange?.(fb);
+  }, [fb, onChange]);
 
   const pending = fb.status === "queued" || fb.status === "working";
   useEffect(() => {

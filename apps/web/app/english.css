@@ -2694,3 +2694,146 @@ details[data-testid="all-issues"] > summary {
   cursor: pointer;
   padding: 6px 0;
 }
+
+/* Step 5.7: the transcript with the hints in it, and the pause strip. Suggestions only, never a score. */
+.nt-inline {
+  line-height: 1.9;
+}
+.nt-mark {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 1px;
+  text-align: inherit;
+}
+button.nt-mark {
+  cursor: pointer;
+}
+.nt-mark del {
+  color: #b4384c;
+  background: rgba(220, 80, 100, 0.14);
+  text-decoration-thickness: 2px;
+}
+.nt-mark ins {
+  color: #1f6fb0;
+  background: rgba(60, 130, 200, 0.14);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nt-mark-ending {
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+.nt-mark-ending small {
+  color: #1f6fb0;
+}
+.nt-mark-repeat {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  opacity: 0.72;
+}
+.nt-pause {
+  margin: 6px 0;
+}
+.nt-pause-svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+.nt-pause-svg.is-playable {
+  cursor: pointer;
+}
+.nt-pause-base {
+  fill: var(--nt-line, #e5ded3);
+}
+.nt-pause-speech {
+  fill: #55585f;
+}
+.nt-pause-mark {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.nt-pause-inside {
+  stroke: #e69a1c;
+}
+.nt-pause-between {
+  stroke: #8a8d94;
+}
+.nt-pause-long {
+  stroke: #d6384c;
+}
+
+/* Step 5.8: the four criteria as plain numbers. No colour says good or bad. */
+.nt-criteria {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--nt-line, #e5ded3);
+  border-radius: 10px;
+}
+.nt-criteria-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.nt-criteria-tabs button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--nt-line, #e5ded3);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.nt-criteria-tabs button[aria-selected="true"] {
+  background: var(--nt-ink, #2b2d33);
+  color: #fff;
+}
+.nt-criteria dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 8px 0;
+}
+.nt-criteria dt {
+  color: inherit;
+}
+.nt-criteria dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.nt-criteria details {
+  margin: 6px 0;
+}
+.nt-criteria details li {
+  margin: 4px 0;
+}
+.nt-trend {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.nt-trend th,
+.nt-trend td {
+  padding: 4px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--nt-line, #e5ded3);
+}
+.nt-trend th:first-child,
+.nt-trend td:first-child {
+  text-align: left;
+}
+li.is-flash {
+  animation: nt-flash 1.6s ease-out;
+}
+@keyframes nt-flash {
+  from {
+    background: rgba(240, 190, 60, 0.35);
+  }
+  to {
+    background: transparent;
+  }
+}

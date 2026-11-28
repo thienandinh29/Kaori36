@@ -19,6 +19,7 @@ from app.speaking.measures import (
     place,
     pooled,
     speech_frames,
+    speech_runs,
 )
 
 FRAME_S = 0.03
@@ -174,3 +175,38 @@ def test_fillers_are_transparent(nlp) -> None:  # type: ignore[no-untyped-def]
 def test_clause_boundaries_are_safe_on_tiny_input(nlp) -> None:  # type: ignore[no-untyped-def]
     assert clause_boundaries([], nlp) == set() and clause_boundaries(["Yes."], nlp) == set()
     assert clause_boundaries(["Um,", "yes"], lambda text: []) == {0}  # no parser: only fillers
+
+
+def test_pause_marks_say_where_each_pause_fell_and_how_long_it_was() -> None:
+    found = [Pause(0.4, 1.0), Pause(1.8, 3.9), Pause(4.8, 5.6)]
+    m = measure(WORDS, found, {0, 5}, recording_seconds=8.0)
+    assert m["pause_marks"] == [
+        {"start": 0.4, "end": 1.0, "kind": "between", "long": False},
+        {"start": 1.8, "end": 3.9, "kind": "inside", "long": True},
+        {"start": 4.8, "end": 5.6, "kind": "between", "long": False},
+    ]
+    assert measure([], [], set(), 3.0)["pause_marks"] == []  # nothing said, nothing marked
+
+
+def frames_of(pattern: str) -> list[bool]:
+    """'#' is a speech frame, '.' a silent one."""
+    return [c == "#" for c in pattern]
+
+
+def test_the_timeline_is_the_speech_with_short_gaps_closed_and_long_gaps_open() -> None:
+    gap = "." * 20  # 0.6 s: a pause
+    short = "." * 5  # 0.15 s: breathing between words, not a pause
+    runs = speech_runs(frames_of("..." + "#" * 10 + short + "#" * 10 + gap + "#" * 10 + "..."))
+    assert len(runs) == 2
+    assert runs[0][0] == pytest.approx(0.09) and runs[0][1] == pytest.approx(0.09 + 25 * FRAME_S)
+    assert runs[1][0] == pytest.approx(0.09 + 45 * FRAME_S)
+    assert runs[1][1] == pytest.approx(0.09 + 55 * FRAME_S)
+    # the gaps between the stretches are exactly the pauses `pauses` finds
+    found = pauses(frames_of("..." + "#" * 10 + short + "#" * 10 + gap + "#" * 10 + "..."))
+    assert len(found) == 1 and found[0].start == pytest.approx(runs[0][1], abs=0.02)
+    assert found[0].end == pytest.approx(runs[1][0], abs=0.02)
+
+
+def test_the_timeline_of_silence_or_nothing_is_empty() -> None:
+    assert speech_runs([]) == [] and speech_runs(frames_of("." * 40)) == []
+    assert speech_runs(frames_of("#" * 5)) == [[0.0, pytest.approx(0.15)]]
