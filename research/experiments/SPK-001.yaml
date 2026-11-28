@@ -51,9 +51,19 @@ features:
 models:
   - single_measure: speech rate alone; answer length alone (the baselines)
   - ready_made_comparison: >-
-      saugataroy/ielts-speaking-scorer (Apache-2.0 card; weakly supervised on about 150 mock recordings of unknown
-      origin, per the owner's research; added 27 Nov) run on the eval split, its band compared with the human CEFR
-      scores by rank correlation. A comparison only, never shown to a learner
+      saugataroy/ielts-speaking-scorer v0.2.0 (card read 28 Nov 2026), run as it is on the eval split, its band compared with the
+      human CEFR scores by rank correlation (the scales differ, so no absolute error). A comparison only, never shown to a learner,
+      never fine-tuned here. What its own card says: Apache-2.0 for code and weights "to the extent of contributors' rights", but the
+      IELTS source datasets "have unverified licensing information" and the licence "does not resolve their permissions"; the training
+      recordings are YouTube mock tests whose band is the one claimed in the video title, with transcripts by Whisper and criterion targets
+      inferred by a frozen teacher model from public feedback and titles ("weak labels, not independently verified examiner criterion
+      scores"); the only test is 43 fresh recordings (overall MAE 0.87 band, within 1 band 74%, signed bias +0.41, i.e. generous; the
+      four criteria are not checked against independent human scores; the text heads overfit; pronunciation uses features derived from the
+      transcript, not the voice). It needs the audio and a Python 3.12 environment with PyTorch (the heavy parts are a 0.8B text encoder
+      and an embedding model: probably too much for the owner's 4 GB Docker VM, not measured), so where it runs depends on the corpus
+      licence question (b). Not fine-tuned, because its labels are weak, its data permissions are unresolved, and the corpus licence
+      question (a) is open; SPK-001's own model stays a small one on code-made measures. A result below our measures is a negative result
+      to keep in the report.
   - ordinal_regression: on the measures
   - gradient_boosting: on the measures
   - text_model: a small model on the transcript, only if the above fall short of the bar
