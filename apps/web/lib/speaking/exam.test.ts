@@ -7,6 +7,7 @@ import {
   examSpeed,
   ms,
   parseFeedback,
+  parseReports,
   parseOverview,
   parseResult,
   parseSitting,
@@ -200,7 +201,7 @@ describe("decoders", () => {
     });
     expect(o.practices[0]?.tries).toBe(2);
     expect(o.max_tries).toBe(3);
-    const r = parseResult({
+    const raw = {
       id: "s1",
       test_id: "t01",
       title: "Home",
@@ -227,7 +228,33 @@ describe("decoders", () => {
           },
         },
       ],
+    };
+    const r = parseResult(raw);
+    expect(r.raterReviews).toEqual([]); // a result without reviews
+    const reviewed = parseResult({
+      ...raw,
+      rater_reviews: [
+        {
+          rater: "Cô Lan",
+          bands: { fc: 7, lr: 6, gra: 6, p: 7 },
+          overall: 6.5,
+          comment: null,
+          segments: [
+            { answer_id: "a1", quote: "I goes", comment: "chia động từ" },
+          ],
+          at: "2026-12-03T09:00:00+00:00",
+        },
+      ],
     });
+    expect(reviewed.raterReviews[0]).toMatchObject({
+      rater: "Cô Lan",
+      overall: 6.5,
+      comment: null,
+      segments: [{ answerId: "a1", quote: "I goes" }],
+    });
+    expect(() =>
+      parseResult({ ...raw, rater_reviews: [{ rater: "x" }] }),
+    ).toThrow(DataError);
     expect(r.questions[1]?.answer?.problems).toEqual(["too_quiet"]);
     expect(r.questions[1]?.answer?.text).toBe("Um, I goes");
     // a "done" transcript without text, or text while waiting, is refused
@@ -574,5 +601,45 @@ describe("the model's feedback on an answer (step 5.3b)", () => {
     expect(() =>
       parseFeedback({ ...done, points: [{ kind: "issue" }] }),
     ).toThrow();
+  });
+});
+
+describe("the reports on an answer (step 5.9)", () => {
+  it("reads each report with its target, kind and reference, and none as an empty list", () => {
+    const r = parseReports([
+      {
+        id: "r1",
+        target: "hint",
+        kind: "not_an_error",
+        ref: { text: "have", suggestion: "has", start_s: 1, end_s: 1.4 },
+        said: null,
+        note: "fine in speech",
+      },
+      {
+        id: "r2",
+        target: "transcript",
+        kind: "misheard",
+        ref: {},
+        said: "I go there to lift myself up",
+        note: null,
+      },
+    ]);
+    expect(r.map((x) => [x.id, x.target, x.kind])).toEqual([
+      ["r1", "hint", "not_an_error"],
+      ["r2", "transcript", "misheard"],
+    ]);
+    expect(r[1]?.said).toBe("I go there to lift myself up");
+    expect(parseReports(undefined)).toEqual([]);
+    expect(parseReports(null)).toEqual([]);
+  });
+
+  it("refuses a target or a kind it does not know", () => {
+    const base = { id: "r", ref: {}, said: null, note: null };
+    expect(() =>
+      parseReports([{ ...base, target: "band", kind: "other" }]),
+    ).toThrow(DataError);
+    expect(() =>
+      parseReports([{ ...base, target: "hint", kind: "rude" }]),
+    ).toThrow(DataError);
   });
 });

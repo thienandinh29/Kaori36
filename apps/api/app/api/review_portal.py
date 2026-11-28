@@ -45,4 +45,17 @@ def create_router(portal: ReviewPortal) -> APIRouter:
             headers={"Cache-Control": "no-store"},
         )
 
+    @router.get("/review/batches/{batch_id}/items/{content_id}/answers/{answer_id}/audio")
+    def answer_audio(
+        batch_id: BatchId,
+        content_id: Annotated[str, Path(max_length=36)],
+        answer_id: Annotated[str, Path(max_length=36)],
+        token: Token = None,
+    ) -> Response:
+        return Response(
+            portal.answer_audio(token, batch_id, content_id, answer_id),
+            media_type="audio/wav",
+            headers={"Cache-Control": "no-store"},
+        )
+
     return router

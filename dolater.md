@@ -137,6 +137,7 @@ contact, payment or thanks) and tick the jobs you want from that person. Add the
 - [ ] **Phase 3.5b:** fine-tuning the recogniser on a GPU notebook. Only worth it if the reviewer's labels show the
   frozen model is the limit (it needs GPU time, and replaces the pinned model).
 - [ ] **Phase 5, Speaking:** the recognition model; the transcript consent wording; accounts for testers.
+- [ ] **Speaking 5.10, built 28 Nov:** a trained rater to mark a kept mock test. The commands: `python -m app.validation.cli add-reviewer --name ... --role ielts_rater --consented`, then `make-batch --content speaking_test --name ... --learner YOUR_ID`, then `issue-token --reviewer ID` (send the link privately; keep the test with the "giữ bản ghi" choice first). After they mark it: read it on the result page, then `python -m app.progress.cli from-rater --learner YOUR_ID --sitting ID` (needs their overall band). Ask the rater to trust the audio over the machine transcript.
 - [ ] **Speaking 5.4a, built 27 Nov:** edit the five draft examiner tests (`data/speaking/tests/`), then take two
   full tests on `/noi/thi` and say whether the timing and the cut-offs feel like the exam. When a rater bands a mock, record
   the four criterion bands too: `--criteria fc=..,lr=..,gra=..,p=..` (`specs/validation/step-v4.md`, T6).

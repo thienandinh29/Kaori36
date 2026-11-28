@@ -844,3 +844,189 @@ test("the trend shows past tests as numbers and the rater's own bands apart (ste
   await expect(rated).toContainText("6.0");
   await expect(trend).toContainText("không tính ra");
 });
+
+test("report a hint and the transcript as wrong, see fillers marked, and the word that follows the audio (step 5.9)", async ({
+  page,
+}) => {
+  const id = "cccccccc-cccc-4ccc-8ccc-ccccccccccc1";
+  const answer = "cccccccc-cccc-4ccc-8ccc-ccccccccccc2";
+  const text = "Um my sister have two cat and I live here";
+  const words = text.split(" ").map((word, i) => ({
+    word,
+    start: i * 0.5,
+    end: i * 0.5 + 0.4,
+  }));
+  // a short silent recording, so there is an audio element to play
+  const wav = (() => {
+    const rate = 16000;
+    const data = Buffer.alloc(rate * 2);
+    const h = Buffer.alloc(44);
+    h.write("RIFF", 0);
+    h.writeUInt32LE(36 + data.length, 4);
+    h.write("WAVEfmt ", 8);
+    h.writeUInt32LE(16, 16);
+    h.writeUInt16LE(1, 20);
+    h.writeUInt16LE(1, 22);
+    h.writeUInt32LE(rate, 24);
+    h.writeUInt32LE(rate * 2, 28);
+    h.writeUInt16LE(2, 32);
+    h.writeUInt16LE(16, 34);
+    h.write("data", 36);
+    h.writeUInt32LE(data.length, 40);
+    return Buffer.concat([h, data]);
+  })();
+  const hint = {
+    kind: "grammar",
+    text: "have",
+    suggestion: "has",
+    message_en: "Use has.",
+    start_s: 1.5,
+    end_s: 1.9,
+  };
+  const language = {
+    skipped: null,
+    guard: {
+      templates: [],
+      template_words: 0,
+      repeated_words: 0,
+      repeated_sentences: [],
+      prompt_overlap: null,
+      off_topic: false,
+    },
+    vocabulary: {
+      words: 9,
+      mtld: null,
+      beyond_b1_share: null,
+      unknown_share: null,
+      repeated: [],
+    },
+    repeats: [],
+    hints: [hint],
+  };
+  await asLearner(page, LEARNER);
+  await page.route(`**/api/backend/speaking/tests/${id}?*`, (route) =>
+    route.fulfill({
+      json: {
+        id,
+        test_id: "t01",
+        title: "Home",
+        keep: false,
+        started_at: "2026-12-04T09:00:00+00:00",
+        finished_at: "2026-12-04T09:14:00+00:00",
+        cue_card: {
+          task: "Describe.",
+          points: ["a", "b", "c"],
+          explain: "why.",
+        },
+        part3_theme: "travel",
+        questions: [
+          {
+            id: "p1-1-1",
+            part: 1,
+            text: "Do you live in a house?",
+            answer: {
+              id: answer,
+              seconds: 5,
+              problems: [],
+              audio: true,
+              delete_after: "2026-12-05T09:00:00+00:00",
+              transcript: "done",
+              text,
+              words,
+              measures: null,
+              language,
+              feedback: null,
+              reports: [],
+            },
+          },
+        ],
+        summary: null,
+      },
+    }),
+  );
+  await page.route(
+    `**/api/backend/speaking/answers/${answer}/audio?*`,
+    (route) => route.fulfill({ body: wav, contentType: "audio/wav" }),
+  );
+  const posted: unknown[] = [];
+  let deleted = 0;
+  await page.route(
+    `**/api/backend/speaking/answers/${answer}/reports?*`,
+    async (route) => {
+      posted.push(route.request().postDataJSON());
+      await route.fulfill({
+        status: 201,
+        json: { id: `rep-${posted.length}` },
+      });
+    },
+  );
+  await page.route("**/api/backend/speaking/reports/*", async (route) => {
+    deleted += 1;
+    await route.fulfill({ status: 204, body: "" });
+  });
+  await page.goto(`/noi/thi/${id}`);
+  const inline = page.getByTestId("inline-text");
+  // a filler is marked neutrally, never struck
+  await expect(inline.locator(".nt-mark-filler")).toContainText("Um");
+  await expect(inline.locator("del")).toHaveCount(1); // only the grammar hint is struck
+  // the word that follows the audio: at 1.25 s the third word ("sister" started at 1.0? no: index 2)
+  await page.evaluate(() => {
+    const audio = document.querySelector("audio")!;
+    Object.defineProperty(audio, "currentTime", {
+      value: 1.05,
+      configurable: true,
+    });
+    audio.dispatchEvent(new Event("seeked"));
+  });
+  await expect(inline.locator(".nt-now")).toHaveText("sister");
+  await page.evaluate(() => {
+    const audio = document.querySelector("audio")!;
+    Object.defineProperty(audio, "currentTime", {
+      value: 1.6,
+      configurable: true,
+    });
+    audio.dispatchEvent(new Event("seeked"));
+  });
+  // 'have' is inside the struck hint: the whole mark lights up
+  await expect(inline.locator(".nt-now").first()).toContainText("have");
+  // report the hint as not an error
+  await page.getByTestId("report-hint").click();
+  await page.getByTestId("report-form").getByLabel("Không phải lỗi").check();
+  await page
+    .getByTestId("report-form")
+    .getByPlaceholder("Ghi chú ngắn")
+    .fill("fine in speech");
+  await page
+    .getByTestId("report-form")
+    .getByRole("button", { name: "Gửi" })
+    .click();
+  await expect(page.getByTestId("reported")).toContainText(
+    "Đã báo: Không phải lỗi",
+  );
+  expect(posted[0]).toMatchObject({
+    target: "hint",
+    kind: "not_an_error",
+    ref: { text: "have", suggestion: "has", start_s: 1.5, end_s: 1.9 },
+    note: "fine in speech",
+  });
+  // taking it back
+  await page.getByRole("button", { name: "bỏ báo" }).click();
+  await expect(page.getByTestId("reported")).toHaveCount(0);
+  expect(deleted).toBe(1);
+  // report the transcript with what was really said
+  await page.getByTestId("report-transcript").click();
+  await page
+    .getByTestId("report-form")
+    .locator("textarea")
+    .fill("Um my sister has two cats and I live here");
+  await page
+    .getByTestId("report-form")
+    .getByRole("button", { name: "Gửi" })
+    .click();
+  await expect(page.getByTestId("reported")).toBeVisible();
+  expect(posted[1]).toMatchObject({
+    target: "transcript",
+    kind: "misheard",
+    said: "Um my sister has two cats and I live here",
+  });
+});

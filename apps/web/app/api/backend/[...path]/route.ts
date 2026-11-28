@@ -19,15 +19,16 @@ const allowedEnglish = new RegExp(
     `reading/own-tests|reading/own-tests/summary|reading/own-tests/${UUID}|reading/own-tests/${UUID}/confirm|reading/own-tests/${UUID}/words|` +
     `listening/texts|listening/texts/${SLUG}|listening/passages|listening/passages/${SLUG}|listening/passages/${SLUG}/audio/[0-9]{1,3}|listening/passages/${SLUG}/submit|listening/items/${SLUG}/audio|listening/items/${SLUG}/answer|` +
     `shadowing/texts|shadowing/texts/${SLUG}|vocab/say|vocab/say/status|vocab/say/focus|` +
-    `testers/redeem|testers/me|testers/research-consent|speaking/practice|speaking/practice/${UUID}|speaking/tests|speaking/tests/${UUID}|speaking/tests/${UUID}/answers|speaking/tests/${UUID}/finish|speaking/answers/${UUID}/audio|speaking/answers/${UUID}/feedback|speaking/trend|speaking/mic-check|` +
+    `testers/redeem|testers/me|testers/research-consent|speaking/practice|speaking/practice/${UUID}|speaking/tests|speaking/tests/${UUID}|speaking/tests/${UUID}/answers|speaking/tests/${UUID}/finish|speaking/answers/${UUID}/audio|speaking/answers/${UUID}/feedback|speaking/answers/${UUID}/reports|speaking/reports/${UUID}|speaking/trend|speaking/mic-check|` +
     `review/me|review/batches/${UUID}/next|review/batches/${UUID}/items/${SLUG}|` +
-    `review/batches/${UUID}/items/${UUID}:[0-9]{1,3}|review/batches/${UUID}/items/${UUID}:[0-9]{1,3}/audio)$`,
+    `review/batches/${UUID}/items/${UUID}:[0-9]{1,3}|review/batches/${UUID}/items/${UUID}:[0-9]{1,3}/audio|` +
+    `review/batches/${UUID}/items/${UUID}/answers/${UUID}/audio)$`,
 );
 // The only paths a learner may DELETE: their own essay (specs/writing/step-2.1.md), phrase,
 // recording, a Reading test they pasted (specs/listening-reading/step-4.3d.md) and a Speaking
 // test they sat (specs/speaking/step-5.4a.md).
 const deletable = new RegExp(
-  `^(essays|phrases|recordings|reading/own-tests|speaking/tests)/${UUID}$`,
+  `^(essays|phrases|recordings|reading/own-tests|speaking/tests|speaking/reports)/${UUID}$`,
 );
 const forwardedParams = [
   "learner_id",

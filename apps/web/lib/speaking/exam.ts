@@ -184,6 +184,19 @@ export interface Feedback {
   consent: string;
 }
 
+/** Step 5.9: "báo lỗi": the learner's report that a hint, an AI point or the transcript is wrong. */
+export type ReportTarget = "hint" | "ai_point" | "transcript";
+export type ReportKind =
+  "not_an_error" | "misheard" | "wrong_suggestion" | "invented" | "other";
+export interface Report {
+  id: string;
+  target: ReportTarget;
+  kind: ReportKind;
+  ref: Record<string, unknown>;
+  said: string | null;
+  note: string | null;
+}
+
 export interface Answered {
   id: string;
   seconds: number;
@@ -197,6 +210,16 @@ export interface Answered {
   measures: Measures | null;
   language: Language | null;
   feedback: Feedback | null;
+  reports: Report[];
+}
+/** A rater's marks of this test (step 5.10): the rater's own numbers, never computed here. */
+export interface RaterReview {
+  rater: string;
+  bands: Record<string, number>;
+  overall: number | null;
+  comment: string | null;
+  segments: { answerId: string; quote: string; comment: string }[];
+  at: string;
 }
 export interface Result {
   id: string;
@@ -216,6 +239,8 @@ export interface Result {
   summary: Summary | null;
   /** Step 5.8: the four criteria as plain numbers; null for a result without it. */
   criteria: Criteria | null;
+  /** Step 5.10: what a rater wrote about this test (empty until one has). */
+  raterReviews: RaterReview[];
 }
 export interface MicCheck {
   ok: boolean;
@@ -531,6 +556,34 @@ export function parseFeedback(value: unknown): Feedback | null {
   };
 }
 
+const TARGETS: readonly ReportTarget[] = ["hint", "ai_point", "transcript"];
+const REPORT_KINDS: readonly ReportKind[] = [
+  "not_an_error",
+  "misheard",
+  "wrong_suggestion",
+  "invented",
+  "other",
+];
+
+export function parseReports(value: unknown): Report[] {
+  if (value === null || value === undefined) return [];
+  return list(value).map((x) => {
+    const r = record(x);
+    const target = string(r.target) as ReportTarget;
+    const kind = string(r.kind) as ReportKind;
+    if (!TARGETS.includes(target) || !REPORT_KINDS.includes(kind))
+      throw new DataError("contract");
+    return {
+      id: string(r.id),
+      target,
+      kind,
+      ref: record(r.ref),
+      said: maybe(r.said),
+      note: maybe(r.note),
+    };
+  });
+}
+
 export function parseAnswered(value: unknown): Answered {
   const a = record(value);
   const answer: Answered = {
@@ -544,6 +597,7 @@ export function parseAnswered(value: unknown): Answered {
     measures: parseMeasures(a.measures),
     language: parseLanguage(a.language),
     feedback: parseFeedback(a.feedback),
+    reports: parseReports(a.reports),
     words: list(a.words).map((w) => {
       const x = record(w);
       return { word: string(x.word), start: num(x.start), end: num(x.end) };
@@ -557,6 +611,32 @@ export function parseAnswered(value: unknown): Answered {
   )
     throw new DataError("contract");
   return answer;
+}
+
+function parseRaterReviews(value: unknown): RaterReview[] {
+  if (value === undefined) return [];
+  return list(value).map((x) => {
+    const r = record(x);
+    const bands = record(r.bands);
+    return {
+      rater: string(r.rater),
+      bands: Object.fromEntries(
+        Object.entries(bands).map(([k, v]) => [k, num(v)]),
+      ),
+      overall:
+        r.overall === null || r.overall === undefined ? null : num(r.overall),
+      comment: maybe(r.comment),
+      segments: list(r.segments).map((y) => {
+        const q = record(y);
+        return {
+          answerId: string(q.answer_id),
+          quote: string(q.quote),
+          comment: string(q.comment),
+        };
+      }),
+      at: string(r.at),
+    };
+  });
 }
 
 export function parseResult(value: unknown): Result {
@@ -582,6 +662,7 @@ export function parseResult(value: unknown): Result {
     }),
     summary: parseSummary(r.summary),
     criteria: parseCriteria(r.criteria),
+    raterReviews: parseRaterReviews(r.rater_reviews),
   };
 }
 

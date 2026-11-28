@@ -2,7 +2,7 @@ import type { Feedback, Language, TimedWord } from "./exam";
 
 /** The transcript as a sentence with the hints in it (specs/speaking/step-5.7.md): pure, no score.
  *  A mark covers words [from, to] (inclusive). Everything here is a suggestion, never a verdict. */
-export type MarkKind = "change" | "ending" | "repeat";
+export type MarkKind = "change" | "ending" | "repeat" | "filler";
 export interface Mark {
   from: number;
   to: number;
@@ -11,13 +11,21 @@ export interface Mark {
   replacement: string | null;
   /** the explanation shown on hover */
   note: string;
-  source: "tool" | "ai" | "repeat";
+  source: "tool" | "ai" | "repeat" | "filler";
 }
 export type Piece =
-  { type: "word"; text: string } | { type: "mark"; text: string; mark: Mark };
+  | { type: "word"; text: string; index: number }
+  | { type: "mark"; text: string; mark: Mark };
 
 const TOLERANCE_S = 0.06;
-const PRIORITY: Record<Mark["source"], number> = { tool: 0, ai: 1, repeat: 2 };
+const PRIORITY: Record<Mark["source"], number> = {
+  tool: 0,
+  ai: 1,
+  repeat: 2,
+  filler: 3,
+};
+/** The fillers the recogniser keeps (the same list as the word error rate tool). */
+const FILLERS = new Set(["um", "umm", "uh", "uhm", "er", "erm", "hmm", "mm"]);
 
 function norm(word: string): string {
   return word.toLowerCase().replace(/[^\p{L}\p{N}']+/gu, "");
@@ -105,6 +113,18 @@ export function buildMarks(
       });
     }
   }
+  // fillers are counted, never corrected: shown neutrally, and only where nothing else is marked
+  words.forEach((w, i) => {
+    if (FILLERS.has(norm(w.word)))
+      found.push({
+        from: i,
+        to: i,
+        kind: "filler",
+        replacement: null,
+        note: w.word,
+        source: "filler",
+      });
+  });
   const taken: Mark[] = [];
   const ordered = [...found].sort(
     (a, b) => PRIORITY[a.source] - PRIORITY[b.source] || a.from - b.from,
@@ -135,9 +155,26 @@ export function pieces(
       });
       i = m.to + 1;
     } else {
-      out.push({ type: "word", text: words[i]!.word });
+      out.push({ type: "word", text: words[i]!.word, index: i });
       i += 1;
     }
   }
   return out;
+}
+
+/** The word being spoken at a moment of the recording: the last word that has started, kept lit
+ *  through a short gap and dark in a long pause; null before the first word or after the last. */
+export function activeWord(
+  words: readonly TimedWord[],
+  now: number | null,
+): number | null {
+  if (now === null || words.length === 0 || now < words[0]!.start - 0.05)
+    return null;
+  let index = -1;
+  for (let i = 0; i < words.length; i++) {
+    if (words[i]!.start <= now) index = i;
+    else break;
+  }
+  if (index < 0) return null;
+  return now <= words[index]!.end + 0.5 ? index : null;
 }

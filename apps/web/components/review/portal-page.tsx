@@ -22,6 +22,7 @@ import {
 import { vi } from "@/messages/vi";
 import { Problem } from "@/components/english/problem";
 import { Question } from "@/components/reading/review-question";
+import { SpeakingRater } from "./speaking-rater";
 
 const t = vi.english.reviewPortal;
 
@@ -486,6 +487,17 @@ export function ReviewPortalPage() {
         <p className="en-muted">{t.vocab.prompt}</p>
         {judge}
       </article>
+    );
+  else if (item?.contentType === "speaking_test" && token)
+    content = (
+      <SpeakingRater
+        key={item.contentId}
+        token={token}
+        batch={batch.id}
+        item={item}
+        busy={busy}
+        onSave={(body) => void save(body)}
+      />
     );
   else if (item?.contentType === "speech_target" && token)
     content = (
