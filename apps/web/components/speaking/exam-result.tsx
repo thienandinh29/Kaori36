@@ -122,6 +122,16 @@ function LanguageBlock({
         </ul>
       )}
       {hints !== null && <p className="en-muted small">{t.hintsNote}</p>}
+      {language.repeats.length > 0 && (
+        <p className="en-muted small" data-testid="exam-repeats">
+          <strong>{t.repeatsTitle}:</strong>{" "}
+          {t.repeatsCount(language.repeats.length)} ·{" "}
+          <span lang="en">
+            {language.repeats.map((r) => `“${r.text}”`).join(", ")}
+          </span>{" "}
+          · {t.repeatsNote}
+        </p>
+      )}
       <p className="en-muted small" data-testid="exam-vocab">
         <strong>{t.vocabTitle}:</strong> {vocab.join(" · ")}
       </p>

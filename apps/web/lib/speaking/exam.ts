@@ -117,6 +117,12 @@ export interface Hint {
   start_s: number | null;
   end_s: number | null;
 }
+/** A phrase said twice in a row: hesitation, counted apart from grammar (never a hint). */
+export interface Repeat {
+  text: string;
+  start_s: number | null;
+  end_s: number | null;
+}
 export interface Vocabulary {
   words: number;
   mtld: number | null;
@@ -139,6 +145,8 @@ export type Language =
       state: "checked";
       guard: Guard;
       vocabulary: Vocabulary;
+      /** Phrases said twice in a row; empty for answers checked before this existed */
+      repeats: Repeat[];
       /** null: LanguageTool is not configured, the grammar was not checked */
       hints: Hint[] | null;
     };
@@ -254,6 +262,17 @@ function parseLanguage(value: unknown): Language | null {
         return { word: string(r.word), count: num(r.count) };
       }),
     },
+    repeats:
+      l.repeats === null || l.repeats === undefined
+        ? []
+        : list(l.repeats).map((x) => {
+            const r = record(x);
+            return {
+              text: string(r.text),
+              start_s: maybeNum(r.start_s),
+              end_s: maybeNum(r.end_s),
+            };
+          }),
     hints:
       l.hints === null || l.hints === undefined
         ? null

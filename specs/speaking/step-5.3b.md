@@ -76,3 +76,19 @@ That a point is correct; that no error was missed; anything about fluency or pro
   Vitest, 1 Playwright on a mocked result (nothing is sent before the notice is ticked).
 - **Not measured:** whether the points are right and useful (the owner's judgement of 20 points, `dolater.md`); how many real errors
   it misses, especially those the recogniser hid; the cost on real answers. No blind check by a second model family yet.
+
+## Fix (28 Nov 2026, after the owner's first two real answers)
+Findings: the points were useful (a mishearing "go to death" quietly fixed to "go there", "mask" → "Mass" caught), but one strength
+described the place as "quiet", which the answer never said; the model addressed the learner as "em" once; it blamed a
+self-correction ("in a hour, in an hour") and, in a synthetic check, repeats ("talk to talk to"), and it treated a likely mishearing
+as the learner's error. What changed:
+- The prompt says to address the learner as "bạn", to add no detail that is not in the transcript, not to blame a likely
+  mishearing or a straight-away self-correction, and not to comment on repeats.
+- **The tools tell the model what they already counted:** the repeated phrases and the self-corrections (a phrase said again at once
+  with one small change: a/an, an ending, one letter) are listed in the prompt as "never mention".
+- **Code drops** an issue whose quote contains a self-correction, and an issue whose only change is to remove a repeat; a real
+  problem next to a repeat ("for much for much time" → "for a long time") is kept.
+- **Not fixed, and not fixable by code:** an explanation can still contain a detail the transcript does not have (the quote check
+  proves only that the quoted words exist), and a phrase the model takes for an error may be a mishearing. In a live check with
+  these changes, two planted traps ("a hour, an hour", "talk to talk to") were no longer flagged and a planted mishearing ("it lies
+  a calm place") still was.

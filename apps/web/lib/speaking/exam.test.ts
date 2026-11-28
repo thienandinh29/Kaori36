@@ -466,6 +466,23 @@ describe("language checks (step 5.3a)", () => {
     expect(l.hints?.[1]?.start_s).toBeNull();
   });
 
+  it("reads the repeats, and an answer checked before they existed has none", () => {
+    const l = withLanguage({
+      ...checked,
+      repeats: [
+        { text: "for much", start_s: 1, end_s: 2.9 },
+        { text: "talk to", start_s: null, end_s: null },
+      ],
+    });
+    expect(l?.state).toBe("checked");
+    if (l?.state !== "checked") return;
+    expect(l.repeats.map((r) => r.text)).toEqual(["for much", "talk to"]);
+    expect(l.repeats[1]?.start_s).toBeNull();
+    const old = withLanguage(checked);
+    if (old?.state !== "checked") throw new Error("expected checked");
+    expect(old.repeats).toEqual([]);
+  });
+
   it("reads short, failed and not-checked, and a LanguageTool that was not configured", () => {
     expect(withLanguage({ skipped: "short" })?.state).toBe("short");
     expect(withLanguage({ failed: "ValueError: x" })?.state).toBe("failed");

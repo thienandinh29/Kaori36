@@ -82,3 +82,61 @@ def test_the_prompt_carries_the_question_and_the_transcript_only() -> None:
 
 def test_part_of_reads_the_authored_question_ids() -> None:
     assert [part_of(i) for i in ("p1-2-1", "p2-long", "p2-closing", "p3-4", "x")] == [1, 2, 2, 3, 0]
+
+
+def test_a_repeat_is_not_an_issue_but_the_rest_of_the_answer_is_still_judged() -> None:
+    text = "I go for much for much and worship because the place is calm and old."
+    repeat = point(area="vocabulary", quote="for much for much", better="for much")
+    fine = point(quote="the place is calm and old", better="the place is calm and peaceful")
+    out = check(FeedbackOut(points=[repeat, fine]), text)
+    assert [p["quote"] for p in out.points] == ["the place is calm and old"]
+    assert out.dropped == 1
+
+
+def test_the_prompt_tells_the_model_how_to_treat_mishearings_repairs_and_the_learner() -> None:
+    assert "'bạn'" in SYSTEM and "never 'em'" in SYSTEM
+    assert "probably a mishearing" in SYSTEM and "do not guess what they meant" in SYSTEM
+    assert "corrects themselves straight away" in SYSTEM
+    assert "not in it" in SYSTEM  # no details that are not in the transcript
+
+
+def test_issues_that_blame_a_repeat_or_a_self_correction_are_dropped_but_real_ones_stay() -> None:
+    text = (
+        "I go for much for much time and in a hour, in an hour I read. "
+        "My friends talk to talk to me about books."
+    )
+    out = check(
+        FeedbackOut(
+            points=[
+                point(  # the speaker mended this one straight away
+                    area="grammar",
+                    quote="even in a hour, in an hour".replace("even ", ""),
+                    better="in an hour",
+                ),
+                point(  # the only change is to take the repeat out
+                    area="grammar",
+                    quote="My friends talk to talk to me about books",
+                    better="My friends talk to me about books",
+                ),
+                point(  # a real vocabulary problem, with a repeat next to it: kept
+                    area="vocabulary",
+                    quote="I go for much for much time",
+                    better="I spend a long time",
+                ),
+            ]
+        ),
+        text,
+    )
+    assert [p["quote"] for p in out.points] == ["I go for much for much time"]
+    assert out.dropped == 2
+
+
+def test_the_prompt_lists_the_hesitation_the_tools_already_counted() -> None:
+    plain = prompt("Do you read?", 1, TRANSCRIPT)
+    assert "Already counted" not in plain
+    said = prompt(
+        "Do you read?", 1, TRANSCRIPT,
+        {"repeats": ["for much"], "corrections": ["in a hour -> in an hour"]},
+    )  # fmt: skip
+    assert "Never mention or correct" in said and "'for much'" in said
+    assert "'in a hour -> in an hour'" in said and "second version is what they meant" in said
