@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 28 Nov 2026, `main` at `343fe5e` (#169 merged); Speaking 5.6's feature extraction on `feat/spk001-features` (not pushed).
+**Last updated:** 28 Nov 2026, `main` at `9fb87f1`; Speaking 5.6's feature extraction in the open pull request from `feat/spk001-features`.
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -61,8 +61,8 @@ wins; fix this page.
   explained with CP4b's trap list and labelled "chưa kiểm chứng". Owners only; one BKT observation per answered question, once
   per test fingerprint; migration `0040`. Tested with a scripted model only.
 - **Writing 2.11b** (#139): Task 2 structure checks (every part answered, position, a hint on undeveloped paragraphs).
-- **Daily Reading blind checks** (#137, #141, #143, #144): item files on `main` now hold 251 verified, 14 needs_review,
-  2 approved, 6 rejected, 36 dropped and 93 still unchecked questions.
+- **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
+  112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
 ## Built, not yet merged (5.6 first half, `feat/spk001-features`)
 - **Speaking 5.6, SPK-001 feature extraction** (`specs/speaking/step-5.6.md`, no migration): `python -m app.speaking.spk001 check|extract
@@ -72,11 +72,13 @@ wins; fix this page.
   owner's; the level appears on no page before the bar. Run for real on four synthetic clips.
 
 ## In progress
-Nothing in code. Writing 2.12 part 2 (the evaluation and the served path) is next in that spec but its measurement waits on
-the owner's examiner-banded essays.
+Writing 2.12 part 2 (`feat/writing-2.12-eval`, pull request #168): the comparison of five band methods, the
+per-criterion descriptor model, its store in `scorer.yaml` (`method`, `descriptors`) and the served band. Run end to end on
+synthetic essays only; the measurement waits on the owner's examiner-banded essays (`dolater.md`, Phase 2, has the commands).
 
 ## Open from the code review (28 Nov, none urgent)
-- No timings per Writing stage; `POLL_LIMIT` (`essay-view.tsx`, 60 × 2 s) is unchanged. Measure before changing either.
+- Writing stage timings are recorded (`_timings` in each new essay's result; the query is in `specs/writing/step-2.1.md`). Read them on
+  ~10 real essays, then decide `POLL_LIMIT` (`essay-view.tsx`, 60 × 2 s, unchanged) and whether the model calls should run in parallel.
 - An essay that crashes the worker process itself would be requeued at the next start and crash it again.
 - Still not promoted: asking the model to quote the sentence that answers each question part, so `part_missing` can be
   checked and measured with `export_review` before it is an issue again.
@@ -106,11 +108,10 @@ the owner's examiner-banded essays.
   licences (L2-ARCTIC, Simple English Wikipedia). Full list: `dolater.md`.
 
 ## Running on its own
-The daily Reading blind-check batch (scheduled task, 03:13 UTC, up to 45 questions, US$0.10 cap) exports the item files and
-merges its own data PR. It never touches the owner's review decisions.
+Nothing. The daily Reading blind-check task was turned off on 28 Nov (the bank is checked, `step-4.2e.md` T5).
 
 ## Known issues and risks right now
-- The free checker fails often (15 of 59 calls on 24 Nov); unanswered questions stay unchecked and are retried.
+- The free checker fails often (15 of 59 calls on 24 Nov). One headings question stays unchecked: it never answered in 3 runs.
 - 4.3d explanations have no blind check yet (Gemini, after a planted test); keep the "chưa kiểm chứng" label.
 - No phase gate is measured yet; all content is still draft until a teacher reviews it.
 
