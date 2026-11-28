@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 28 Nov 2026, `main` at `953a92a` (#172 merged); Speaking 5.7 and 5.8 are in PR #173 (waiting on CI, then squash-merge); 5.9 and 5.10 are on `feat/speaking-report-playback-rater` (committed locally, not pushed).
+**Last updated:** 28 Nov 2026, `main` at `d46cc20` (#173 merged: Speaking 5.7 and 5.8); 5.9 and 5.10 are on `feat/speaking-report-playback-rater` (pushed, no pull request yet).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,7 +64,7 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, not pushed (5.9 and 5.10 on `feat/speaking-report-playback-rater`, stacked on 5.8 and 5.7 of PR #173)
+## Built, on a pushed branch, no pull request yet (5.9 and 5.10 on `feat/speaking-report-playback-rater`, on top of `main`)
 - **Speaking 5.10, a rater marks a kept test** (`specs/speaking/step-5.10.md`, no migration): `make-batch --content speaking_test --learner ID`
   sends the owner's kept, finished examiner tests to a chosen `ielts_rater`; through `/kiem-duyet` the rater hears each answer, sees the questions and the
   machine transcript (no numbers, hints or AI points), marks the four criteria as whole bands 0-9, may add an overall band, a comment and comments on
@@ -78,7 +78,7 @@ wins; fix this page.
   spoken lit while the audio plays. Found on the real stack: the proxy refused DELETE of a report until its path was allowed (`lessons.md`).
 - **Not done:** add `TESTERS_MAY_RECORD=` to `.env.example` (that file is not read by the agent). A second rater is needed before "how much do raters agree" can be said.
 
-## Built, in PR #173 (5.8 on `feat/speaking-criteria-page`, stacked on 5.7 on `feat/speaking-inline-and-pauses`)
+## Merged in #173 (5.7 and 5.8)
 - **Speaking 5.8** (`specs/speaking/step-5.8.md`, no migration): a finished test shows the four IELTS criteria as plain numbers (no band, no bars): fluency,
   vocabulary and grammar in their own units, pronunciation "not measured on free speech", each with "Xem ví dụ" and a button practising the weakest
   answer; the last tests side by side and the rater's own criterion bands (`GET /speaking/trend`, via `app/progress`). Run for real on synthetic answers.
