@@ -19,11 +19,14 @@ from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
 
+from app.progress.cli import results as rated_results
 from app.pronunciation.quality import check
 from app.services.backend import learner_uuid
 from app.services.recordings import RETENTION
+from app.speaking import criteria
 from app.speaking.feedback import CONSENT as FEEDBACK_CONSENT
 from app.speaking.feedback import MAX_TRIES as FEEDBACK_TRIES
+from app.speaking.feedback import part_of
 from app.speaking.measures import pooled
 from app.speaking.tests import (
     CLOSING_SECONDS,
@@ -107,6 +110,22 @@ def _transcript(
         "measures": None,
         "language": None,
     }
+
+
+def _for_criteria(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The answers of a result as the criteria builder reads them (step 5.8)."""
+    return [
+        {
+            "id": i["answer"]["id"],
+            "question_id": i["id"],
+            "part": i["part"],
+            "text": i["text"],
+            "measures": i["answer"]["measures"],
+            "language": i["answer"]["language"],
+        }
+        for i in items
+        if i["answer"]
+    ]
 
 
 def _with_share(measures: dict[str, Any] | None, asked: int | None) -> dict[str, Any] | None:
@@ -596,6 +615,7 @@ class SpeakingTests:
             "cue_card": content["cue_card"],
             "part3_theme": content["part3_theme"],
             "questions": items,
+            "criteria": criteria.build(_for_criteria(items)),
             "summary": pooled(
                 [
                     i["answer"]["measures"]
@@ -695,6 +715,64 @@ class SpeakingTests:
                 (consent, self.clock(), answer),
             )
         return {"status": "queued"}
+
+    def trend(self, learner_id: str, session: str | None = None) -> dict[str, Any]:
+        """The criteria numbers of the last finished strict sittings, newest first, and the speaking
+        criterion bands a rater gave (step 5.8). Numbers only: no band is made here."""
+        learner = self._owner(learner_id, session)
+        with self.pool().connection() as conn:
+            sittings = conn.execute(
+                "select id,test_id,started_at from speaking_tests where learner_id=%s and "
+                "mode='exam' and finished_at is not null order by started_at desc limit 12",
+                (learner,),
+            ).fetchall()
+            rows = conn.execute(
+                "select sitting_id,id,question_id,question,measures,language from "
+                "speaking_answers where sitting_id = any(%s) and measures is not null "
+                "order by recorded_at",
+                ([s[0] for s in sittings],),
+            ).fetchall()
+            rated = [r for r in rated_results(conn, str(learner)) if r.skill == "speaking"]
+        by: dict[Any, list[dict[str, Any]]] = {}
+        for r in rows:
+            by.setdefault(r[0], []).append(
+                {
+                    "id": str(r[1]),
+                    "question_id": r[2],
+                    "part": part_of(r[2]),
+                    "text": r[3],
+                    "measures": r[4],
+                    "language": r[5],
+                }
+            )
+        out = []
+        for sid, test_id, started in sittings:
+            built = criteria.build(by.get(sid, []))
+            built.pop("examples")
+            built.pop("weakest")
+            loaded = self.tests.get(test_id)
+            out.append(
+                {
+                    "id": str(sid),
+                    "title": loaded.test.title if loaded else test_id,
+                    "started_at": started.isoformat(),
+                    **built,
+                }
+            )
+        return {
+            "sittings": [s for s in out if s["answers"] > 0],
+            "rated": [
+                {
+                    "taken_on": r.taken_on.isoformat(),
+                    "paper": r.paper,
+                    "marked_by": r.marked_by,
+                    "band": r.band,
+                    "criteria": dict(r.criteria),
+                }
+                for r in rated
+                if r.criteria
+            ],
+        }
 
     def audio(self, learner_id: str, answer_id: str, session: str | None = None) -> bytes:
         learner = self._owner(learner_id, session)

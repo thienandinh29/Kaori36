@@ -2764,3 +2764,76 @@ button.nt-mark {
 .nt-pause-long {
   stroke: #d6384c;
 }
+
+/* Step 5.8: the four criteria as plain numbers. No colour says good or bad. */
+.nt-criteria {
+  margin: 14px 0;
+  padding: 10px 12px;
+  border: 1px solid var(--nt-line, #e5ded3);
+  border-radius: 10px;
+}
+.nt-criteria-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0;
+}
+.nt-criteria-tabs button {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid var(--nt-line, #e5ded3);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.nt-criteria-tabs button[aria-selected="true"] {
+  background: var(--nt-ink, #2b2d33);
+  color: #fff;
+}
+.nt-criteria dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+  margin: 8px 0;
+}
+.nt-criteria dt {
+  color: inherit;
+}
+.nt-criteria dd {
+  margin: 0;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.nt-criteria details {
+  margin: 6px 0;
+}
+.nt-criteria details li {
+  margin: 4px 0;
+}
+.nt-trend {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.nt-trend th,
+.nt-trend td {
+  padding: 4px 6px;
+  text-align: right;
+  border-bottom: 1px solid var(--nt-line, #e5ded3);
+}
+.nt-trend th:first-child,
+.nt-trend td:first-child {
+  text-align: left;
+}
+li.is-flash {
+  animation: nt-flash 1.6s ease-out;
+}
+@keyframes nt-flash {
+  from {
+    background: rgba(240, 190, 60, 0.35);
+  }
+  to {
+    background: transparent;
+  }
+}

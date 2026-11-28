@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 28 Nov 2026, `main` at `953a92a` (#172 merged); Speaking 5.7 on `feat/speaking-inline-and-pauses` (not pushed).
+**Last updated:** 28 Nov 2026, `main` at `953a92a` (#172 merged); Speaking 5.7 and 5.8 on `feat/speaking-inline-and-pauses` and `feat/speaking-criteria-page` (not pushed).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,7 +64,10 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, not yet merged (5.7, `feat/speaking-inline-and-pauses`)
+## Built, not yet merged (5.8 on `feat/speaking-criteria-page`, stacked on 5.7 on `feat/speaking-inline-and-pauses`)
+- **Speaking 5.8** (`specs/speaking/step-5.8.md`, no migration): a finished test shows the four IELTS criteria as plain numbers (no band, no bars): fluency,
+  vocabulary and grammar in their own units, pronunciation "not measured on free speech", each with "Xem ví dụ" and a button practising the weakest
+  answer; the last tests side by side and the rater's own criterion bands (`GET /speaking/trend`, via `app/progress`). Run for real on synthetic answers.
 - **Speaking 5.7** (`specs/speaking/step-5.7.md`, no migration): under each answer the transcript is a sentence with the hints in it (struck and
   replaced; endings underlined only; repeats muted; the AI's "có thể nói" too once asked), a **pause strip** drawn from the stored speech
   stretches and pauses (`measures.timeline`, `pause_marks`; click to hear), and "Luyện lại câu này" on a finished test (starts guided practice on

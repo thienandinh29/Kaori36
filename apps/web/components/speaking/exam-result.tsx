@@ -15,11 +15,14 @@ import {
   type Summary,
 } from "@/lib/speaking/exam";
 import { vi } from "@/messages/vi";
+import type { Trend } from "@/lib/speaking/criteria";
 import { buildMarks } from "@/lib/speaking/inline";
 import { FeedbackBlock } from "./answer-feedback";
+import { CriteriaPanel } from "./criteria-panel";
 import { makeExaminer } from "./examiner";
 import { InlineText } from "./inline-text";
 import { PauseStrip } from "./pause-strip";
+import { TrendTable } from "./trend-table";
 
 const t = vi.english.speakingTest;
 
@@ -295,6 +298,8 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
   const [error, setError] = useState<unknown>(null);
   const [playing, setPlaying] = useState(false);
   const [improving, setImproving] = useState<string | null>(null);
+  const [trend, setTrend] = useState<Trend | null>(null);
+  const [flash, setFlash] = useState<string | null>(null);
   const stop = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -307,6 +312,18 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
     return () => {
       live = false;
       stop.current?.abort();
+    };
+  }, [learner, sittingId]);
+
+  useEffect(() => {
+    if (!learner) return;
+    let live = true;
+    englishClient()
+      .speakingTrend(learner)
+      .then((r) => live && setTrend(r))
+      .catch(() => undefined); // the trend is extra: the result stands without it
+    return () => {
+      live = false;
     };
   }, [learner, sittingId]);
 
@@ -350,6 +367,14 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
     }
   }
 
+  function goTo(answerId: string) {
+    document
+      .getElementById(`answer-${answerId}`)
+      ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    setFlash(answerId);
+    window.setTimeout(() => setFlash(null), 1800);
+  }
+
   async function remove() {
     if (!window.confirm(t.confirmDelete)) return;
     try {
@@ -373,6 +398,14 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
       </p>
       <p className="en-muted">{t.resultIntro}</p>
       {result.summary && <SummaryBlock s={result.summary} />}
+      {result.criteria && result.criteria.answers > 0 && (
+        <CriteriaPanel
+          criteria={result.criteria}
+          onGo={goTo}
+          onPractice={(id) => void improve(id)}
+          busy={improving !== null}
+        />
+      )}
       {result.questions.some((q) => q.answer?.transcript === "done") && (
         <p className="en-muted small">{t.transcriptNote}</p>
       )}
@@ -418,7 +451,14 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
             {result.questions
               .filter((q) => q.part === part)
               .map((q) => (
-                <li key={q.id} data-testid="exam-answer">
+                <li
+                  key={q.id}
+                  id={q.answer ? `answer-${q.answer.id}` : undefined}
+                  className={
+                    q.answer && flash === q.answer.id ? "is-flash" : undefined
+                  }
+                  data-testid="exam-answer"
+                >
                   <p lang="en">{q.text}</p>
                   {q.answer === null ? (
                     <p className="en-muted">{t.notAnswered}</p>
@@ -435,6 +475,7 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
           </ol>
         </div>
       ))}
+      {trend && <TrendTable trend={trend} currentId={result.id} />}
       <div className="nt-actions">
         <button
           type="button"
