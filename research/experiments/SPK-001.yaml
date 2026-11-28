@@ -59,8 +59,7 @@ models:
       inferred by a frozen teacher model from public feedback and titles ("weak labels, not independently verified examiner criterion
       scores"); the only test is 43 fresh recordings (overall MAE 0.87 band, within 1 band 74%, signed bias +0.41, i.e. generous; the
       four criteria are not checked against independent human scores; the text heads overfit; pronunciation uses features derived from the
-      transcript, not the voice). It needs the audio and a Python 3.12 environment with PyTorch (the heavy parts are a 0.8B text encoder
-      and an embedding model: probably too much for the owner's 4 GB Docker VM, not measured), so where it runs depends on the corpus
+      transcript, not the voice). It needs the audio and a Python 3.12 environment with PyTorch (the heavy parts are a 0.8B text encoder and an embedding model: my estimate is roughly 4 to 6 GB in float32, not measured). The owner's laptop has 8 GB, but Docker's VM is limited to 4 GB, so it would have to run on the host outside Docker with the stack stopped, and might still be tight; so where it runs depends on the corpus
       licence question (b). Not fine-tuned, because its labels are weak, its data permissions are unresolved, and the corpus licence
       question (a) is open; SPK-001's own model stays a small one on code-made measures. A result below our measures is a negative result
       to keep in the report.
