@@ -7,6 +7,7 @@ that only adds an ending (-s, -es, -ed, -d) is kept apart as a possibly missing 
 grammar error: it may be pronunciation, grammar or the recogniser.
 """
 
+import re
 from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
@@ -28,6 +29,9 @@ HINT_CATEGORIES = {
     "CONFUSED_WORDS": "word",
 }  # spelling, casing, punctuation: no
 ENDINGS = ("s", "es", "ed", "d")
+MAX_REPEAT_WORDS = 4  # a repeated phrase of up to this many words
+MAX_REPEATS = 10
+_NOT_WORD = re.compile(r"[^\w']+")
 MAX_HINTS = 10
 TOP_REPEATED = 5
 MIN_REPEATS = 3
@@ -43,6 +47,121 @@ def ending_only(original: str, suggestion: str | None) -> bool:
     if b.startswith(a) and b[len(a) :] in ENDINGS:
         return True
     return a.endswith("y") and b in (a[:-1] + "ies", a[:-1] + "ied")
+
+
+def _tokens(text: str) -> list[str]:
+    """Lower-case words without punctuation (the recogniser adds commas and full stops)."""
+    return [t for t in (_NOT_WORD.sub("", w.lower()) for w in text.split()) if t]
+
+
+def is_repeat(text: str, suggestion: str | None) -> bool:
+    """Whether the words are one phrase said twice in a row ("for much for much" -> "for much"):
+    hesitation in speech, counted apart from grammar."""
+    words = _tokens(text)
+    if suggestion is not None:
+        once = _tokens(suggestion)
+        return bool(once) and words == once + once
+    half = len(words) // 2
+    return half > 0 and len(words) % 2 == 0 and words[:half] == words[half:]
+
+
+def _norm_tokens(words: Sequence[Mapping[str, Any]]) -> list[str]:
+    return [_NOT_WORD.sub("", str(w["word"]).lower()) for w in words]
+
+
+def find_repeats(tokens: Sequence[str]) -> list[tuple[int, int]]:
+    """(start, length) of each phrase of 1 to MAX_REPEAT_WORDS words said twice in a row; the
+    longest phrase wins and a word is in at most one repeat. All-filler repeats are left out."""
+    found: list[tuple[int, int]] = []
+    i = 0
+    while i < len(tokens):
+        step = 1
+        for n in range(MAX_REPEAT_WORDS, 0, -1):
+            first, second = tokens[i : i + n], tokens[i + n : i + 2 * n]
+            if (
+                len(second) == n
+                and list(first) == list(second)
+                and all(first)
+                and not all(is_filler(t) for t in first)
+            ):
+                found.append((i, n))
+                step = 2 * n
+                break
+        i += step
+    return found
+
+
+def _small_change(a: str, b: str) -> bool:
+    """Whether two different words are one small slip apart: a/an, an ending, or one letter."""
+    if {a, b} == {"a", "an"} or ending_only(a, b) or ending_only(b, a):
+        return True
+    if len(a) < 3 or len(b) < 3 or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        return sum(x != y for x, y in zip(a, b, strict=True)) == 1
+    short, long = sorted((a, b), key=len)
+    return any(long[:k] + long[k + 1 :] == short for k in range(len(long)))
+
+
+def find_repairs(tokens: Sequence[str]) -> list[tuple[int, int]]:
+    """(start, length) of each phrase of 2 to MAX_REPEAT_WORDS words said again straight away with
+    one small change ("in a hour, in an hour"): the speaker corrected themselves, so the first
+    version is not an error to point at."""
+    found: list[tuple[int, int]] = []
+    i = 0
+    while i < len(tokens):
+        step = 1
+        for n in range(MAX_REPEAT_WORDS, 1, -1):
+            first, second = tokens[i : i + n], tokens[i + n : i + 2 * n]
+            if len(second) != n or not all(first) or not all(second):
+                continue
+            differing = [(a, b) for a, b in zip(first, second, strict=True) if a != b]
+            if len(differing) == 1 and _small_change(*differing[0]):
+                found.append((i, n))
+                step = 2 * n
+                break
+        i += step
+    return found
+
+
+def repeats(words: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Phrases said twice in a row, found in the transcript's own words, with their time. A repeat
+    is a hesitation, not an error: a count, never a hint."""
+    tokens = _norm_tokens(words)
+    return [
+        {
+            "text": " ".join(str(w["word"]).strip(".,;:?!") for w in words[i : i + n]),
+            "start_s": round(float(words[i]["start"]), 2),
+            "end_s": round(float(words[i + 2 * n - 1]["end"]), 2),
+        }
+        for i, n in find_repeats(tokens)
+    ][:MAX_REPEATS]
+
+
+def quote_hesitation(text: str) -> tuple[list[str], bool, bool]:
+    """For a quoted phrase: its words, whether it holds an exact repeat, whether it holds a
+    self-correction. Words are lower-case without punctuation."""
+    tokens = [t for t in (_NOT_WORD.sub("", w.lower()) for w in text.split()) if t]
+    return tokens, bool(find_repeats(tokens)), bool(find_repairs(tokens))
+
+
+def without_repeats(tokens: Sequence[str]) -> list[str]:
+    """The words with the first copy of every repeated phrase taken out."""
+    drop = {k for i, n in find_repeats(tokens) for k in range(i, i + n)}
+    return [t for k, t in enumerate(tokens) if k not in drop]
+
+
+def hesitations(words: Sequence[Mapping[str, Any]]) -> dict[str, list[str]]:
+    """What the speaker repeated and corrected, as text, for the model to leave alone."""
+    tokens = _norm_tokens(words)
+    plain = [str(w["word"]).strip(".,;:?!") for w in words]
+    return {
+        "repeats": [" ".join(plain[i : i + n]) for i, n in find_repeats(tokens)][:MAX_REPEATS],
+        "corrections": [
+            f"{' '.join(plain[i : i + n])} -> {' '.join(plain[i + n : i + 2 * n])}"
+            for i, n in find_repairs(tokens)
+        ][:MAX_REPEATS],
+    }
 
 
 def spans(texts: Sequence[str]) -> list[tuple[int, int]]:
@@ -72,7 +191,7 @@ def hints(issues: Sequence[Issue], words: Sequence[Mapping[str, Any]]) -> list[d
     out: list[dict[str, Any]] = []
     for i in sorted(issues, key=lambda i: i.start):
         kind = HINT_CATEGORIES.get(i.category)
-        if kind is None:
+        if kind is None or is_repeat(i.text, i.suggestion):  # a repeat is counted, not hinted
             continue
         if kind == "grammar" and ending_only(i.text, i.suggestion):
             kind = "ending"
@@ -144,6 +263,7 @@ class LanguageStep:
             "skipped": None,
             "guard": guard(text, question, self.templates),
             "vocabulary": vocabulary(text, self.index),
+            "repeats": repeats(transcript.get("words", [])),
             "hints": None,
         }
         if self.matches is not None:

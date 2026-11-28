@@ -11,10 +11,16 @@ from app.lessons.graded import WordIndex
 from app.speaking.language import (
     LanguageStep,
     ending_only,
+    find_repairs,
+    hesitations,
     hints,
+    is_repeat,
+    quote_hesitation,
+    repeats,
     seconds_of,
     spans,
     vocabulary,
+    without_repeats,
 )
 from app.writing.error_map import load_error_map
 from app.writing.grammar import Issue
@@ -157,3 +163,129 @@ def test_a_memorised_phrase_is_found_and_listed_first(step: LanguageStep) -> Non
     out = step.analyse({"words": said}, "Do you like travel?", measures(20))
     assert out["guard"]["templates"] == ["in this day and age"]
     assert out["guard"]["template_words"] == 5
+
+
+def timed(text: str) -> list[dict[str, Any]]:
+    """Words one every half second, as the recogniser gives them (punctuation stuck to the word)."""
+    return [{"word": w, "start": i * 0.5, "end": i * 0.5 + 0.4} for i, w in enumerate(text.split())]
+
+
+@pytest.mark.parametrize(
+    ("text", "suggestion", "expected"),
+    [
+        ("for much for much", "for much", True),
+        ("talk to talk to", "talk to", True),
+        ("Talk to, talk to.", "talk to", True),  # case and punctuation do not matter
+        ("in a hour", "in an hour", False),  # a correction, not a repeat
+        ("I go", "I goes", False),
+        ("for much for much", None, True),
+        ("for much", None, False),
+        ("", "", False),
+    ],
+)
+def test_a_repeat_is_one_phrase_said_twice(
+    text: str, suggestion: str | None, expected: bool
+) -> None:
+    assert is_repeat(text, suggestion) is expected
+
+
+def test_repeats_found_in_the_words_with_their_time() -> None:
+    found = repeats(
+        timed("I go for much for much and worship and talk to talk to God in an hour, in an hour.")
+    )
+    assert [r["text"] for r in found] == ["for much", "talk to", "in an hour"]
+    assert found[0] == {"text": "for much", "start_s": 1.0, "end_s": 2.9}
+    # the longest repeated phrase wins, and a phrase is not counted twice
+    assert [r["text"] for r in repeats(timed("so I think so I think that"))] == ["so I think"]
+    assert [r["text"] for r in repeats(timed("I I think it"))] == ["I"]
+
+
+def test_an_answer_with_no_repeats_and_fillers_said_twice_have_none() -> None:
+    assert repeats(timed("I like the city because it is quiet")) == []
+    assert repeats(timed("um um I think")) == []  # fillers are counted as fillers
+    assert repeats([]) == []
+
+
+def test_a_repeat_is_not_a_grammar_hint_but_a_real_error_next_to_it_still_is() -> None:
+    out = hints(
+        [
+            issue("for much for much", "for much"),
+            issue("talk to talk to", "talk to"),
+            issue("there", "there is"),
+            issue("make", "makes"),
+        ],
+        timed("for much for much talk to talk to there make"),
+    )
+    assert [(h["kind"], h["text"]) for h in out] == [("grammar", "there"), ("ending", "make")]
+    assert all(h["text"] not in ("for much for much", "talk to talk to") for h in out)
+
+
+def test_repeats_are_counted_apart_with_or_without_languagetool(step: LanguageStep) -> None:
+    said = timed("My sister have two cat and I talk to talk to God and I go for much for much")
+
+    def flags_the_repeats(text: str) -> list[Match]:
+        found = [
+            Match(
+                text.index("talk to talk to"),
+                15,
+                "PHRASE_REPETITION",
+                "GRAMMAR",
+                "dup",
+                ("talk to",),
+            ),
+            Match(
+                text.index("for much for much"),
+                17,
+                "PHRASE_REPETITION",
+                "GRAMMAR",
+                "dup",
+                ("for much",),
+            ),
+        ]
+        return found + scripted(text)
+
+    with_lt = LanguageStep(
+        step.nlp, step.annotator, step.error_map, step.index, step.templates, flags_the_repeats
+    )
+    out = with_lt.analyse({"words": said}, "Q?", measures(20))
+    assert [r["text"] for r in out["repeats"]] == ["talk to", "for much"]
+    assert {h["text"] for h in out["hints"]} == {"have", "cat"}  # the repeats are not hints
+    bare = LanguageStep(step.nlp, step.annotator, step.error_map, step.index, step.templates, None)
+    assert [r["text"] for r in bare.analyse({"words": said}, "Q?", measures(20))["repeats"]] == [
+        "talk to",
+        "for much",
+    ]  # found in the words themselves: no LanguageTool needed
+
+
+def toks(text: str) -> list[str]:
+    return quote_hesitation(text)[0]
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("even in a hour, in an hour", True),  # a / an
+        (
+            "my sister goes to school my sister go to school",
+            False,
+        ),  # three tokens apart? one: goes/go
+        ("I like cats, I like dogs", False),  # a different thing, not a correction
+        ("he has it, she has it", False),  # short words: two letters are not a slip
+        ("in the city in the city", False),  # an exact repeat is not a correction
+        ("she walk home, she walks home", True),  # an ending
+        ("it is quiet", False),
+    ],
+)
+def test_a_self_correction_is_a_phrase_said_again_with_one_small_change(
+    text: str, expected: bool
+) -> None:
+    assert bool(find_repairs(toks(text))) is expected
+
+
+def test_the_model_is_told_what_was_repeated_and_corrected() -> None:
+    said = timed("I go for much for much and in a hour, in an hour I read")
+    assert hesitations(said) == {
+        "repeats": ["for much"],
+        "corrections": ["in a hour -> in an hour"],
+    }
+    assert without_repeats(toks("for much for much time")) == ["for", "much", "time"]

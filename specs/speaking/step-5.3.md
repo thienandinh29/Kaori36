@@ -63,3 +63,11 @@ anything about pronunciation; a score or a band.
   day and age", gave MTLD 34 over 65 words, 0% above B1, 8% unknown, "people" ×6. The hints themselves were tested with a scripted
   LanguageTool and the real parser and ERRANT (20 unit tests, 3 worker tests, 1 Playwright on a mocked result).
 - **Not measured:** how many hints are false alarms and how many errors the recogniser hid; the real LanguageTool on speech.
+
+## Fix (28 Nov 2026, after the owner's first real answers)
+LanguageTool's "this phrase is duplicated" matches ("for much for much", "talk to talk to") were shown as grammar hints. In speech a
+repeat is hesitation, not an error, and 2 of the first 5 real hints were of this kind. **Repeats are now counted apart:** found by
+code in the transcript's own words (a phrase of 1 to 4 words said twice in a row, all-filler repeats left out), listed on the result
+page as "Lặp lại liền nhau" with a note that it is not an error, and a LanguageTool match that is only a repeat is dropped from the
+hints. They need no LanguageTool. Answers checked before this keep no `repeats` (shown as none). Of the other three hints, one came
+from a recogniser mishearing ("they can faces") and two were real; the 20-hint judgement in `dolater.md` still stands.

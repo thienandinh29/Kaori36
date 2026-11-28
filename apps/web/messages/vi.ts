@@ -1423,6 +1423,10 @@ export const vi = {
       vocabUnknown: (share: number) =>
         `${Math.round(share * 100)}% từ chưa có trong danh sách`,
       vocabRepeated: (list: string) => `từ lặp nhiều: ${list}`,
+      repeatsTitle: "Lặp lại liền nhau",
+      repeatsNote:
+        "Nói lặp là ngập ngừng, không phải lỗi ngữ pháp, nên chỉ được đếm ở đây.",
+      repeatsCount: (n: number) => `${n} lần`,
       languageShort:
         "Câu trả lời dưới 15 giây nói: chỉ có số đo, chưa có góp ý ngôn ngữ.",
       languageFailed: "Không kiểm tra được ngôn ngữ của câu này.",
