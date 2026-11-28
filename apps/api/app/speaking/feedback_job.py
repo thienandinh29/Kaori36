@@ -16,6 +16,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel
 
 from app.speaking.feedback import SYSTEM, FeedbackOut, check, part_of, prompt
+from app.speaking.language import hesitations
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +72,12 @@ def process_next_feedback(database_url: str, model: Model | None) -> bool:
                 learner,
                 "speaking_feedback",
                 SYSTEM,
-                prompt(question, part_of(question_id), text),
+                prompt(
+                    question,
+                    part_of(question_id),
+                    text,
+                    hesitations((transcript or {}).get("words", [])),
+                ),
                 FeedbackOut,
             )
             checked = check(out, text)

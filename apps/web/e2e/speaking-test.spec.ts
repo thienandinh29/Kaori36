@@ -197,6 +197,7 @@ test("the result page shows the memorised-phrase check, the grammar hints with a
       unknown_share: 0.02,
       repeated: [{ word: "people", count: 4 }],
     },
+    repeats: [{ text: "for much", start_s: 3.1, end_s: 4.2 }],
     hints: [
       {
         kind: "ending",
@@ -285,6 +286,11 @@ test("the result page shows the memorised-phrase check, the grammar hints with a
   await expect(
     page.getByText("Không có gợi ý nào ảnh hưởng đến mức thành thạo"),
   ).toBeVisible();
+  // a repeated phrase is counted apart: hesitation, never a grammar hint
+  const repeats = page.getByTestId("exam-repeats");
+  await expect(repeats).toContainText("1 lần");
+  await expect(repeats).toContainText("“for much”");
+  await expect(hints).not.toContainText("for much");
   const vocab = page.getByTestId("exam-vocab");
   await expect(vocab).toContainText("đa dạng từ (MTLD) 48");
   await expect(vocab).toContainText("10% từ trên B1");
