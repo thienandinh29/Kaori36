@@ -125,6 +125,55 @@ describe("reviewer portal helpers", () => {
     ).toThrow(DataError);
   });
 
+  it("reads a kept Speaking test to mark and fetches an answer's recording", async () => {
+    const sitting = "0b9d2f4e-1c2a-4d3b-8e5f-6a7b8c9d0e1f";
+    const answer = "1c9d2f4e-1c2a-4d3b-8e5f-6a7b8c9d0e1f";
+    const view = parseNext({
+      total: 1,
+      done: 0,
+      unavailable: 0,
+      item: {
+        content_type: "speaking_test",
+        content_id: sitting,
+        answers: [
+          {
+            id: answer,
+            question_id: "p1-1-1",
+            part: 1,
+            question: "Where do you live?",
+            seconds: 20,
+            transcript: null,
+          },
+        ],
+      },
+    }).item;
+    expect(view).toMatchObject({
+      contentType: "speaking_test",
+      answers: [{ id: answer, part: 1, seconds: 20, transcript: null }],
+    });
+    expect(() =>
+      parseNext({
+        total: 1,
+        done: 0,
+        unavailable: 0,
+        item: {
+          content_type: "speaking_test",
+          content_id: sitting,
+          answers: 3,
+        },
+      }),
+    ).toThrow(DataError);
+    const fetcher = vi.fn().mockResolvedValue(new Response(new Blob(["RIFF"])));
+    await reviewClient(TOKEN, fetcher).answerAudio("b", sitting, answer);
+    const [url, init] = fetcher.mock.calls[0];
+    expect(url).toBe(
+      `/api/backend/review/batches/b/items/${sitting}/answers/${answer}/audio`,
+    );
+    expect((init.headers as Record<string, string>)["X-Reviewer-Token"]).toBe(
+      TOKEN,
+    );
+  });
+
   it("fetches a recording with the header, keeping ':' unencoded", async () => {
     const fetcher = vi.fn().mockResolvedValue(new Response(new Blob(["RIFF"])));
     const id = "0b9d2f4e-1c2a-4d3b-8e5f-6a7b8c9d0e1f";

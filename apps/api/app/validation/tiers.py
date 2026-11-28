@@ -40,6 +40,7 @@ CONTENT_TYPES: frozenset[str] = frozenset(
         "vocab_entry",
         "lesson",
         "speech_target",
+        "speaking_test",
         "essay",
         "text_level",
         "error_map",

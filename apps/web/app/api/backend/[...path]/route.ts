@@ -21,7 +21,8 @@ const allowedEnglish = new RegExp(
     `shadowing/texts|shadowing/texts/${SLUG}|vocab/say|vocab/say/status|vocab/say/focus|` +
     `testers/redeem|testers/me|testers/research-consent|speaking/practice|speaking/practice/${UUID}|speaking/tests|speaking/tests/${UUID}|speaking/tests/${UUID}/answers|speaking/tests/${UUID}/finish|speaking/answers/${UUID}/audio|speaking/answers/${UUID}/feedback|speaking/answers/${UUID}/reports|speaking/reports/${UUID}|speaking/trend|speaking/mic-check|` +
     `review/me|review/batches/${UUID}/next|review/batches/${UUID}/items/${SLUG}|` +
-    `review/batches/${UUID}/items/${UUID}:[0-9]{1,3}|review/batches/${UUID}/items/${UUID}:[0-9]{1,3}/audio)$`,
+    `review/batches/${UUID}/items/${UUID}:[0-9]{1,3}|review/batches/${UUID}/items/${UUID}:[0-9]{1,3}/audio|` +
+    `review/batches/${UUID}/items/${UUID}/answers/${UUID}/audio)$`,
 );
 // The only paths a learner may DELETE: their own essay (specs/writing/step-2.1.md), phrase,
 // recording, a Reading test they pasted (specs/listening-reading/step-4.3d.md) and a Speaking

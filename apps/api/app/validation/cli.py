@@ -15,6 +15,7 @@ from datetime import UTC, datetime
 import psycopg
 
 from app.reading.itemfile import STALE
+from app.services import speaking_rating
 from app.services.backend import learner_uuid
 from app.services.reading_review import load_passages
 from app.services.review_portal import (
@@ -120,7 +121,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database
         "--role", help="speech_target only: expert_teacher instead of phonetics_expert"
     )
     bat.add_argument(
-        "--learner", help="speech_target only: the owner whose kept recordings to send"
+        "--learner", help="speech_target or speaking_test: the owner whose kept recordings to send"
+    )
+    bat.add_argument(
+        "--sitting",
+        action="append",
+        help="speaking_test only: just this sitting (repeat for more); default every kept test",
     )
     args = parser.parse_args(argv)
     with psycopg.connect(get_settings().database_url) as conn:
@@ -154,7 +160,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database
                 sample = random_sample([vocab_id(w) for w in words], args.size, args.seed)
             else:
                 if not args.learner:
-                    parser.error("speech_target needs --learner (an owner's id)")
+                    parser.error(f"{args.content} needs --learner (an owner's id)")
                 owners = {
                     str(learner_uuid(x.strip()))
                     for x in settings.draft_item_learners.split(",")
@@ -162,7 +168,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database
                 }
                 learner = str(learner_uuid(args.learner))
                 try:
-                    sample = everything(speech_targets(conn, learner, owners), args.seed)
+                    if args.content == "speaking_test":
+                        picked = speaking_rating.sittings(conn, learner, owners, args.sitting or ())
+                    else:
+                        picked = speech_targets(conn, learner, owners)
+                    sample = everything(picked, args.seed)
                 except ValueError as err:
                     parser.error(str(err))
             if not sample.item_ids:

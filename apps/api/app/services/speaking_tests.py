@@ -21,6 +21,7 @@ from psycopg_pool import ConnectionPool
 
 from app.progress.cli import results as rated_results
 from app.pronunciation.quality import check
+from app.services import speaking_rating
 from app.services.backend import learner_uuid
 from app.services.recordings import RETENTION
 from app.speaking import criteria
@@ -591,6 +592,7 @@ class SpeakingTests:
                 "from speaking_answers where sitting_id=%s",
                 (sitting,),
             ).fetchall()
+            marked = speaking_rating.reviews(conn, str(sitting))
         assert started is not None
         answers = {r[0]: r for r in rows}
         content = self._content(loaded)
@@ -619,6 +621,7 @@ class SpeakingTests:
             "part3_theme": content["part3_theme"],
             "questions": items,
             "criteria": criteria.build(_for_criteria(items)),
+            "rater_reviews": marked,
             "summary": pooled(
                 [
                     i["answer"]["measures"]

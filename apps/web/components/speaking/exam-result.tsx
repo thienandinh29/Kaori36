@@ -23,6 +23,7 @@ import { makeExaminer } from "./examiner";
 import { InlineText } from "./inline-text";
 import { PauseStrip } from "./pause-strip";
 import { ReportButton, ReportProvider } from "./report-button";
+import { RaterReviews } from "./rater-reviews";
 import { TrendTable } from "./trend-table";
 
 const t = vi.english.speakingTest;
@@ -449,6 +450,12 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
           onGo={goTo}
           onPractice={(id) => void improve(id)}
           busy={improving !== null}
+        />
+      )}
+      {result.raterReviews.length > 0 && (
+        <RaterReviews
+          reviews={result.raterReviews}
+          questions={result.questions}
         />
       )}
       {result.questions.some((q) => q.answer?.transcript === "done") && (

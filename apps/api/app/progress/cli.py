@@ -5,6 +5,7 @@
         [--baseline] [--on 2026-11-20]
     uv run python -m app.progress.cli add --learner ID --skill speaking --paper "Mock 1" --timed \\
         --band 6.5 --marked-by trained_rater --criteria fc=7,lr=7,gra=6,p=7
+    uv run python -m app.progress.cli from-rater --learner ID --sitting ID
     uv run python -m app.progress.cli schedule --learner ID
     uv run python -m app.progress.cli report --learner ID [--out ../../data/private/progress.json]
 
@@ -94,6 +95,47 @@ def results(conn: psycopg.Connection, learner: str) -> list[Result]:
     ]
 
 
+def from_rater(
+    conn: psycopg.Connection, learner: str, sitting: str, reviewer: str | None = None
+) -> dict[str, Any]:
+    """Enter a rater's marks of a kept Speaking test as one Speaking result (step 5.10).
+
+    The bands are the rater's own: nothing is averaged or rounded here. A label with no overall
+    band, or a test already entered, is refused.
+    """
+    row = conn.execute(
+        "select test_id,started_at::date from speaking_tests where id::text=%s "
+        "and learner_id::text=%s and mode='exam'",
+        (sitting, learner),
+    ).fetchone()
+    if row is None:
+        raise ValueError("that is not this learner's examiner test")
+    found = conn.execute(
+        "select l.detail,l.labelled_at::date,r.id::text from labels l "
+        "join reviewers r on r.id=l.reviewer_id where l.content_type='speaking_test' "
+        "and l.content_id=%s and l.aspect='criteria' and l.role='ielts_rater' "
+        "and (%s::text is null or r.id::text=%s) order by l.labelled_at desc",
+        (sitting, reviewer, reviewer),
+    ).fetchall()
+    if not found:
+        raise ValueError("no rater has marked this test")
+    if len({f[2] for f in found}) > 1:
+        raise ValueError("more than one rater marked it: say which with --reviewer")
+    detail, taken_on, _ = found[0]
+    if detail.get("overall") is None:
+        raise ValueError("the rater gave no overall band: ask them to add it")
+    paper = f"NodeTrail {row[0]} {sitting[:8]}"
+    if conn.execute(
+        "select 1 from progress_tests where learner_id::text=%s and paper=%s", (learner, paper)
+    ).fetchone():
+        raise ValueError("this test is already entered")
+    r = Result(
+        taken_on, "speaking", paper, True, "trained_rater",
+        band=float(detail["overall"]), criteria=detail["bands"],
+    )  # fmt: skip
+    return {"id": add(conn, learner, r), "paper": paper, "band": r.band, "criteria": r.criteria}
+
+
 def when(conn: psycopg.Connection, learner: str, today: date) -> dict[str, Any]:
     row = conn.execute(
         "select min(taken_on) filter (where baseline), max(taken_on) from progress_tests "
@@ -127,6 +169,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database
     a.add_argument("--baseline", action="store_true")
     a.add_argument("--criteria", help="the rater's four bands, e.g. fc=7,lr=7,gra=6,p=7")
     a.add_argument("--on", type=date.fromisoformat, default=date.today())
+    f = sub.add_parser("from-rater", help="enter a rater's marks of a kept Speaking test")
+    f.add_argument("--learner", required=True)
+    f.add_argument("--sitting", required=True)
+    f.add_argument("--reviewer", help="only if more than one rater marked it")
     for name in ("schedule", "report"):
         p = sub.add_parser(name)
         p.add_argument("--learner", required=True)
@@ -145,6 +191,11 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database
                 }
             except (ValueError, psycopg.errors.IntegrityError) as err:
                 parser.error(str(err).splitlines()[0])
+        elif args.cmd == "from-rater":
+            try:
+                out = from_rater(conn, args.learner, args.sitting, args.reviewer)
+            except ValueError as err:
+                parser.error(str(err))
         elif args.cmd == "schedule":
             out = when(conn, args.learner, date.today())
         else:

@@ -212,6 +212,15 @@ export interface Answered {
   feedback: Feedback | null;
   reports: Report[];
 }
+/** A rater's marks of this test (step 5.10): the rater's own numbers, never computed here. */
+export interface RaterReview {
+  rater: string;
+  bands: Record<string, number>;
+  overall: number | null;
+  comment: string | null;
+  segments: { answerId: string; quote: string; comment: string }[];
+  at: string;
+}
 export interface Result {
   id: string;
   test_id: string;
@@ -230,6 +239,8 @@ export interface Result {
   summary: Summary | null;
   /** Step 5.8: the four criteria as plain numbers; null for a result without it. */
   criteria: Criteria | null;
+  /** Step 5.10: what a rater wrote about this test (empty until one has). */
+  raterReviews: RaterReview[];
 }
 export interface MicCheck {
   ok: boolean;
@@ -602,6 +613,32 @@ export function parseAnswered(value: unknown): Answered {
   return answer;
 }
 
+function parseRaterReviews(value: unknown): RaterReview[] {
+  if (value === undefined) return [];
+  return list(value).map((x) => {
+    const r = record(x);
+    const bands = record(r.bands);
+    return {
+      rater: string(r.rater),
+      bands: Object.fromEntries(
+        Object.entries(bands).map(([k, v]) => [k, num(v)]),
+      ),
+      overall:
+        r.overall === null || r.overall === undefined ? null : num(r.overall),
+      comment: maybe(r.comment),
+      segments: list(r.segments).map((y) => {
+        const q = record(y);
+        return {
+          answerId: string(q.answer_id),
+          quote: string(q.quote),
+          comment: string(q.comment),
+        };
+      }),
+      at: string(r.at),
+    };
+  });
+}
+
 export function parseResult(value: unknown): Result {
   const r = record(value);
   return {
@@ -625,6 +662,7 @@ export function parseResult(value: unknown): Result {
     }),
     summary: parseSummary(r.summary),
     criteria: parseCriteria(r.criteria),
+    raterReviews: parseRaterReviews(r.rater_reviews),
   };
 }
 

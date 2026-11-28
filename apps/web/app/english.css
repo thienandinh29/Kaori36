@@ -2880,3 +2880,37 @@ li.is-flash {
   font: inherit;
   margin: 4px 0;
 }
+
+/* A rater marks a kept Speaking test (step 5.10). */
+.nt-rater-answer {
+  border-top: 1px solid var(--line, #ddd);
+  padding-block: 0.75rem;
+}
+.nt-rater-transcript {
+  background: var(--soft, rgba(127, 127, 127, 0.1));
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  user-select: text;
+}
+.nt-rater-segments {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.nt-rater-segments li {
+  display: grid;
+  gap: 0.25rem;
+}
+.nt-rater-bands {
+  display: grid;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+.nt-rater-bands label {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+}

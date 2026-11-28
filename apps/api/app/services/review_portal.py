@@ -26,10 +26,11 @@ import yaml  # type: ignore[import-untyped]
 from fastapi import HTTPException
 from psycopg.types.json import Jsonb
 from psycopg_pool import ConnectionPool
-from pydantic import BaseModel, ConfigDict, Field, TypeAdapter
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, TypeAdapter
 
 from app.reading.items import Item, Mcq, learner_view, presented, to_stored
 from app.reading.pipeline import sha256 as passage_sha256
+from app.services import speaking_rating
 from app.services.reading_review import key_of as reading_key
 from app.services.reading_review import load_passages
 from app.validation.sampling import Sample
@@ -45,6 +46,7 @@ QUEUES: dict[str, tuple[str, str]] = {
     "grammar_item": ("item_ok", "expert_teacher"),
     "vocab_entry": ("entry_ok", "expert_teacher"),
     "speech_target": ("phone_ok", "phonetics_expert"),
+    "speaking_test": (speaking_rating.ASPECT, "ielts_rater"),
 }
 # Other roles a batch may be given (the spec: a phonetics-trained reviewer, or an English teacher).
 OTHER_ROLES: dict[str, frozenset[str]] = {"speech_target": frozenset({"expert_teacher"})}
@@ -56,6 +58,7 @@ REASONS: dict[str, frozenset[str]] = {
         {"definition", "example", "collocation", "form", "gloss", "ipa", "other"}
     ),
     "speech_target": frozenset(),
+    "speaking_test": frozenset(),
 }
 
 
@@ -95,6 +98,15 @@ class Sources:
     pronunciation: Path | None = None  # data/pronunciation
 
 
+class Segment(BaseModel):
+    """A rater's comment on words quoted from one answer's transcript (step 5.10)."""
+
+    model_config = ConfigDict(extra="forbid")
+    answer_id: str = Field(min_length=1, max_length=36)
+    quote: str = Field(min_length=1, max_length=300)
+    comment: str = Field(min_length=1, max_length=300)
+
+
 class PortalLabel(BaseModel):
     model_config = ConfigDict(extra="forbid")
     # Reading: the reviewer's own blind answer, then the verdict on the key.
@@ -104,6 +116,11 @@ class PortalLabel(BaseModel):
     # Text level.
     level: Literal["A1", "A2", "B1", "B2", "C1", "unsure"] | None = None
     note: str | None = Field(default=None, max_length=500)
+    # A kept Speaking test (step 5.10): the rater's own four whole bands, an optional overall band
+    # and comments on quoted passages.
+    bands: dict[str, StrictInt] | None = None
+    overall: float | None = None
+    segments: list[Segment] | None = Field(default=None, max_length=speaking_rating.MAX_SEGMENTS)
 
 
 def token_hash(token: str) -> str:
@@ -260,6 +277,8 @@ class ReviewPortal:
             return self._vocab_view(cid)
         if ctype == "speech_target":
             return self._speech_view(conn, cid)
+        if ctype == "speaking_test":
+            return speaking_rating.view(conn, cid)
         passages = load_passages(self.texts_dir)
         if ctype == "text_level":
             text = passages.get(cid)
@@ -368,6 +387,17 @@ class ReviewPortal:
             raise HTTPException(404, "Bản ghi không còn.")
         return bytes(row[0])
 
+    def answer_audio(
+        self, token: str | None, batch_id: str, content_id: str, answer_id: str
+    ) -> bytes:
+        """One answer's recording of a kept Speaking test in the reviewer's batch (step 5.10)."""
+        with self.pool().connection() as conn:
+            _, _, role = self._reviewer(conn, token)
+            ctype, _, ids = self._batch(conn, batch_id, role)
+            if ctype != "speaking_test" or content_id not in ids:
+                raise HTTPException(404, "Không có bản ghi này.")
+            return speaking_rating.audio(conn, content_id, answer_id)
+
     def next(self, token: str | None, batch_id: str) -> dict[str, Any]:
         with self.pool().connection() as conn:
             rid, _, role = self._reviewer(conn, token)
@@ -392,7 +422,17 @@ class ReviewPortal:
             ctype, aspect, ids = self._batch(conn, batch_id, role)
             if content_id not in ids:
                 raise HTTPException(404, "Mục này không thuộc đợt kiểm tra.")
-            if ctype != "text_level":
+            value: str
+            detail: dict[str, Any]
+            if ctype == "speaking_test":
+                if body.verdict is not None or body.level is not None:
+                    raise HTTPException(422, "Hãy chấm bốn tiêu chí.")
+                if self._view(conn, ctype, content_id) is None:
+                    raise HTTPException(404, "Bài thi không còn để chấm.")
+                value, detail = speaking_rating.checked(
+                    conn, content_id, body.bands, body.overall, body.segments
+                )
+            elif ctype != "text_level":
                 if body.verdict is None or body.level is not None:
                     raise HTTPException(422, "Hãy chọn đánh giá.")
                 reasons = REASONS[ctype]
@@ -400,7 +440,7 @@ class ReviewPortal:
                     raise HTTPException(422, "Hãy chọn lý do.")
                 if body.reason is not None and body.reason not in reasons:
                     raise HTTPException(422, "Lý do không hợp lệ.")
-                value: str = body.verdict
+                value = body.verdict
                 answer = body.answer
                 if ctype == "reading_item" and answer is not None:
                     answer = _stored_letter(conn, content_id, answer)

@@ -1122,6 +1122,34 @@ export const vi = {
         target: "Âm cần nghe",
         prompt: "Âm này được phát đúng hay sai?",
       },
+      speakingTest: {
+        intro:
+          "Nghe từng câu trả lời và chấm bốn tiêu chí theo band descriptors của IELTS. Bạn không thấy số đo hay gợi ý nào của máy: chỉ có bản ghi và lời chép tự động.",
+        transcriptNote:
+          "Máy chép lại, có thể sai: hãy tin bản ghi hơn lời chép.",
+        noTranscript: "Chưa có lời chép cho câu này.",
+        part: "Phần",
+        seconds: "giây",
+        selectHint:
+          "Bôi đen một đoạn trong lời chép rồi bấm “Nhận xét đoạn này” để ghi nhận xét về đoạn đó.",
+        addSegment: "Nhận xét đoạn này",
+        noSelection: "Hãy bôi đen một đoạn trong lời chép của câu này trước.",
+        segmentComment: "Nhận xét",
+        segmentsTitle: "Nhận xét theo đoạn",
+        remove: "Bỏ",
+        bandsTitle: "Điểm theo tiêu chí (band nguyên 0–9)",
+        criteria: {
+          fc: "Trôi chảy và mạch lạc",
+          lr: "Vốn từ",
+          gra: "Ngữ pháp: đa dạng và chính xác",
+          p: "Phát âm",
+        } as Record<string, string>,
+        overall: "Band tổng (không bắt buộc; bước 0,5)",
+        overallNone: "Chưa cho",
+        comment: "Nhận xét chung (tối đa 500 ký tự)",
+        save: "Lưu bài chấm",
+        needBands: "Hãy chấm đủ bốn tiêu chí.",
+      },
       tfng: { true: "TRUE", false: "FALSE", not_given: "NOT GIVEN" } as Record<
         string,
         string
@@ -1375,6 +1403,19 @@ export const vi = {
       saving: "Đang lưu các câu trả lời…",
       saveFailed: (n: number) =>
         `${n} câu trả lời không lưu được (mạng hoặc máy chủ). Các câu khác đã được lưu.`,
+      raterTitle: "Nhận xét của giám khảo",
+      raterNote:
+        "Đây là điểm và nhận xét của chính người chấm; NodeTrail không tính hay làm tròn gì thêm.",
+      raterBy: "Người chấm",
+      raterOverall: "Band tổng",
+      raterNoOverall: "chưa cho",
+      raterCriteria: {
+        fc: "Trôi chảy và mạch lạc",
+        lr: "Vốn từ",
+        gra: "Ngữ pháp",
+        p: "Phát âm",
+      } as Record<string, string>,
+      raterSegments: "Nhận xét theo đoạn",
       resultTitle: "Nghe lại bài thi",
       resultIntro:
         "Từng câu hỏi với câu trả lời của bạn. Chưa có điểm hay nhận xét: các số đo (tốc độ, ngắt nghỉ) và nhận xét đến ở các bước sau.",

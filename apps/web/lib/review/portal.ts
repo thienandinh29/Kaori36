@@ -87,8 +87,35 @@ export interface SpeechView {
   startMs: number;
   endMs: number;
 }
+export interface RaterAnswer {
+  id: string;
+  questionId: string;
+  part: number;
+  question: string;
+  seconds: number;
+  /** The machine's transcript (a reading aid, may be wrong), or null. */
+  transcript: string | null;
+}
+/** A kept Speaking test to mark (step 5.10): only questions, recordings and the transcript. */
+export interface SpeakingTestView {
+  contentType: "speaking_test";
+  contentId: string;
+  answers: RaterAnswer[];
+}
 export type View =
-  ReadingView | TextView | GrammarView | VocabView | SpeechView;
+  | ReadingView
+  | TextView
+  | GrammarView
+  | VocabView
+  | SpeechView
+  | SpeakingTestView;
+export const CRITERIA = ["fc", "lr", "gra", "p"] as const;
+export type Criterion = (typeof CRITERIA)[number];
+export interface Segment {
+  answer_id: string;
+  quote: string;
+  comment: string;
+}
 export interface Next {
   total: number;
   done: number;
@@ -102,7 +129,13 @@ export type PortalLabel =
       reason?: Reason;
       note?: string;
     }
-  | { level: Level | "unsure"; note?: string };
+  | { level: Level | "unsure"; note?: string }
+  | {
+      bands: Record<Criterion, number>;
+      overall?: number;
+      segments?: Segment[];
+      note?: string;
+    };
 
 /**
  * The token from a link `/kiem-duyet#<token>`, else the one kept for this tab.
@@ -211,6 +244,22 @@ export function parseNext(value: unknown): Next {
         startMs: ms(r.start_ms),
         endMs: ms(r.end_ms),
       };
+    else if (kind === "speaking_test")
+      item = {
+        contentType: kind,
+        contentId: string(r.content_id),
+        answers: list(r.answers).map((a) => {
+          const x = record(a);
+          return {
+            id: string(x.id),
+            questionId: string(x.question_id),
+            part: count(x.part),
+            question: string(x.question),
+            seconds: ms(x.seconds),
+            transcript: maybe(x.transcript),
+          };
+        }),
+      };
     else throw new DataError("contract");
   }
   return {
@@ -263,6 +312,28 @@ export function reviewClient(
       try {
         response = await fetcher(
           `/api/backend/review/${itemPath(batch, contentId)}/audio`,
+          {
+            headers: { "X-Reviewer-Token": token },
+            cache: "no-store",
+            signal: AbortSignal.timeout(25000),
+          },
+        );
+      } catch {
+        throw new DataError("network");
+      }
+      if (!response.ok) throw new DataError("failed", response.status);
+      return response.blob();
+    },
+    /** One answer of a kept Speaking test (step 5.10), fetched with the token header. */
+    answerAudio: async (
+      batch: string,
+      sitting: string,
+      answer: string,
+    ): Promise<Blob> => {
+      let response: Response;
+      try {
+        response = await fetcher(
+          `/api/backend/review/${itemPath(batch, sitting)}/answers/${encodeURIComponent(answer)}/audio`,
           {
             headers: { "X-Reviewer-Token": token },
             cache: "no-store",
