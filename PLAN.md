@@ -62,7 +62,7 @@ target is recorded with the number and the reason, never hidden.
 | CP | Work | Status |
 |---|---|---|
 | CP1 | Texts: 30 OpenStax texts (B2–C1, licence read by the owner); Simple English Wikipedia (A2–B1) must be fetched on the owner's laptop | partly done (OpenStax done) |
-| CP2a | Generation (DeepSeek) and blind check (free Ernie), every call logged with a cost cap; a daily batch checks up to 45 questions | built, running daily |
+| CP2a | Generation (DeepSeek) and blind check (free Ernie), every call logged with a cost cap; a daily batch checked up to 45 questions (19–28 Nov) | done: 267 verified, 14 needs_review; 76 stale unchecked dropped; daily task off |
 | CP2b | Planted-error test of the checker on Reading items (50 faulty + 50 good) | next (needs the bank; "two defensible answers" faults need a teacher) |
 | CP3 | Owner's review queue (`/duyet-doc`, by passage, keyboard) and the agreement report | built; the owner's review of 52 questions pending |
 | CP4 | Reading practice and timed tests (`/doc`), Silver questions only | built |
@@ -92,7 +92,7 @@ target is recorded with the number and the reason, never hidden.
    errors per opportunity next to sentence complexity, not a band. A band closer to the examiner's (step 2.12: descriptor caps,
    a model per criterion) is built and compared with the pinned scorer by `writing_score develop`; it is measured only on
    examiner-banded essays, which are the owner's to collect.
-5. **Ongoing:** the daily Reading blind-check batch; fixes from the owner's use.
+5. **Ongoing:** fixes from the owner's use (the daily Reading blind-check batch ended 28 Nov).
 
 ## Research tracks (`research/`)
 | Id | Question | Status |
@@ -147,6 +147,7 @@ report against a teacher (phase 4); fluency measures and the tester report (phas
 ## Log
 | Date | Change |
 |---|---|
+| 2026-11-28 | Reading blind checks done (CP2a, `step-4.2e.md` T5), owner's decision: the daily task is off; 267 verified, 14 needs_review, 2 approved, 6 rejected. The 76 unchecked questions of passages replaced on 20 Nov (never checkable) dropped as stale by the new `itemfile drop-stale`; import carries the drop and the label backfill skips them. 1 headings question stays unchecked (the free checker never answered) |
 | 2026-11-28 | Writing: seconds per stage of an essay's analysis are recorded (owner's go): `analyse`, `checks`, `band`, `corrections`, `feedback`, `structure`, `evidence` and `total`, in the stored result under `_timings` (never sent to the browser) and in the log, to decide the web page's polling limit and any parallel model calls from measurements. No migration. Note in `step-2.1.md`; not yet read on real essays |
 | 2026-11-28 | Speaking 5.3b built (`step-5.3b.md`), owner's go "build 5.3b": the model's written feedback on one answer's transcript, asked by a button after a notice, written by the worker through the gateway (task `speaking_feedback`), 2–5 points each quoting the transcript (checked by code: a point whose quote is not an exact substring is dropped; so are a missing-ending point and any talk of a band), labelled "gợi ý từ AI"; never a score, never evidence, owner only. **The consent wording is still the owner's decision: the notice is a draft marked "Bản nháp".** Migration 0053. Run for real on a synthetic transcript: 4 checked points, US$0.002; quality not measured |
 | 2026-11-28 | Writing 2.12 part 2 built (`specs/writing/step-2.12.md`, "Build note, part 2"): `writing_score develop` now compares five band methods on the same folds (constant, feature baseline, the pinned scorer, a per-criterion descriptor model, and the mean of the last two) with QWK intervals, per-criterion QWK, range coverage, the effect of each cap, and a recommendation among the servable methods that says whether it clearly beats the baseline; the owner's choice is stored in `scorer.yaml` (`method`, `descriptors`) with `--write-descriptors`; `band_for` serves it (no band without a LanguageTool analysis). A flaw found while testing: the model kind was decided inside each fold; now once for the whole development set. Run for real on synthetic essays only. Nothing is measured on examiner-banded essays and no learner sees a different band |
