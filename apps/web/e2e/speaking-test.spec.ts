@@ -409,3 +409,157 @@ test("an answer's AI feedback: the notice first, then checked points with their 
   await expect(block).not.toContainText(/band|điểm số/i);
   expect(asked).toBe(1);
 });
+
+test("an answer shows your sentence with the hints in it, a pause strip, and a button to practise it again (step 5.7)", async ({
+  page,
+}) => {
+  const id = "99999999-9999-4999-8999-999999999991";
+  const answer = "99999999-9999-4999-8999-999999999992";
+  const practice = "99999999-9999-4999-8999-999999999993";
+  const text = "My sister have two cat and I talk to talk to God";
+  const words = text.split(" ").map((word, i) => ({
+    word,
+    start: i * 0.5,
+    end: i * 0.5 + 0.4,
+  }));
+  const language = {
+    skipped: null,
+    guard: {
+      templates: [],
+      template_words: 0,
+      repeated_words: 0,
+      repeated_sentences: [],
+      prompt_overlap: null,
+      off_topic: false,
+    },
+    vocabulary: {
+      words: 12,
+      mtld: null,
+      beyond_b1_share: null,
+      unknown_share: null,
+      repeated: [],
+    },
+    repeats: [{ text: "talk to", start_s: 3.5, end_s: 5.4 }],
+    hints: [
+      {
+        kind: "grammar",
+        text: "have",
+        suggestion: "has",
+        message_en: "Use has.",
+        start_s: 1.0,
+        end_s: 1.4,
+      },
+      {
+        kind: "ending",
+        text: "cat",
+        suggestion: "cats",
+        message_en: "m",
+        start_s: 2.0,
+        end_s: 2.4,
+      },
+    ],
+  };
+  await asLearner(page, LEARNER);
+  await page.route(`**/api/backend/speaking/tests/${id}?*`, (route) =>
+    route.fulfill({
+      json: {
+        id,
+        test_id: "t01",
+        title: "Home, music and a journey",
+        keep: false,
+        started_at: "2026-11-28T09:00:00+00:00",
+        finished_at: "2026-11-28T09:14:00+00:00",
+        cue_card: {
+          task: "Describe a journey.",
+          points: ["a", "b", "c"],
+          explain: "and why.",
+        },
+        part3_theme: "travel",
+        questions: [
+          {
+            id: "p1-1-1",
+            part: 1,
+            text: "Do you live in a house or an apartment?",
+            answer: {
+              id: answer,
+              seconds: 7,
+              problems: [],
+              audio: false,
+              delete_after: null,
+              transcript: "done",
+              text,
+              words,
+              measures: {
+                words: 12,
+                recording_seconds: 7,
+                speaking_seconds: 6,
+                short: true,
+                speech_rate: 120,
+                articulation_rate: 140,
+                pauses: {
+                  count: 2,
+                  per_minute: 20,
+                  between_clauses: 1,
+                  inside_clause: 1,
+                  long: 0,
+                  longest_seconds: 0.9,
+                },
+                fillers: { count: 0 },
+                longest_run: { words: 5, seconds: 2.4 },
+                asked_seconds: 40,
+                share_of_time: 0.15,
+                timeline: [
+                  [0.1, 2.6],
+                  [3.4, 4.5],
+                  [5.4, 6.4],
+                ],
+                pause_marks: [
+                  { start: 2.6, end: 3.4, kind: "inside", long: false },
+                  { start: 4.5, end: 5.4, kind: "between", long: false },
+                ],
+              },
+              language,
+              feedback: null,
+            },
+          },
+        ],
+        summary: null,
+      },
+    }),
+  );
+  let started: unknown = null;
+  await page.route("**/api/backend/speaking/practice?*", async (route) => {
+    started = route.request().postDataJSON();
+    await route.fulfill({
+      json: { id: practice, keep: false, try_no: 1, asked_seconds: 40 },
+    });
+  });
+  await page.goto(`/noi/thi/${id}`);
+  const inline = page.getByTestId("inline-text");
+  // a grammar hint: the word struck, the suggestion beside it
+  await expect(inline.locator("del", { hasText: "have" })).toBeVisible();
+  await expect(inline.locator("ins", { hasText: "has" })).toBeVisible();
+  // a missing ending is underlined, never struck
+  await expect(inline.locator(".nt-mark-ending")).toContainText("cat → cats");
+  await expect(inline.locator("del", { hasText: "cat" })).toHaveCount(0);
+  // a repeat is muted, never struck
+  await expect(inline.locator(".nt-mark-repeat")).toContainText(
+    "talk to talk to",
+  );
+  await expect(inline.locator("del")).toHaveCount(1);
+  await expect(page.getByTestId("inline-legend")).toContainText("có thể sai");
+  // the pause strip draws the same two pauses the numbers count
+  await expect(page.getByTestId("pause-strip")).toBeVisible();
+  await expect(page.getByTestId("pause-mark")).toHaveCount(2);
+  await expect(page.getByTestId("pause-strip")).not.toContainText(
+    /điểm số|band/i,
+  );
+  // practise this answer again: starts guided practice on that very question
+  await page.getByTestId("improve-answer").click();
+  await expect(page).toHaveURL(new RegExp(`/noi/luyen/${practice}`));
+  expect(started).toMatchObject({
+    test_id: "t01",
+    question_id: "p1-1-1",
+    consent: "speaking-v1",
+  });
+});

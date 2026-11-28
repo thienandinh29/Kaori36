@@ -1427,6 +1427,18 @@ export const vi = {
       repeatsNote:
         "Nói lặp là ngập ngừng, không phải lỗi ngữ pháp, nên chỉ được đếm ở đây.",
       repeatsCount: (n: number) => `${n} lần`,
+      inlineLegend:
+        "Chữ gạch đỏ: gợi ý bỏ hoặc sửa · chữ xanh: gợi ý thay · nét đứt: đuôi -s/-ed có thể thiếu · nét chấm: nói lặp, không phải lỗi. Chỉ là gợi ý, có thể sai; chạm vào để nghe lại.",
+      pauseTitle: "Bạn nói và ngắt ở đâu",
+      pauseLegend:
+        "Đoạn đậm: lúc bạn nói. Khoảng trống: chỗ ngắt (viền cam: trong mệnh đề, xám: giữa hai mệnh đề, đỏ: từ 2 giây). Chỉ vẽ lại các số bên trên, không phải điểm; chạm vào để nghe từ chỗ đó.",
+      pauseAria: (count: number, seconds: number) =>
+        `Đường thời gian dài ${seconds.toFixed(0)} giây, ${count} chỗ ngắt`,
+      pauseInside: (s: number) => `ngắt ${s.toFixed(1)} giây trong mệnh đề`,
+      pauseBetween: (s: number) => `ngắt ${s.toFixed(1)} giây giữa hai mệnh đề`,
+      pauseLongTag: "từ 2 giây trở lên",
+      improve: "Luyện lại câu này",
+      improving: "Đang mở…",
       languageShort:
         "Câu trả lời dưới 15 giây nói: chỉ có số đo, chưa có góp ý ngôn ngữ.",
       languageFailed: "Không kiểm tra được ngôn ngữ của câu này.",

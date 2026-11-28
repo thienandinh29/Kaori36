@@ -2694,3 +2694,73 @@ details[data-testid="all-issues"] > summary {
   cursor: pointer;
   padding: 6px 0;
 }
+
+/* Step 5.7: the transcript with the hints in it, and the pause strip. Suggestions only, never a score. */
+.nt-inline {
+  line-height: 1.9;
+}
+.nt-mark {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 1px;
+  text-align: inherit;
+}
+button.nt-mark {
+  cursor: pointer;
+}
+.nt-mark del {
+  color: #b4384c;
+  background: rgba(220, 80, 100, 0.14);
+  text-decoration-thickness: 2px;
+}
+.nt-mark ins {
+  color: #1f6fb0;
+  background: rgba(60, 130, 200, 0.14);
+  font-weight: 600;
+  text-decoration: none;
+}
+.nt-mark-ending {
+  text-decoration: underline dashed;
+  text-underline-offset: 4px;
+}
+.nt-mark-ending small {
+  color: #1f6fb0;
+}
+.nt-mark-repeat {
+  text-decoration: underline dotted;
+  text-underline-offset: 4px;
+  opacity: 0.72;
+}
+.nt-pause {
+  margin: 6px 0;
+}
+.nt-pause-svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+}
+.nt-pause-svg.is-playable {
+  cursor: pointer;
+}
+.nt-pause-base {
+  fill: var(--nt-line, #e5ded3);
+}
+.nt-pause-speech {
+  fill: #55585f;
+}
+.nt-pause-mark {
+  fill: rgba(255, 255, 255, 0.55);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.nt-pause-inside {
+  stroke: #e69a1c;
+}
+.nt-pause-between {
+  stroke: #8a8d94;
+}
+.nt-pause-long {
+  stroke: #d6384c;
+}

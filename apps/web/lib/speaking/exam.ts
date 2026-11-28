@@ -77,8 +77,19 @@ export interface TimedWord {
   end: number;
 }
 /** Step 5.2: numbers about how an answer was spoken. Never a score or a verdict. */
+/** Step 5.7: one pause, where it fell and how long it was (never a verdict). */
+export interface PauseMark {
+  start: number;
+  end: number;
+  kind: "between" | "inside";
+  long: boolean;
+}
 export interface Measures {
   words: number;
+  recording_seconds: number | null;
+  /** the stretches spoken, in seconds; empty for an answer measured before step 5.7 */
+  timeline: [number, number][];
+  pause_marks: PauseMark[];
   speaking_seconds: number;
   short: boolean;
   speech_rate: number | null;
@@ -289,6 +300,29 @@ function parseMeasures(value: unknown): Measures | null {
   const run = record(m.longest_run);
   return {
     words: num(m.words),
+    recording_seconds: maybeNum(m.recording_seconds),
+    timeline:
+      m.timeline === null || m.timeline === undefined
+        ? []
+        : list(m.timeline).map((x): [number, number] => {
+            const pair = list(x);
+            return [num(pair[0]), num(pair[1])];
+          }),
+    pause_marks:
+      m.pause_marks === null || m.pause_marks === undefined
+        ? []
+        : list(m.pause_marks).map((x) => {
+            const k = record(x);
+            const kind = string(k.kind);
+            if (kind !== "between" && kind !== "inside")
+              throw new DataError("contract");
+            return {
+              start: num(k.start),
+              end: num(k.end),
+              kind,
+              long: flag(k.long),
+            };
+          }),
     speaking_seconds: num(m.speaking_seconds),
     short: flag(m.short),
     speech_rate: maybeNum(m.speech_rate),
