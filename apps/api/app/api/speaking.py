@@ -152,6 +152,21 @@ def create_router(service: SpeakingTests) -> APIRouter:
         service.unreport(learner_id, report_id, session)
         return Response(status_code=204)
 
+    @router.get("/speaking/tests/{sitting_id}/estimate")
+    def estimate_state(
+        sitting_id: str, learner_id: str = LEARNER, session: str | None = SESSION
+    ) -> dict[str, Any]:
+        return service.estimate_state(learner_id, sitting_id, session)
+
+    @router.post("/speaking/tests/{sitting_id}/estimate", status_code=202)
+    def estimate(
+        sitting_id: str,
+        body: FeedbackIn,
+        learner_id: str = LEARNER,
+        session: str | None = SESSION,
+    ) -> dict[str, Any]:
+        return service.request_estimate(learner_id, sitting_id, body.consent, session)
+
     @router.get("/speaking/answers/{answer_id}/feedback")
     def feedback_state(
         answer_id: str, learner_id: str = LEARNER, session: str | None = SESSION

@@ -64,6 +64,7 @@ import {
   type StartedTry,
 } from "@/lib/speaking/practice";
 import { parseTrend, type Trend } from "@/lib/speaking/criteria";
+import { parseEstimate, type EstimateState } from "@/lib/speaking/estimate";
 import {
   parseAnswerSaved,
   parseMicCheck,
@@ -913,6 +914,31 @@ export function englishClient(fetcher: Fetch = (...a) => fetch(...a)) {
       );
       if (f === null) throw new DataError("contract");
       return f;
+    },
+    /** Step 5.11: ask for a trial band range for a finished test (after the notice). */
+    async requestSpeakingEstimate(
+      learnerId: string,
+      sittingId: string,
+      consent: string,
+    ): Promise<void> {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      await post(
+        `speaking/tests/${encodeURIComponent(sittingId)}/estimate?${q}`,
+        { consent },
+      );
+    },
+    async speakingEstimate(
+      learnerId: string,
+      sittingId: string,
+    ): Promise<EstimateState> {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      const e = parseEstimate(
+        await request(
+          `speaking/tests/${encodeURIComponent(sittingId)}/estimate?${q}`,
+        ),
+      );
+      if (e === null) throw new DataError("contract");
+      return e;
     },
     /** Step 5.8: the criteria numbers of the last finished tests and the rater's own criterion bands. */
     async speakingTrend(learnerId: string): Promise<Trend> {

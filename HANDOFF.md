@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 28 Nov 2026, `main` at `d46cc20` (#173 merged: Speaking 5.7 and 5.8); 5.9 and 5.10 are on `feat/speaking-report-playback-rater` (pushed, no pull request yet).
+**Last updated:** 28 Nov 2026, `main` at `e27795d` (#174 merged: Speaking 5.9 and 5.10); Speaking 5.11 (the trial band range) is on `feat/speaking-ai-estimate` (committed locally, not pushed).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,7 +64,18 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, on a pushed branch, no pull request yet (5.9 and 5.10 on `feat/speaking-report-playback-rater`, on top of `main`)
+## Built, not pushed (5.11 on `feat/speaking-ai-estimate`)
+- **Speaking 5.11, a trial band range from an LLM** (`specs/speaking/step-5.11.md`, migration `0055`, **owner's decision on 28 Nov to change the rule**): on a finished full
+  test (all three parts, at least 2 minutes of speech), after a notice (a draft wording), the owner gets a **range of 0.5 to 1 band for Fluency and Coherence, Lexical Resource and
+  Grammatical Range and Accuracy only** (never an overall band, never Pronunciation, never a point, never evidence, never in the progress study), from the transcripts, the official
+  band descriptors (`data/speaking/estimate/descriptors.yaml`) and the software's counts; quotes and ranges checked by code; up to 3 runs per test, the earlier ranges shown; the rater's
+  bands beside it when a rater has marked the test (5.10), a measured comparison and a **warning after 2 misses in the first 3 rated tests**; `python -m app.speaking.estimate compare`.
+  Run for real with DeepSeek (US$0.0125): one invented test gave stable ranges (fc 6-7, 5.5-6.5, 6-7; lr and gra 5-6). **Nothing says it is right until a rater marks a test.**
+  Opening it to anyone else is the owner's decision after the comparison.
+- **Sandbox note:** the Docker daemon in the cloud sandbox stops often; if it will not start, kill `containerd` and `dockerd`, start `containerd` by hand, then `dockerd --containerd=/run/containerd/containerd.sock`,
+  and recreate the database with `docker compose up -d --wait db` (a broken container layer cannot be restarted). The Speaking browser specs that need the real stack fail under `next dev`; run them against `pnpm build` and `next start`.
+
+## Merged in #174 (5.9 and 5.10)
 - **Speaking 5.10, a rater marks a kept test** (`specs/speaking/step-5.10.md`, no migration): `make-batch --content speaking_test --learner ID`
   sends the owner's kept, finished examiner tests to a chosen `ielts_rater`; through `/kiem-duyet` the rater hears each answer, sees the questions and the
   machine transcript (no numbers, hints or AI points), marks the four criteria as whole bands 0-9, may add an overall band, a comment and comments on
@@ -107,7 +118,7 @@ synthetic essays only; the measurement waits on the owner's examiner-banded essa
   checked and measured with `export_review` before it is an issue again.
 
 ## Next (build)
-0. **Owner:** find a trained rater (`dolater.md`, Speaking 5.10); until then the rater page is built but untried by a person.
+0. **Owner:** find a trained rater (`dolater.md`, Speaking 5.10): until then the rater page is untried by a person and the 5.11 range has nothing to be measured against. Take a full test and press "Ước lượng band (thử nghiệm)".
 1. The owner edits the five draft tests (`data/speaking/tests/`) and takes two full tests on `/noi/thi`; rated mocks are
    recorded with `--criteria`; about 20 typed references give 5.1's word error rate (`dolater.md`).
 2. Next build: the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
@@ -140,6 +151,5 @@ Nothing. The daily Reading blind-check task was turned off on 28 Nov (the bank i
 - No phase gate is measured yet; all content is still draft until a teacher reviews it.
 
 ## Already decided, do not reopen
-Speaking: never a band from an LLM, as a point or per criterion; a CEFR level only after SPK-001's bar (changed 27 Nov from
-"no Speaking band"); target 7.0 overall; everything outside the English app is frozen (`AGENTS.md`, "English
+Speaking: no overall band, no Pronunciation band and no single point from an LLM, and no Speaking band as evidence; the only model range is the labelled trial range of 5.11 for three criteria, owner only (changed 28 Nov from "never a band from an LLM"); a CEFR level only after SPK-001's bar; target 7.0 overall; everything outside the English app is frozen (`AGENTS.md`, "English
 only"); Cambridge material never enters the shared bank.
