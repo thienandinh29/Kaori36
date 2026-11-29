@@ -25,7 +25,9 @@ from app.services import speaking_rating
 from app.services.backend import learner_uuid
 from app.services.recordings import RETENTION
 from app.speaking import criteria
+from app.speaking import estimate as estimating
 from app.speaking import reports as reporting
+from app.speaking.estimate_job import answers_of
 from app.speaking.feedback import CONSENT as FEEDBACK_CONSENT
 from app.speaking.feedback import MAX_TRIES as FEEDBACK_TRIES
 from app.speaking.feedback import part_of
@@ -622,6 +624,7 @@ class SpeakingTests:
             "questions": items,
             "criteria": criteria.build(_for_criteria(items)),
             "rater_reviews": marked,
+            "estimate": self._estimate(learner, sitting, finished is not None),
             "summary": pooled(
                 [
                     i["answer"]["measures"]
@@ -707,6 +710,103 @@ class SpeakingTests:
         with self.pool().connection() as conn:
             if not reporting.remove(conn, _uuid(report_id, "báo lỗi"), learner):
                 raise HTTPException(404, "Không tìm thấy báo lỗi.")
+
+    def _estimate(self, learner: UUID, sitting: UUID, finished: bool) -> dict[str, Any] | None:
+        """The trial range's state for a test (step 5.11): the latest run's ranges with quotes, the
+        ranges of earlier runs, the rater's bands beside them and the measured comparison. None for
+        anyone but the owner."""
+        if learner not in self.owners:
+            return None
+        with self.pool().connection() as conn:
+            runs = conn.execute(
+                "select run_no,status,result,finished_at from speaking_estimates "
+                "where sitting_id=%s order by run_no",
+                (sitting,),
+            ).fetchall()
+            why_not = (
+                estimating.eligible(answers_of(conn, sitting))
+                if finished
+                else "Bài thi chưa kết thúc."
+            )
+            marks = speaking_rating.reviews(conn, str(sitting))
+            pairs, _, _ = estimating.collect(conn, str(learner))
+        status = runs[-1][1] if runs else "none"
+        done = [r for r in runs if r[1] == "done"]
+        latest = done[-1] if done else None
+        failed = runs[-1][2].get("failed") if runs and runs[-1][1] == "failed" else None
+        return {
+            "status": status,
+            "failed": failed,
+            "can_ask": why_not is None
+            and status not in ("queued", "working")
+            and len(runs) < estimating.MAX_RUNS,
+            "why_not": why_not,
+            "consent": estimating.CONSENT,
+            "runs_left": estimating.MAX_RUNS - len(runs),
+            "latest": None
+            if latest is None
+            else {
+                "run_no": latest[0],
+                "criteria": latest[2]["criteria"],
+                "at": latest[3].isoformat() if latest[3] else None,
+            },
+            "earlier": [
+                {
+                    "run_no": r[0],
+                    "ranges": {k: [v["low"], v["high"]] for k, v in r[2]["criteria"].items() if v},
+                }
+                for r in done[:-1]
+            ],
+            "rater": None if not marks else marks[-1],
+            "comparison": estimating.comparison(pairs) if pairs else None,
+        }
+
+    def estimate_state(
+        self, learner_id: str, sitting_id: str, session: str | None = None
+    ) -> dict[str, Any]:
+        """The trial range's state alone, for the page that waits for it."""
+        learner = self._owner(learner_id, session)
+        sitting = _uuid(sitting_id, "bài thi")
+        with self.pool().connection() as conn:
+            _, _, finished = self._sitting(conn, learner, sitting)
+        state = self._estimate(learner, sitting, finished is not None)
+        if state is None:
+            raise HTTPException(403, "Ước lượng bằng AI hiện chỉ mở cho chủ dự án.")
+        return state
+
+    def request_estimate(
+        self, learner_id: str, sitting_id: str, consent: str, session: str | None = None
+    ) -> dict[str, Any]:
+        """Queue a trial range for a finished full test (step 5.11). Owner only; the transcripts,
+        the questions and the software's counts are sent to a model provider only after this
+        request, with the notice's version. Never the audio or a name."""
+        learner = self._owner(learner_id, session)
+        if learner not in self.owners:
+            raise HTTPException(403, "Ước lượng bằng AI hiện chỉ mở cho chủ dự án.")
+        if consent != estimating.CONSENT:
+            raise HTTPException(422, "Hãy đọc và đồng ý thông báo trước khi gửi.")
+        sitting = _uuid(sitting_id, "bài thi")
+        with self.pool().connection() as conn:
+            _, _, finished = self._sitting(conn, learner, sitting)
+            if finished is None:
+                raise HTTPException(409, "Bài thi chưa kết thúc.")
+            why_not = estimating.eligible(answers_of(conn, sitting))
+            if why_not is not None:
+                raise HTTPException(409, why_not)
+            runs = conn.execute(
+                "select status from speaking_estimates where sitting_id=%s order by run_no",
+                (sitting,),
+            ).fetchall()
+            if runs and runs[-1][0] in ("queued", "working"):
+                return {"status": runs[-1][0]}
+            if len(runs) >= estimating.MAX_RUNS:
+                raise HTTPException(409, "Đã chạy đủ số lần cho bài thi này.")
+            conn.execute(
+                "insert into speaking_estimates(sitting_id,learner_id,run_no,status,consent,"
+                "requested_at) values (%s,%s,%s,'queued',%s,%s)",
+                (sitting, learner, len(runs) + 1, consent, self.clock()),
+            )
+        return {"status": "queued"}
 
     def feedback_state(
         self, learner_id: str, answer_id: str, session: str | None = None

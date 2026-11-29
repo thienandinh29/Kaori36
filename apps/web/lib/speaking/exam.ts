@@ -1,6 +1,7 @@
 // The examiner test (specs/speaking/step-5.4a.md): strict decoders and the examiner's script, pure and tested.
 import { DataError, record, string } from "@/lib/decode";
 import { parseCriteria, type Criteria } from "./criteria";
+import { parseEstimate, type EstimateState } from "./estimate";
 
 export type Part = 1 | 2 | 3;
 
@@ -241,6 +242,8 @@ export interface Result {
   criteria: Criteria | null;
   /** Step 5.10: what a rater wrote about this test (empty until one has). */
   raterReviews: RaterReview[];
+  /** Step 5.11: the trial band range (owner only); null for anyone else. */
+  estimate: EstimateState | null;
 }
 export interface MicCheck {
   ok: boolean;
@@ -663,6 +666,7 @@ export function parseResult(value: unknown): Result {
     summary: parseSummary(r.summary),
     criteria: parseCriteria(r.criteria),
     raterReviews: parseRaterReviews(r.rater_reviews),
+    estimate: parseEstimate(r.estimate),
   };
 }
 

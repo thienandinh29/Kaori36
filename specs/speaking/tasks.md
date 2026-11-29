@@ -11,7 +11,7 @@
 - [ ] Record 20 answers and type what you said, word for word, for the word error rate; mark the grammar flags right or wrong
 - [ ] Write the cue cards and Part 1 and Part 3 questions (authored, not copied from past papers)
 - [ ] Recruit 10 testers and run the 2-week retention measure; collect later essays to see old errors fall
-- [ ] SPK-001 (after 5.1–5.2 and the licence): fit the models, evaluate on held-out speakers, write the report (negative results kept)
+- [ ] SPK-001 (after 5.1–5.2 and the licence): fit the models, evaluate on the corpus's eval split (no speaker ids: say the overlap), check on the owner's rated mocks, write the report (negative results kept)
 
 **Build (agent), in order:**
 - [x] 5.4a the examiner test before transcription (`step-5.4a.md`, owner's go-ahead 27 Nov): voice examiner, real timing, answers recorded, replay; no model call
@@ -21,6 +21,7 @@
 - [x] 5.3b the model's feedback with checked quotes (`step-5.3b.md`, 28 Nov; owner only, a draft notice until the owner sets the wording)
 - [x] 5.4b guided mode (`step-5.4b.md`, 28 Nov; the strict mock is 5.4a): idea building for Part 2/3 (no scripts), the same question up to three times with shrinking time, numbers side by side; was: 5.4 mock test flow (no band); guided mode: idea building for Part 2/3 (no scripts), the same question up to three times with shrinking time
 - [x] 5.5 invite links, limits, tester report (`step-5.5.md`, 28 Nov; shut until the privacy review: `TESTERS_MAY_RECORD`); the cost cap applies from 5.3b
+- [x] 5.11 a trial band range from an LLM for three criteria, owner only, measured against the rater (`step-5.11.md`, 28 Nov; owner's decision to change the rule)
 - [x] 5.10 a rater marks a kept test through the portal; the owner reads it and enters it in the progress study (`step-5.10.md`, 28 Nov; needs a trained rater to use)
 - [x] 5.9 báo lỗi, fillers in the sentence, the word that follows the audio (`step-5.9.md`, 28 Nov)
 - [x] 5.8 the four criteria as plain numbers with examples, practice and the trend (`step-5.8.md`, 28 Nov)

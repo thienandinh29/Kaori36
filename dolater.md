@@ -137,6 +137,7 @@ contact, payment or thanks) and tick the jobs you want from that person. Add the
 - [ ] **Phase 3.5b:** fine-tuning the recogniser on a GPU notebook. Only worth it if the reviewer's labels show the
   frozen model is the limit (it needs GPU time, and replaces the pinned model).
 - [ ] **Phase 5, Speaking:** the recognition model; the transcript consent wording; accounts for testers.
+- [ ] **Speaking 5.11, built 28 Nov (the trial band range):** (1) set the wording of the notice (a draft in `messages/vi.ts`, `speakingEstimate`); (2) take a full test on `/noi/thi` (all three parts, at least 2 minutes of speech, tick "giữ bản ghi") and press "Ước lượng band (thử nghiệm)" on its result page: up to 3 runs; (3) when a rater has marked the same test (5.10), the page shows the rater beside the ranges; after the tests are marked run `python -m app.speaking.estimate compare --learner YOUR_ID` for how often the rater is inside the range and the sign of the gap. Say whether the ranges look useful or only confident; the app shows a warning on its own after 2 misses in the first 3 rated tests.
 - [ ] **Speaking 5.10, built 28 Nov:** a trained rater to mark a kept mock test. The commands: `python -m app.validation.cli add-reviewer --name ... --role ielts_rater --consented`, then `make-batch --content speaking_test --name ... --learner YOUR_ID`, then `issue-token --reviewer ID` (send the link privately; keep the test with the "giữ bản ghi" choice first). After they mark it: read it on the result page, then `python -m app.progress.cli from-rater --learner YOUR_ID --sitting ID` (needs their overall band). Ask the rater to trust the audio over the machine transcript.
 - [ ] **Speaking 5.4a, built 27 Nov:** edit the five draft examiner tests (`data/speaking/tests/`), then take two
   full tests on `/noi/thi` and say whether the timing and the cut-offs feel like the exam. When a rater bands a mock, record
@@ -153,6 +154,15 @@ contact, payment or thanks) and tick the jobs you want from that person. Add the
   corpus's folder layout so the adapter can be written, and run `python -m app.speaking.spk001 extract MANIFEST` on your laptop
   with the `asr` profile (`COMPOSE_PROFILES=...,asr`, `ASR_URL=http://localhost:8050`). Recognition of about 300 hours is slow on
   4 GB: time one hour first. The model, the evaluation and the report are yours (`research/experiments/SPK-001.yaml`).
+  **After the agent read the papers (29 Nov):** the corpus is 315 h in all and every hour carries a human score (Dev 35 h, Eval 35 h, Train 244 h), so a first run on
+  Dev plus Eval (70 h) is the sensible start; it has no speaker ids (so "held-out speakers" cannot be guaranteed on its split), almost no C1 (5%), and its
+  tasks are Linguaskill-style with short answers (10 to 20 s). The bar was reworded in `SPEC.md` on 29 Nov at your decision ("QWK >= 0.75 on the corpus's eval split, with the
+  speaker overlap said, and agreement with your rated mocks as the only held-out check"). The licence questions can go to support@speakandimprove.com; a draft:
+  "Hello, I am an individual student researcher in Vietnam preparing for IELTS and building a free personal study tool. I would like to request the Speak & Improve
+  Corpus 2025 for non-commercial research. Before I sign, please confirm: (a) may a model that I train on the corpus be run inside my own non-commercial
+  learning tool, for myself and later free for friends and family; (b) may the audio sit in a private free GPU notebook (Kaggle or Colab) that only I can open;
+  (c) may I publish evaluation results (not the data) in a personal portfolio. Thank you."
+
 - [ ] **Wiktionary for vocabulary (new, 26 Nov):** licence read by the owner (CC BY-SA 4.0, dual with GFDL); decide whether
   an enrichment step follows: British IPA for
   713 words that have none, Wiktionary's Vietnamese next to the model's, recordings later after a per-file licence check.

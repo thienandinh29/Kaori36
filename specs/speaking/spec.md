@@ -95,16 +95,29 @@ estimate** may be shown, but only when all of these hold:
 - it comes from a model trained on human-rated speech: the Speak & Improve Corpus 2025 (Cambridge University Press & Assessment,
   CEFR-level holistic scores by trained assessors, non-commercial licence), research track SPK-001
   (`research/experiments/SPK-001.yaml`);
-- that model reached QWK ≥ 0.75 against the human scores on held-out speakers, with the interval reported, and its errors at B2
-  and C1 (where the 7.0 target lies) are reported;
+- that model reached QWK ≥ 0.75 against the human scores on the corpus's evaluation split, with the interval reported, and its errors at B2
+  and C1 (where the 7.0 target lies) are reported. **Reworded 29 Nov 2026, owner's decision:** the corpus records no speaker id or first
+  language and its authors say a speaker may be in both the train and the test sets, so "held-out speakers" cannot be guaranteed on its split;
+  the report says so, and the owner's rated mocks (never used to train or tune) are the only truly held-out check;
 - it is shown as a CEFR level with the IELTS range IELTS publishes for that level (read on IELTS's own page first), labelled
   "ước tính", next to the latest independent rated mock. Never a point such as "7.5", never per criterion (the corpus has
   holistic scores only), never from an LLM;
 - only for a full mock test (all three parts) whose recordings pass the quality check and hold enough speech;
-- it is checked against the owner's rated mocks as they come (N-of-1). Proposed: if the rater's band falls outside the shown
+- it is checked against the owner's rated mocks as they come (N-of-1; the only check that cannot share speakers with training). Proposed: if the rater's band falls outside the shown
   range on 2 of the first 3, the estimate is hidden until the cause is known.
 
-Until all of that holds, no level is shown. The corpus's tasks are not IELTS's three parts and its speakers are not chosen to be
+**28 Nov 2026, owner's decision (the owner is the tester): a trial range from an LLM, as well.** The sentence above, "a band from a
+model reading the transcript has nothing behind it ... It is never shown", is replaced by this: it may be shown **as an experiment,
+owner only, and measured**. Rules: a finished full test (all three parts, enough speech); a **range of 0.5 to 1 band** for Fluency and
+Coherence, Lexical Resource and Grammatical Range and Accuracy only (**never a single point, never an overall band, never Pronunciation**: the model
+cannot hear); the model reads the transcript, the **official band descriptors** and the software's counts, and must quote what it
+bases each range on (quotes checked by code, a criterion without a checked quote is not shown); labelled "thử nghiệm", never evidence, never
+in the progress study, never moves mastery; each run is stored and the ranges of earlier runs are shown (its number moves between runs: that is
+the first thing measured); beside the rater's own bands once a rater has marked the test, with the comparison (how often the rater's band lies in
+the range, with an interval). If the rater's band falls outside the range on 2 of the first 3 rated tests, a warning is shown with the range. It is
+opened to anyone else only by the owner's decision after that comparison (`step-5.11.md`).
+
+Until all of that holds, no CEFR level is shown. The corpus's tasks are not IELTS's three parts and its speakers are not chosen to be
 Vietnamese, so the check on the owner's rated mocks is the only evidence that the estimate carries over. The owner's Speaking
 band still comes from the progress study (`specs/validation/step-v4.md`: an independent mock with a trained rater every 4
 weeks). Measures and feedback stay the product; the level is an extra line, and the page says how it was made.
@@ -134,13 +147,14 @@ mode shows nothing while speaking; and NodeTrail is one part of Speaking practic
 | 5.4a | The examiner test before transcription (`step-5.4a.md`): a voice examiner reads authored Part 1–3 questions with the real timing, each answer recorded, replay afterwards; no model call. Built 27 Nov (owner's go): `/noi/thi` |
 | 5.4 | The mock test flow with timing (5.4a, built); guided mode with idea building and repeated answers (**5.4b, built 28 Nov**: `step-5.4b.md`, `/noi/luyen`); no band (see "The band") |
 | 5.5 | Opening to testers (**built 28 Nov, kept shut**: `step-5.5.md`): invite links, per-tester daily limits, the tester report; recording stays owner-only until the owner sets `TESTERS_MAY_RECORD` after the privacy review. The daily cost cap applies from 5.3b |
+| 5.11 | A trial band range from an LLM, owner only (**built 28 Nov**, `step-5.11.md`): after a notice, a range of 0.5 to 1 band for Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy of a finished full test, read from the transcripts, the official band descriptors and the software's counts, quotes checked by code; up to three runs per test with the earlier ranges shown; the rater's bands beside it and a measured comparison once a rater has marked the test, with a warning after 2 misses in the first 3. Never an overall band, never Pronunciation, never a point, never evidence |
 | 5.10 | A rater marks a kept test (**built 28 Nov**, `step-5.10.md`): the owner sends a kept, finished examiner test to a chosen rater by command; the rater, through the portal, hears each answer and sees the questions and the machine transcript (no numbers, hints or AI points), marks the four criteria as whole bands, may add an overall band, a comment and comments on selected passages; stored as a Gold label; the owner reads the rater's own marks on the result page and enters them into the progress study with `from-rater`. No model call; nothing computed from the bands |
 | 5.9 | "Báo lỗi" on every hint, AI point and transcript (what really was said for a transcript), fillers marked in the sentence, and the word that follows the audio (**built 28 Nov**, `step-5.9.md`): learner feedback (Bronze) that gives a lower bound on how often hints and AI points are wrong and the recogniser's word error rate, without the owner typing 20 references by hand. Migration 0054 |
 | 5.8 | The four IELTS criteria as a page in plain units (**built 28 Nov**, `step-5.8.md`): fluency, vocabulary, grammar numbers pooled over a finished test, each with "Xem ví dụ" and a button to practise the weakest answer, pronunciation "not measured on free speech", the last tests side by side and the rater's own criterion bands in their own table. No band, no bars, no colour that judges |
 | 5.7 | Your sentence with the corrections in it, a pause strip and "practise this answer again" (**built 28 Nov**, `step-5.7.md`): the transcript with each hint at its place (struck and replaced; an ending only underlined; a repeat muted), the speech and the pauses drawn as a strip you can click to hear, and a button that starts guided practice on that question. No score, no new model call |
 | 5.6 | Level estimate (SPK-001), after 5.1–5.2 and the corpus licence: the corpus loader and the same measures on its audio (agent); the model and its report (owner); the level on the mock test's result page only after the bar in "The band" | **Feature extraction built 28 Nov** (`step-5.6.md`: a command from any manifest of recordings to one row of features each, with the app's own measures; the licence gate, held-out speakers and private output are enforced; no corpus touched).
 
-Not in this phase: a native-like or accent score, intonation, a band from a model's opinion, a band per criterion.
+Not in this phase: a native-like or accent score, intonation, a Pronunciation band, an overall band, a single-point band, and any Speaking band as evidence. (28 Nov: a trial range for three criteria, owner only, is in: 5.11.)
 
 ## The owner's direction (17 Nov 2026)
 First help learners pronounce correctly (phase 3). Then a **simulated IELTS Speaking test** that uses both: pronunciation from

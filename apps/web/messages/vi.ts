@@ -1286,6 +1286,57 @@ export const vi = {
       } as Record<string, string>,
       retry: "Thử lại",
     },
+    speakingEstimate: {
+      title: "Ước lượng band của AI",
+      badge: "Thử nghiệm",
+      caveat:
+        "Đây là một khoảng do AI đoán từ bản máy chép lại, bản mô tả band chính thức của IELTS và các số đo của phần mềm. AI không nghe được giọng bạn nên không ước lượng Phát âm và không có band tổng. AI thường chấm nương tay. Không phải điểm thi, không dùng làm bằng chứng và không đưa vào bài đo tiến bộ; điểm thật là điểm giám khảo cho.",
+      button: "Ước lượng band (thử nghiệm)",
+      again: "Chạy lại",
+      runsLeft: (n: number) => `Còn ${n} lần chạy cho bài thi này.`,
+      noticeTitle: "Trước khi gửi bài thi cho AI",
+      noticeDraft:
+        "Bản nháp: chủ dự án sẽ chốt lời lẽ này. Hiện chỉ chủ dự án dùng được nút này.",
+      noticeText:
+        "Khi bạn bấm gửi, các câu hỏi, bản chép chữ của cả bài thi và các số đo của phần mềm (tốc độ nói, ngắt nghỉ, từ đệm…) được gửi tới nhà cung cấp mô hình AI (DeepSeek, qua máy chủ của NodeTrail). Âm thanh không được gửi, tên bạn cũng không. Kết quả được lưu cùng bài thi cho đến khi bạn xóa bài thi.",
+      noticeAgree: "Tôi đã đọc và đồng ý gửi bài thi này",
+      send: "Gửi và nhận ước lượng",
+      waiting: "AI đang đọc bài thi… thường mất khoảng một phút.",
+      tooLong: "Lâu hơn dự kiến. Tải lại trang sau ít phút để xem.",
+      rangeLabel: "Khoảng ước lượng",
+      criteria: {
+        fc: "Trôi chảy và mạch lạc",
+        lr: "Vốn từ",
+        gra: "Ngữ pháp: đa dạng và chính xác",
+      } as Record<string, string>,
+      notShown:
+        "Không hiển thị: AI không đưa ra khoảng hợp lệ có trích dẫn khớp bản chép.",
+      raterBeside: (name: string) => `Giám khảo ${name} chấm`,
+      inside: "nằm trong khoảng",
+      outside: "ngoài khoảng",
+      earlier: "Các lần chạy trước",
+      earlierNote:
+        "Mỗi lần chạy có thể ra khác nhau: đây là độ dao động của chính ước lượng này.",
+      comparisonTitle: "Đã so với giám khảo",
+      comparison: (tests: number) => `Trên ${tests} bài giám khảo đã chấm:`,
+      comparisonLine: (
+        label: string,
+        inside: number,
+        n: number,
+        low: number | null,
+        high: number | null,
+        bias: number | null,
+      ) =>
+        `${label}: giám khảo nằm trong khoảng ${inside}/${n} bài` +
+        (low !== null && high !== null
+          ? ` (khoảng tin cậy 95%: ${Math.round(low * 100)}–${Math.round(high * 100)}%)`
+          : "") +
+        (bias !== null
+          ? `; trung bình điểm giữa khoảng ${bias > 0 ? "cao hơn" : bias < 0 ? "thấp hơn" : "bằng"} giám khảo ${Math.abs(bias).toFixed(1)} band`
+          : ""),
+      warning:
+        "Cảnh báo: ước lượng này đã lệch giám khảo ở ít nhất 2 trong 3 bài chấm đầu tiên. Đừng dựa vào nó cho đến khi biết nguyên nhân.",
+    },
     speakingPractice: {
       title: "Luyện nói có hướng dẫn",
       intro:

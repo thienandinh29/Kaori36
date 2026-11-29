@@ -23,6 +23,7 @@ import { makeExaminer } from "./examiner";
 import { InlineText } from "./inline-text";
 import { PauseStrip } from "./pause-strip";
 import { ReportButton, ReportProvider } from "./report-button";
+import { EstimatePanel } from "./estimate-panel";
 import { RaterReviews } from "./rater-reviews";
 import { TrendTable } from "./trend-table";
 
@@ -451,6 +452,9 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
           onPractice={(id) => void improve(id)}
           busy={improving !== null}
         />
+      )}
+      {result.estimate && result.finished_at !== null && (
+        <EstimatePanel sittingId={result.id} initial={result.estimate} />
       )}
       {result.raterReviews.length > 0 && (
         <RaterReviews
