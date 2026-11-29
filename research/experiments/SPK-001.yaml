@@ -33,7 +33,7 @@ data:
   learner: >
     The owner's full mock tests rated by a trained rater (the progress study, every 4 weeks). Used only to check the
     estimate, never to train or tune it.
-split: the corpus's own train / dev / eval split with speakers held out; tuned on dev only; eval scored once
+split: the corpus's own train / dev / eval split; tuned on dev only; eval scored once. **No speaker id exists in the corpus (see found_on_reading_the_papers): held-out speakers can be guaranteed only for the owner's own tests, not on this split**
 features:
   - fluency from word timings (step 5.2): speech rate, articulation rate, pauses per minute, long pauses, longest fluent run
   - vocabulary from the transcript: share of words above B1 in NodeTrail's word list, lexical diversity
@@ -79,12 +79,43 @@ what_is_shown: >
   range IELTS publishes for it (read on IELTS's own page before it is shown), labelled "ước tính", next to the latest
   rated mock. Never a point band, never per criterion (the corpus has holistic scores only), never from an LLM.
 format_gap: >
-  The corpus's tasks are not IELTS's three parts (to read in its documentation), and its speakers are not chosen to be
-  Vietnamese. The check on the owner's rated mocks is the only evidence that the estimate carries over.
-label_tier: Gold for the corpus's scores (trained human assessors, the corpus's scale); Gold for the owner's rated mocks when the rater is trained
+  Known since the papers were read (29 Nov 2026): the corpus's test is Linguaskill-style, not IELTS's three parts: Part 1
+  interview (six scored questions of 10 to 20 s each), a one-minute opinion long turn, a one-minute description of a
+  diagram, and a communication activity (five questions of up to 20 s); the read-aloud part is not in the corpus. Most answers
+  are therefore short (10 to 20 s), which leaves our per-answer features (MTLD needs 50 words, vocabulary numbers need 15 s of
+  speech, pause rates need time) noisy; scores are per part and for the test as the average of four parts. The learners are free
+  practice-app users from many first languages (no L1 is recorded), not chosen to be Vietnamese, and the computer asks
+  and the learner speaks (monologic, no examiner). The check on the owner's rated mocks is the only evidence that the estimate
+  carries over to IELTS-format speech.
+found_on_reading_the_papers: >
+  29 Nov 2026, arXiv 2412.11986 (the corpus) and 2412.11985 (the challenge), read in full by the agent; the corpus's own
+  documentation and licence are still unread. Six findings that change the design: (1) **There is no speaker id and no L1 in the
+  corpus**, and the authors say a speaker may appear in both the train and the test sets ("insufficient L1 and speaker data"). The
+  premise "QWK on held-out speakers" cannot be checked on the corpus's own split: the eval split may share speakers with train.
+  Proposed (the owner decides, SPEC.md first): the corpus eval split with that caveat said in the report, and the owner's rated mocks as
+  the only truly held-out check; "error by first language" is not possible. (2) **Few C1 examples**: Dev holds 5.0% C1 and 0.2% C1+
+  (about 23 tests of 438; Eval and Train are similar), where the owner's 7.0 target lies, so the B2/C1 confusion will have wide
+  intervals. 70% of the data is B1 to B2. (3) **The scores come from "ELiT human annotators"** (a holistic mark per part, scale 2 to 5.5,
+  A2 to C1+; overall = the mean of four parts); the papers do not say any part was marked twice, so the corpus's scores are Gold
+  as trained annotators' marks, not as double-marked examiner scores. (4) **Sizes**: all 315 h carry human scores (Dev 35.3 h, Eval
+  35.4 h, Train 244.2 h); about 55 h also carry manual transcripts with disfluencies and grammatical error corrections (the
+  papers: Dev 438 and Eval 442 submissions of which about 300 each are fully annotated; Train has 1,742 complete submissions for an
+  overall score and about 3,000 per part). (5) **A published baseline exists**: Whisper small recognition (Dev word error rate 10.4%)
+  plus BERT text graders, overall score on Dev: RMSE 0.445, Pearson 0.746, Spearman 0.750, 73.3% within half a grade and 96.6% within
+  one grade (2412.11985, Table 4). Our bar (QWK >= 0.75) is about that baseline's level, so a model on code-made measures may fall short;
+  say it as a result either way, and compare with that baseline's numbers. (6) **Terms in the paper**: non-commercial academic research
+  use through a form and licence on the ELiT website; the corpus may only be passed to locally stored LLMs, or to commercial LLMs
+  that do not keep it for training. SPK-001 never sends it to a model provider (recognition runs on our own `asr` service; the
+  ready-made scorer is a local model). Questions about the corpus: support@speakandimprove.com.
+extra_use_when_licensed: >
+  The manual transcripts (about 55 h, with disfluencies, hesitations marked, phrase boundaries and forced-alignment times) let the
+  owner measure Speaking steps 5.1 and 5.2 on L2 speech with a reference: Whisper small.en's word error rate and how many hesitation words
+  it keeps (the owner's own typed references are only about 20 answers), and our pause counts against the corpus's phrase times
+  (approximate: HTK forced alignment). Needs licence question (c) if published.
+label_tier: Gold for the corpus's scores (trained human annotators, the corpus's scale); Gold for the owner's rated mocks when the rater is trained
 not_claimed: an IELTS band; criterion scores; anything about Vietnamese learners as a group; use in a paid product
 owner_part: the modelling, the evaluation and the report; the agent builds the corpus loader and reuses 5.1–5.2's measures
 citations_to_check:
-  - Speak & Improve Corpus 2025, arXiv 2412.11986 (the corpus)
-  - Speak & Improve Challenge 2025, arXiv 2412.11985 (tasks and baseline systems; their reported errors set expectations)
+  - Speak & Improve Corpus 2025, arXiv 2412.11986 (the corpus; read 29 Nov 2026)
+  - Speak & Improve Challenge 2025, arXiv 2412.11985 (tasks and baseline systems; read 29 Nov 2026: baseline Table 4 above)
   - IELTS's own page aligning IELTS bands with CEFR levels

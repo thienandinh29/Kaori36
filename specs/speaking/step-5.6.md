@@ -62,3 +62,10 @@ That these features can predict a speaking level (that is the experiment); anyth
   four **synthetic** clips (espeak speech, 5 to 25 s): 4 rows in about 12 s, a second run skipped all four; the 25 s clip had MTLD
   34 over 67 words, the three shorter ones had no vocabulary numbers (under 15 s of speech, as in the app); `data/private` stayed
   out of git. These are plumbing numbers only.
+
+## Fix note (29 Nov 2026)
+The corpus papers say it records no speaker id and no first language, and that a speaker may be in both the train and the test sets. "A speaker in two splits is
+refused" still holds for the owner's own recordings and any manifest that names speakers; for corpus rows the adapter (T3) will leave `speaker` empty and the experiment's
+report must say that held-out speakers cannot be guaranteed on the corpus's own split (`research/experiments/SPK-001.yaml`, "found_on_reading_the_papers"). The corpus
+audio is 16 kHz mono FLAC: convert to WAV first (`ffmpeg -i in.flac -ar 16000 -ac 1 -c:a pcm_s16le out.wav`), and its file lists and annotations are TSV, JSON and STM files.
+No code changed.
