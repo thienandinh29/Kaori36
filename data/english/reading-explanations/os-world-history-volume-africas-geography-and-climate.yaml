@@ -1,0 +1,120 @@
+text_slug: os-world-history-volume-africas-geography-and-climate
+explanations:
+- item_id: os-world-history-volume-africas-geography-and-climate-mcq-1
+  passage_sha256: 899481c3047ddc5b64950154cc2ff74d7b446f0c33dbe6c398eadd36b0ff2322
+  item_sha256: 88dd68c05a4beac473e76b5276122faf9d747060508593b72c578bff38b7e707
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''B. Why the Baka of Central Africa have more gods than the San people'''
+  - 'not a wrong option (or it is the key): ''C. The techniques used by archaeologists to date prehistoric African
+    tools'''
+  - 'not a wrong option (or it is the key): ''D. How modern African governments manage water and soil resources'''
+  - 'wrong options not explained: [''How modern African governments manage water and soil resources'', ''The techniques
+    used by archaeologists to date prehistoric African tools'', ''Why the Baka of Central Africa have more gods
+    than the San people'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-africas-geography-and-climate-mcq-2
+  passage_sha256: 899481c3047ddc5b64950154cc2ff74d7b446f0c33dbe6c398eadd36b0ff2322
+  item_sha256: 5d612aca2da833e495587bfaceba52dbc3ae098af8fb68a0893dd45c3cb6dc3f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - More arid regions, such as the narrow transitional belts separating the savannas from Africa’s deserts
+      - experience less rain and have less fertile soil, producing land that cannot be successfully farmed
+      why_vi: Bạn thấy câu hỏi hỏi loại đất nào không thể trồng trọt thành công. Đoạn văn nói rõ những vùng khô
+        hạn hơn như các dải chuyển tiếp hẹp giữa savan và sa mạc có ít mưa, đất kém màu mỡ, tạo ra đất không thể
+        trồng trọt thành công.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: The northern and southern fringes of the continent
+      quotes:
+      - the northern and southern fringes of the continent, have historically produced environments that foster
+        settled human communities
+      why_vi: Đây là vùng được mô tả là có nước dồi dào, thuận lợi cho các cộng đồng định cư, không phải vùng không
+        trồng được. Chi tiết 'fringes' dễ khiến bạn nhầm với các vùng khô hạn.
+    - trap: opposite
+      index: 1
+      option: The grassy plains of the savannas
+      quotes:
+      - the grassy plains of the savannas
+      - Here abundant rain, adequate forestation, and a host of wildlife provided conditions that could support
+        ever-growing populations
+      why_vi: Đoạn văn nói đồng cỏ savan có mưa dồi dào và nuôi dưỡng các cộng đồng định cư lâu dài, tức là trồng
+        trọt được. Đây là điều ngược lại với câu hỏi.
+    - trap: not_stated
+      index: 3
+      option: The rainforests of Central Africa
+      quotes:
+      - the rainforest-dwelling Baka of Central Africa
+      why_vi: Đoạn văn chỉ nhắc rừng mưa Trung Phi là nơi sinh sống của người Baka, không nói gì về việc vùng này
+        có trồng trọt được hay không. Vì vậy đây không phải đáp án dựa trên bài đọc.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-africas-geography-and-climate-mcq-3
+  passage_sha256: 899481c3047ddc5b64950154cc2ff74d7b446f0c33dbe6c398eadd36b0ff2322
+  item_sha256: b3f554d399b4cc61ffecc36d841b13cc13f9c4a7e3882b21f3c406f143960174
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - built predominantly by women
+      - women also dam small streams to catch fish and carry material gathered while foraging with their husbands
+      why_vi: Đoạn văn nói rõ phụ nữ Baka xây nhà (built predominantly by women), đắp đập nhỏ để bắt cá (dam small
+        streams to catch fish) và mang vật liệu hái lượm về (carry material gathered while foraging). Vì vậy có
+        thể suy ra họ đảm nhận những việc như dựng nhà, đánh cá và hái lượm.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: They hold higher social status than men because they build the huts.
+      quotes:
+      - Men hold a higher social status derived from the fact that they engage in the more hazardous task of hunting
+        and trapping animals.
+      why_vi: Đoạn văn nói đàn ông có địa vị xã hội cao hơn, và lý do là do họ làm công việc săn bắt nguy hiểm hơn,
+        không phải vì phụ nữ xây nhà. Bạn dễ nhầm vì thông tin về xây nhà và địa vị nằm gần nhau.
+    - trap: not_stated
+      index: 2
+      option: They are the only members of the community who interpret the spirits.
+      quotes:
+      - Those who can interpret what those spirits desire have positions of leadership.
+      why_vi: Đoạn văn chỉ nói chung rằng những người giải thích được ý muốn của các linh hồn có vị trí lãnh đạo,
+        nhưng không hề nói đó là phụ nữ hay chỉ riêng phụ nữ. Đây là thông tin không có trong bài.
+    - trap: wrong_part
+      index: 3
+      option: They hunt animals using bows and poison-tipped arrows.
+      quotes:
+      - wild game they hunt using bows, poison-tipped arrows, and traps
+      why_vi: Việc săn bằng cung, mũi tên tẩm độc và bẫy là của đàn ông Baka, không phải phụ nữ. Bạn dễ chọn nhầm
+        vì đây là chi tiết có thật trong bài nhưng gắn với người khác.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - inference
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null

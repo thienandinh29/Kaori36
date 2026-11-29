@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 29 Nov 2026, `main` at `1c7e5e9` (#177 merged: CP4b part 1); CP4b part 2, the planted test (step 4.3f), is on `feat/reading-cp4b-planted` (committed locally, not pushed).
+**Last updated:** 29 Nov 2026, `main` at `dc60520` (#178 merged: CP4b part 2, the planted test); CP4b part 3, the blind trap pick (step 4.3f), is on `feat/reading-cp4b-trap` (committed locally, not pushed).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,7 +64,11 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, not pushed (CP4b part 2, the planted test, on `feat/reading-cp4b-planted`)
+## Built, not pushed (CP4b part 3, the blind trap pick, on `feat/reading-cp4b-trap`)
+- **Owner's decision "go with option 1"** (`step-4.3f.md`, "Part 3"): the checker no longer sees trap names and picks each wrong option's trap from the closed list; a trap is kept only where its pick equals the generator's and is shown only once checked this way (`trap_checked`; the 6 old explanations need `explain check --redo-traps`). `explain generate --kinds`, `explain_planted build --exclude`; the planted test's bar has a third part (trap keep rate at least 50%, an assumption fixed before the run). 2,695 API tests pass.
+- **The fresh planted run is half done: 12 of 40 cases answered**, then the free checker's daily quota ran out (caught 5/5, false alarms 0/7, trap keep 3/6; intervals too wide for a verdict). **Resume on a day with free quota:** `cd apps/api && DEEPSEEK_API_KEY=proxy-injected DEEPSEEK_FREE_MODEL=deepseek-chat OPENROUTER_API_KEY=proxy-injected LLM_USE_ENV_PROXY=1 uv run python -m app.reading.explain_planted run --set ../../evals/verifier/planted-reading-explanations-2.yaml --report ../../evals/baselines/reading-explain-planted-2.json --max-checks 45` (the 28 left may need two days). Then write "Part 3: result" in the step page. US$0.287 of the US$0.30 explanation cap is spent: no more generation without the owner's go.
+
+## Merged in #178 (CP4b part 2, the planted test)
 - **The planted test of the explanation checker was run and the bar was NOT met** (`specs/listening-reading/step-4.3f.md`, "Part 2: result"): `python -m app.reading.explain_planted build | run`; 40 cases from real
   explanations (20 unplanted, 20 with a fault made by code, 5 of each of four kinds). Ernie caught **15 of 20** (75%, exact 95%: 51% to 91%; the bar is 18) with 1 of 20 false alarms: every fault of three kinds (other
   passage's text, a quote from another paragraph, the key's claim naming a wrong option: 15 of 15) and **none of the trap swaps (0 of 5)**, because the check asks whether the passage supports a claim and a trap
@@ -147,7 +151,7 @@ synthetic essays only, and the measurement waits on the owner's examiner-banded 
 0. **Owner:** find a trained rater, even one who marks a few recordings asynchronously (`dolater.md`, Speaking 5.10): until then the rater page is untried by a person and the 5.11 range has nothing to be measured against. Take a full three-part test (at least 2 minutes of speech, "giữ bản ghi" ticked) and press "Ước lượng band (thử nghiệm)". Then read and sign the Speak & Improve licence (email draft in `dolater.md`); after that the agent writes the corpus adapter (needs its folder layout) and the owner times `extract` on Dev plus Eval (70 h; the owner's 8 GB laptop, host outside Docker).
 1. The owner edits the five draft tests (`data/speaking/tests/`) and takes two full tests on `/noi/thi`; rated mocks are
    recorded with `--criteria`; about 20 typed references give 5.1's word error rate (`dolater.md`).
-2. Next build: **the owner decides the fix after the planted test** (`step-4.3f.md`, "Part 2: result"), or the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
+2. Next build: **finish the fresh planted run (part 3, 28 cases left, needs free quota), then the learner pages only if it passes**; or the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
 
 ## Next
 1. **Owner first: try 4.3d on a real test** (`dolater.md`, section 1, ~40 min): one Cambridge Reading passage under exam

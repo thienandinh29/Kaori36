@@ -158,3 +158,14 @@ The planted test showed the check never asked about the trap. Now it does, the w
 
 **Cost:** about 40 new explanations for the fresh set (DeepSeek, cap US$0.15 of the US$0.30 total, US$0.1347 spent in part 2 and US$0.0205 in part 1) and 40 free checker requests (one more day of quota).
 **Not claimed:** that the checker's pick is the true trap (two models agreeing is Bronze, like the tags); that a kept trap is right.
+
+### Part 3: built, run half done (29 Nov 2026)
+Built: the checker sees claims without trap names and picks a trap per wrong option; a trap is kept only where the pick equals the generator's (`trap_proposed`, `trap_checked`, `shown_trap`);
+`explain generate --kinds`, `explain check --redo-traps` (re-checks the 6 explanations of part 1), and `explain_planted build --exclude`, with the planted test's `caught` counting a swapped trap as caught
+when the blind pick differs and a trap keep rate with an exact interval (the bar now has three parts). New tests for the pick, the keep rule and the changed bar; no migration.
+
+Fresh set (seed 2, 40 cases, none from the first set: 20 unplanted, 5 each of `other_text`, `other_paragraph`, `key_for_wrong`, `wrong_trap`): 42 new explanations made for it (US$0.152 of the part's US$0.15 estimate;
+**US$0.287 of the US$0.30 total is spent, so no more explanations can be made inside the cap**). **The free checker's daily quota ran out after 12 of 40 cases** (98 calls, 86 failed, then 84 of 84 failed on a retry):
+so far **caught 5 of 5 (95%: 48% to 100%), false alarms 0 of 7 (0% to 41%), trap keep 3 of 6 (12% to 88%)**. That is 12 cases, which cannot meet or miss a bar: **no verdict yet.** The run resumes where it stopped
+(`python -m app.reading.explain_planted run --set evals/verifier/planted-reading-explanations-2.yaml --report evals/baselines/reading-explain-planted-2.json`) on a day with free quota (about 45 requests a day; 28 cases are left,
+and a case whose reply is unusable is asked again).

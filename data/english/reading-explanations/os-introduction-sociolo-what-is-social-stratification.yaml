@@ -1,0 +1,114 @@
+text_slug: os-introduction-sociolo-what-is-social-stratification
+explanations:
+- item_id: os-introduction-sociolo-what-is-social-stratification-mcq-1
+  passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item_sha256: 52dd4dd0ce43ea3a2d8d61c84406839c00ce232ce454fd328b58840145b327a5
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - But sociologists see how the structure of society affects a person's social standing and therefore is created
+        and supported by society.
+      why_vi: Đoạn văn nói rằng các nhà xã hội học xem tầng lớp xã hội là một hệ thống do xã hội tạo ra và duy trì,
+        ảnh hưởng đến vị thế của mỗi người. Vì vậy đáp án A đúng với ý chính này.
+    wrong:
+    - trap: extreme
+      index: 1
+      option: It is determined entirely by inherited wealth.
+      quotes:
+      - hard work and talent—not inherited wealth, prejudicial treatment, institutional racism, or societal values—determine
+        social mobility
+      why_vi: Đoạn văn chỉ nói của cải thừa kế là một yếu tố, không phải yếu tố duy nhất quyết định tất cả. Từ 'entirely'
+        làm lựa chọn này quá cực đoan so với bài.
+    - trap: not_stated
+      index: 2
+      option: It exists only in the United States.
+      quotes:
+      - Most people and institutions in the United States indicate that they value equality
+      why_vi: Bài chỉ lấy nước Mỹ làm ví dụ về niềm tin bình đẳng, không hề nói tầng lớp xã hội chỉ tồn tại ở Mỹ.
+        Đây là thông tin không có trong bài.
+    - trap: word_match
+      index: 3
+      option: It is the same as geological layers in rock.
+      quotes:
+      - Geologists also use the word “stratification” to describe the distinct vertical layers found in rock.
+      why_vi: Bài chỉ nói các nhà địa chất cũng dùng từ 'stratification' để mô tả các lớp đá, nhưng đó chỉ là cách
+        dùng từ tương tự, không phải ý chính về cách nhà xã hội học nhìn nhận. Bạn dễ bị thu hút vì thấy cùng một
+        từ trong bài.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-what-is-social-stratification-mcq-2
+  passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item_sha256: 44a254c727812875c51df44e3f63049f0a5a5c6f593e438c262969cc46932b67
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - They lack access to the resources and support commonly provided to those whose parents have gone to college.
+      why_vi: Bạn thấy đúng vì đoạn văn nói rõ sinh viên thế hệ đầu tiên thiếu cơ hội tiếp cận các nguồn lực và
+        sự hỗ trợ mà những người có cha mẹ từng học đại học thường được nhận. Đây chính là lý do khiến họ gặp khó
+        khăn hơn các sinh viên khác.
+    wrong:
+    - trap: not_stated
+      index: 0
+      option: They are less talented than students whose parents attended college.
+      quotes:
+      - hard work and talent—not inherited wealth, prejudicial treatment, institutional racism, or societal values—determine
+        social mobility
+      why_vi: Đoạn văn không hề nói sinh viên thế hệ đầu tiên kém tài năng hơn. Cụm 'talent' trong bài nói về việc
+        tài năng quyết định sự thăng tiến xã hội, không liên quan đến so sánh năng lực của hai nhóm sinh viên.
+    - trap: extreme
+      index: 1
+      option: They cannot afford tuition under any circumstances.
+      quotes:
+      - They lack access to the resources and support commonly provided to those whose parents have gone to college.
+      why_vi: Bài chỉ nói họ thiếu nguồn lực và sự hỗ trợ, không hề nói họ không thể chi trả học phí trong bất kỳ
+        hoàn cảnh nào. Cụm 'under any circumstances' là cách nói cực đoan mà đoạn văn không đưa ra.
+    - trap: not_stated
+      index: 3
+      option: They are not permitted to attend college by law.
+      quotes:
+      - They lack access to the resources and support commonly provided to those whose parents have gone to college.
+      why_vi: Đoạn văn không nói có luật nào cấm họ vào đại học. Bài chỉ đề cập họ thiếu nguồn lực và sự hỗ trợ,
+        hoàn toàn khác với việc bị pháp luật ngăn cấm.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-what-is-social-stratification-mcq-3
+  passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item_sha256: d7aa6ac26c0496c91f79096fe009dfd5e37191c90b4da62dec2857aa761434a4
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''A. They are the fairest systems available.'''
+  - 'not a wrong option (or it is the key): ''B. They allow considerable movement between levels.'''
+  - 'not a wrong option (or it is the key): ''C. They permit social relationships between levels.'''
+  - 'wrong options not explained: [''They allow considerable movement between levels.'', ''They are the fairest
+    systems available.'', ''They permit social relationships between levels.'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
