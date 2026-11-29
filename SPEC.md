@@ -3,7 +3,7 @@
 This is the product contract. It says **what** NodeTrail does for a learner and **which rules the code enforces**, so a change
 that breaks one of them is a bug or needs the owner's decision. How we work: `AGENTS.md`. Where we are and what comes next:
 `PLAN.md`. Each feature's detail: `specs/<feature>/`. Status words here: **built** (in the app, tested, in CI), **partly
-built**, **specified** (a spec, no code), **planned**. Last checked against the code: 20 Nov 2026.
+built**, **specified** (a spec, no code), **planned**. Last checked against the code: 29 Nov 2026 (the route count and this date; the feature rows were last read in full on 20 Nov).
 
 ## Positioning and users
 *An English learning app for Vietnamese learners: knows where you are, and leads you onward.* The four IELTS skills, A1 to C1.
@@ -148,8 +148,8 @@ ShareAlike flagged; no real exam passages or past papers.
   `/writing/prompts` (and `/check`), `/writing/tests`, `/essays` (corrections, rewrites, patterns); `/recordings`, `/pronunciation/prompts`; `/reading/*`
   (texts, items, tests, review); `/listening/*` (texts, items, passages); `/shadowing/texts`; `/speaking/*` (the examiner test and guided practice: tests, practice, answers, audio, microphone check); `/speech`; `/speaking/answers/{id}/feedback`; `/testers/*` (redeem an invite, who am I, the research notice); `/review/*` (reviewer
   token in `X-Reviewer-Token`); `/learners` creates a learner id. Contest-era groups (`/topics`, `/graph`, `/tutor`,
-  `/placement`, `/next-item`, `/reviews/due`, `/exam-plan`, `/ask`, `/uploads`, `/code`) remain for other subjects; 79 paths in
-  all on 20 Nov 2026.
+  `/placement`, `/next-item`, `/reviews/due`, `/exam-plan`, `/ask`, `/uploads`, `/code`) remain for other subjects; 103 paths in
+  all on 29 Nov 2026.
 - **Services** (`docker-compose.yml`): db, migrate, api, worker, sandbox, runner, web; opt-in profiles `writing`
   (LanguageTool), `scoring` (band model), `speech` (Piper voice), `pronunciation` (phone recogniser), `asr` (speech recognition for Speaking), `tei` (embeddings).
 
