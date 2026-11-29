@@ -89,3 +89,8 @@ left out. It prints counts only. `--submissions N` keeps the first N submissions
 The mark files' exact names were not sent: the one starting with the split, ending with the part and not the dev subset's is taken, and
 anything else stops the run. Tests: 7 on a made-up corpus with the real layout; ffmpeg checked on a synthetic FLAC (16 kHz, mono, 16-bit).
 **Not run on the real corpus** (no audio yet); the speaker overlap stays unknown (no speaker ids).
+
+Run on the real metadata (the owner, 29 Nov, `--no-convert`, no audio): `{'recordings': 0, 'no_audio': 8825, 'unmarked': 0, 'submissions': 738}`:
+8,825 recordings (dev 5,616 plus eval 3,209) all found their submission's mark, the 738 submissions (dev 438, eval 300) match the counts the
+owner sent, and the mark files were found by the pattern. **The zip extracts into a folder of the same name: the corpus root is the inner
+`sandi-corpus-2025`** (a wrong folder is now named as such). The audio is still to be downloaded.

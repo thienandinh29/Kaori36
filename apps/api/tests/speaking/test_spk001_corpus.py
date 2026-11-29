@@ -134,3 +134,9 @@ def test_the_command_refuses_without_the_licence_note(
     # before anything is read when the note is missing or output would leave data/private
     assert main(["corpus", str(tmp_path), "--out", str(tmp_path / "out")]) == 2
     assert "corpus:" in capsys.readouterr().err
+
+
+def test_a_wrong_corpus_folder_is_named_as_such(tmp_path: Path) -> None:
+    root, private = make_corpus(tmp_path)
+    with pytest.raises(manifest.ManifestError, match="not the corpus folder"):
+        corpus.build(root.parent, private / "out", private, convert=fake_convert, log=print)

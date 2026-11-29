@@ -148,6 +148,11 @@ def build(
     Recordings whose FLAC is not there are counted and left out (the audio is a separate download).
     """
     check_licence(private)
+    if not (root / MARKS).is_dir() or not (root / LISTS).is_dir():
+        raise ManifestError(
+            f"{root} is not the corpus folder: it has no {MARKS} or {LISTS}. "
+            "If the archive extracted into a folder of the same name, give the inner one."
+        )
     if not out.resolve().is_relative_to(private.resolve()):
         raise ManifestError(f"output must be under {private.resolve()} (git-ignored private data)")
     chosen = list(splits)
