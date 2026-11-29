@@ -14,7 +14,7 @@ item in section 1 without the owner's written go is wrong, however green CI is.
 | The product's rules | `SPEC.md`, "Contract" | The one list of rules the code keeps; a change to a rule is the owner's decision, made there first |
 | No Speaking band from a model, except the labelled 5.11 trial range; no free-speech pronunciation marks (a trial is only proposed, not decided in `SPEC.md`) | `SPEC.md` "Scores shown to learners"; `specs/speaking/spec.md` "The band", "Pronunciation" | Wrong marks hurt a learner; 5.11 was a deliberate exception |
 | Fixed gate bars and thresholds | `PLAN.md` gates; `step-4.3f.md` ("at least 18 of 20 caught, at most 2 of 20 alarms, trap keep at least 50%"); `evals/baselines/` | Set before a run so a result cannot be tuned to pass; raise a baseline only with the owner |
-| Merged baselines and committed results | `evals/baselines/*.json`, `evals/verifier/*.yaml` | They are the record, including negative results; never overwrite a past result, add a new file |
+| Merged baselines and committed results | `evals/baselines/*.json`, `evals/verifier/*.yaml` | They are the record, including negative results; never overwrite a past result, add a new file; an incomplete report (`meets_bar: null`) may be completed in place; a completed one is never rewritten |
 | Merged migrations | `supabase/migrations/` (0056 is the latest) | Additive only; never edit one that has been merged |
 | Frozen contest code and data | `AGENTS.md`, "English only: what is frozen" | Keeps CI green only; do not build on it, read it for ideas or refactor it |
 | The owner's review decisions and labelled data | Bronze labels, `data/private/` (git-ignored) | Never overwritten by an import; private data and recordings are never committed |
