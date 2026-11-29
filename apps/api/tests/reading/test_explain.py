@@ -10,7 +10,7 @@ import psycopg
 import pytest
 
 from app.reading import explain as ex
-from app.reading.explain import CheckReply, ClaimMark, ExplainOut
+from app.reading.explain import CheckReply, ClaimMark, ExplainOut, TrapPick
 from app.reading.items import Completion, Headings, Mcq, Tfng, presented
 from app.reading.own_test import MCQ_TRAPS as OWN_MCQ_TRAPS
 from app.reading.pipeline import sha256, store
@@ -186,18 +186,26 @@ def test_the_prompt_shows_the_key_and_the_checker_never_sees_one() -> None:
     assert explanation is not None
     numbered = ex.claims(explanation)
     assert len(numbered) == 4 and numbered[0].startswith(WHY)  # the key's claim is first
-    assert "kiểu bẫy: Lặp từ trong bài nhưng sai nghĩa" in numbered[1]
+    assert "kiểu bẫy" not in numbered[1]  # the checker is never told the trap name
     cp = ex.check_prompt(item, PASSAGE, numbered)
     assert "(KEY)" not in cp and "[1] " in cp and "[4] " in cp and "Skill names" in cp
+    assert "Trap names" in cp and "word_match" in cp
     shown = ex.question_text(item)
     assert shown.splitlines()[0].startswith("What do the bees eat")
     shown_options = [f"{'ABCD'[i]}. {o}" for i, o in enumerate(presented(item).options)]
     assert shown.splitlines()[1:] == shown_options  # the order learners see, not the stored one
 
 
-def reply(marks: list[bool], tags: list[str]) -> CheckReply:
+GOOD_PICKS = {2: "word_match", 3: "not_stated", 4: "outside_knowledge"}  # good_mcq()'s traps
+
+
+def reply(marks: list[bool], tags: list[str], picks: dict[int, str] | None = None) -> CheckReply:
+    """A checker reply: a mark per claim and, by default, a trap pick equal to the generator's."""
+    chosen = GOOD_PICKS if picks is None else picks
     return CheckReply(
-        claims=[ClaimMark(n=i, supported=m) for i, m in enumerate(marks, 1)], tags=tags
+        claims=[ClaimMark(n=i, supported=m) for i, m in enumerate(marks, 1)],
+        tags=tags,
+        traps=[TrapPick(n=n, trap=t) for n, t in chosen.items() if n <= len(marks)],
     )
 
 
@@ -222,13 +230,33 @@ def test_a_check_keeps_supported_parts_and_agreed_tags_and_drops_the_rest() -> N
     key_bad = ex.decide(got.explanation, proposed, reply([False, True, True, True], proposed))
     assert key_bad is not None and key_bad.status == "unsupported" and key_bad.tags == []
     assert ex.decide(got.explanation, proposed, reply([True, True], proposed)) is None  # unmarked
-    extra = CheckReply(claims=[ClaimMark(n=n, supported=True) for n in (1, 2, 3, 4, 9)], tags=[])
+    extra = reply([True] * 4, []).model_copy(
+        update={"claims": [ClaimMark(n=n, supported=True) for n in (1, 2, 3, 4, 9)]}
+    )
     ok = ex.decide(got.explanation, proposed, extra)
     assert (
         ok is not None and ok.status == "verified"
     )  # a claim number that does not exist is ignored
     none_agreed = ex.decide(got.explanation, proposed, reply([True] * 4, []))
     assert none_agreed is not None and none_agreed.tags == []
+
+
+def test_a_trap_name_is_kept_only_where_the_checker_picked_the_same_one() -> None:
+    item = items()["bees-mcq-1"]
+    got = ex.check(good_mcq(), item, PASSAGE)
+    assert got.explanation is not None
+    disagree = {2: "word_match", 3: "opposite", 4: "outside_knowledge"}
+    d = ex.decide(got.explanation, [], reply([True] * 4, [], picks=disagree))
+    assert d is not None and d.explanation is not None and d.status == "verified"
+    shown = [(w["option"], ex.shown_trap(w)) for w in d.explanation["wrong"]]
+    assert [t for _, t in shown] == ["word_match", None, "outside_knowledge"]
+    assert [w["trap_proposed"] for w in d.explanation["wrong"]][1] == "not_stated"
+    assert all(w["trap_checked"] for w in d.explanation["wrong"])
+    assert d.marks and any(m.get("trap_picked") for m in d.marks)
+    # a missing pick, or a name outside the closed list, means the reply is unusable
+    assert ex.decide(got.explanation, [], reply([True] * 4, [], picks={2: "word_match"})) is None
+    bad = {2: "word_match", 3: "made_up", 4: "outside_knowledge"}
+    assert ex.decide(got.explanation, [], reply([True] * 4, [], picks=bad)) is None
 
 
 def test_the_fingerprints_ignore_the_review_status_but_not_the_question() -> None:

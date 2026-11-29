@@ -1,0 +1,132 @@
+text_slug: os-world-history-volume-the-daily-life-of-a-roman-family
+explanations:
+- item_id: os-world-history-volume-the-daily-life-of-a-roman-family-mcq-1
+  passage_sha256: 0ece2ceca525fa646e339a8e323b96890d9e16e8b9a776b44f495705c52d6568
+  item_sha256: 310ceef95157f90d884d5915ef0448ac29a753a9fe6567093b1ef523ba56a1e2
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Ultimately, however, the goal of the paterfamilias was to promote his family’s welfare.
+      why_vi: Bạn thấy câu nêu rõ mục tiêu của paterfamilias là thúc đẩy phúc lợi của gia đình. Đây chính là ý A,
+        còn B và C chỉ là những quyền hạn ông có, không phải mục tiêu chính.
+    wrong:
+    - trap: partly_true
+      index: 1
+      option: To sell his dependents into bondage
+      quotes:
+      - with the power to sell his dependents into bondage or destroy their property
+      why_vi: Bài đọc có nói patriarch có quyền bán người phụ thuộc vào cảnh nô lệ, nên dễ bị hút vào đáp án này.
+        Nhưng đó là một quyền hạn, không phải mục tiêu chính của ông.
+    - trap: partly_true
+      index: 2
+      option: To destroy their property
+      quotes:
+      - with the power to sell his dependents into bondage or destroy their property
+      why_vi: Bài đọc nhắc đến việc ông có thể phá hủy tài sản của người phụ thuộc, nhưng đây chỉ là quyền hạn đi
+        kèm, không phải mục tiêu. Câu hỏi hỏi về mục tiêu chính nên đáp án này không đúng.
+    - trap: opposite
+      index: 3
+      option: To enforce strict obedience without discussion
+      quotes:
+      - His power worked through consensus and deliberation with the other family members.
+      why_vi: Bài đọc nói quyền lực của ông hoạt động thông qua sự đồng thuận và bàn bạc, tức là có thảo luận chứ
+        không phải áp đặt tuân phục tuyệt đối. Vì vậy đáp án này đi ngược lại thông tin trong bài.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-the-daily-life-of-a-roman-family-mcq-2
+  passage_sha256: 0ece2ceca525fa646e339a8e323b96890d9e16e8b9a776b44f495705c52d6568
+  item_sha256: 3349af13a3e67993fea469a607f70df28349b8e42247ed31dbf030611c39d928
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Around age fifteen, boys donned the toga virilis (“toga of manhood”)
+      why_vi: Bạn chỉ cần tìm câu nói về độ tuổi mặc áo toga virilis. Đoạn văn ghi rõ 'Around age fifteen, boys
+        donned the toga virilis', nên đáp án là khoảng mười lăm tuổi.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: Around twelve
+      quotes:
+      - until around the age of twelve
+      why_vi: Con số mười hai trong bài gắn với việc trẻ em học ở trường ngữ pháp, không phải tuổi mặc toga virilis.
+        Bạn dễ nhầm vì đó cũng là một mốc tuổi trong đoạn.
+    - trap: wrong_part
+      index: 2
+      option: Between fourteen and eighteen
+      quotes:
+      - girls commonly married at a young age, usually between fourteen and eighteen years old
+      why_vi: Độ tuổi mười bốn đến mười tám là tuổi các cô gái thường kết hôn, không liên quan đến toga virilis.
+        Đây là mốc tuổi khác trong bài nên dễ gây nhầm lẫn.
+    - trap: wrong_part
+      index: 3
+      option: After inheriting property
+      quotes:
+      - After a son inherited his father’s property
+      why_vi: Bài nói việc thừa kế tài sản là bước xảy ra sau đó trong đời con trai, và nó khiến con trai phải giữ
+        uy tín gia đình, chứ không phải thời điểm nhận toga virilis.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-the-daily-life-of-a-roman-family-mcq-3
+  passage_sha256: 0ece2ceca525fa646e339a8e323b96890d9e16e8b9a776b44f495705c52d6568
+  item_sha256: 37b288f2c5e93ce80eca3cc0e4563f54438c772c3d724c944b8a5214f3590118
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - marriage represented a woman’s coming under the legal control of her husband’s household
+      why_vi: Bạn có thể suy ra điều này từ câu nói rằng hôn nhân đưa người phụ nữ vào sự kiểm soát hợp pháp của
+        gia đình chồng, nên địa vị pháp lý của cô ấy nằm dưới quyền nhà chồng.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: She retained full control of her dowry.
+      quotes:
+      - a wife brought a dowry that became her husband’s property
+      why_vi: Bài đọc nói của hồi môn trở thành tài sản của chồng, tức là người vợ không giữ quyền kiểm soát đầy
+        đủ. Chi tiết về của hồi môn dễ khiến bạn nhầm rằng cô ấy có quyền với nó.
+    - trap: opposite
+      index: 2
+      option: She had equal authority with her husband.
+      quotes:
+      - men held ultimate authority in the family
+      - marriage represented a woman’s coming under the legal control of her husband’s household
+      why_vi: Bài đọc cho thấy quyền lực thuộc về người nam gia trưởng và người vợ nằm dưới quyền kiểm soát của
+        chồng, không hề bình đẳng. Việc nhắc đến vai trò quản lý gia đình của phụ nữ có thể khiến bạn tưởng họ có
+        quyền ngang bằng.
+    - trap: not_stated
+      index: 3
+      option: She could easily divorce without consequences.
+      quotes: []
+      why_vi: Bài đọc không hề nói về việc ly hôn hay hậu quả của nó, nên không thể suy ra điều này. Đây là thông
+        tin không có trong bài chứ không phải điều bài phủ nhận.
+  tags_proposed:
+  - inference
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null

@@ -1,0 +1,302 @@
+text_slug: os-introduction-sociolo-deviance-and-control
+explanations:
+- item_id: os-introduction-sociolo-deviance-and-control-completion-1
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: d9f5827ef6fbf13edfff674e926bcc289b581015161edee9ef85133edafd4bf6
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Both types of sanctions play a role in social control.
+      why_vi: Bạn chỉ cần tìm câu nói rằng cả hai loại sanctions đều đóng vai trò trong 'social control'. Câu cuối
+        bài viết đúng như vậy, nên từ cần điền là 'control'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-completion-2
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 69d23f7cd707be7e818fc5b3c7d3a5411741e2dc65bcc30cf1753a20872fff8e
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - All societies practice social control, the regulation and enforcement of norms.
+      why_vi: 'Bạn chỉ cần tìm câu trong bài nêu rõ định nghĩa: ''social control'' chính là ''the regulation and
+        enforcement of norms'', nên từ cần điền là ''control''.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-completion-3
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 81dc907662b8cfe11495f1d2a17e5d96c3e3b519ef0953f14a53565be077ae07
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - in 1937 Congress passed a federal law banning it
+      why_vi: 'Bạn tìm đúng câu nói về năm 1937: Quốc hội đã thông qua một đạo luật liên bang (federal law) cấm
+        cần sa. Từ cần điền là "federal".'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-mcq-1
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 4518211cbe9a9a78647f5282839b72e70faa871b11b6ebbff4354c6462ea7857
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - 'Deviance may be considered relative: Behaviors may be considered deviant based mostly on the circumstances
+        in which they occurred'
+      - those circumstances may drive the perception of deviance more than the behavior itself
+      why_vi: 'Bạn thấy câu nói deviance có thể mang tính tương đối: hành vi bị coi là lệch lạc chủ yếu dựa vào
+        hoàn cảnh xảy ra, và chính hoàn cảnh dẫn dắt nhận thức về sự lệch lạc hơn cả bản thân hành vi. Vì vậy ý
+        chính là nhận thức về deviance phụ thuộc nhiều vào hoàn cảnh.'
+    wrong:
+    - trap: opposite
+      index: 1
+      option: They are fixed by federal law and rarely change.
+      quotes:
+      - marijuana is once again seen as an important medical treatment and an acceptable recreational pursuit
+      why_vi: Bài viết cho thấy luật và nhận thức về deviance thay đổi theo thời gian, ví dụ marijuana từng bị cấm
+        rồi lại được chấp nhận. Ý này ngược với nội dung bài và dễ bị chọn vì bài có nhắc đến luật liên bang.
+    - trap: extreme
+      index: 2
+      option: They are shared identically by all societies.
+      quotes:
+      - All societies practice social control, the regulation and enforcement of norms.
+      why_vi: Bài chỉ nói các xã hội đều thực hiện social control, chứ không nói nhận thức về deviance giống hệt
+        nhau ở mọi xã hội. Từ 'identically' là cách nói cực đoan, không được bài ủng hộ.
+    - trap: not_stated
+      index: 3
+      option: They are based mainly on the biological traits of the person.
+      quotes: []
+      why_vi: Bài không hề nói nhận thức về deviance dựa trên đặc điểm sinh học của con người; nó nhấn mạnh hoàn
+        cảnh. Đây là ý không có trong bài nên dễ bị chọn nhầm nếu suy diễn ngoài văn bản.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-mcq-2
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: b0197a4b4556bc2a65a67b9da0b9ac6fe1c25a88e81dac1fdc9dec12c188bb54
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Police and others began to circulate rumors regarding the substance’s link to violence and immorality.
+      - Perceptions and proclamations of deviance have long been a means to oppress people by labeling their private
+        behavior as criminal.
+      why_vi: 'Bạn thấy đúng: đoạn văn kể rằng khi người nhập cư từ Mexico đến, người ta tung tin đồn về ma túy
+        và gắn nó với bạo lực, đồi bại, rồi lần lượt ban hành luật cấm. Điều này cho thấy định kiến với người mới
+        đến đã định hình cách xã hội coi một hành vi là tội phạm.'
+    wrong:
+    - trap: partly_true
+      index: 1
+      option: To prove that cannabis use has always caused violence.
+      quotes:
+      - Police and others began to circulate rumors regarding the substance’s link to violence and immorality.
+      why_vi: Bài chỉ nói người ta loan tin đồn về mối liên hệ giữa ma túy và bạo lực, chứ không chứng minh cần
+        sa luôn gây bạo lực. Cụm 'violence' trong bài dễ khiến bạn chọn nhầm.
+    - trap: not_stated
+      index: 2
+      option: To explain how the federal government collects taxes on drugs.
+      quotes:
+      - in 1937 Congress passed a federal law banning it
+      why_vi: Bài không hề nói về việc chính phủ thu thuế ma túy. Chi tiết về luật liên bang dễ làm bạn liên tưởng
+        đến chuyện tài chính, nhưng bài chỉ nói đến việc cấm.
+    - trap: opposite
+      index: 3
+      option: To argue that immigrants introduced cannabis to the United States.
+      quotes:
+      - Humans have used cannabis openly in their societies for thousands of years.
+      - it had been accepted as a medicinal and recreational option
+      why_vi: Bài nói con người đã dùng cần sa công khai hàng nghìn năm, và ở Mỹ nó từng được chấp nhận trước đầu
+        những năm 1900, tức là có trước khi người nhập cư đến.
+  tags_proposed:
+  - main_idea
+  - inference
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-mcq-3
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: e20a1f4d5b53caff002bdfe32bab83fb1f24e44f7c82191d838b17fe274e635b
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''A. To reward every employee who follows the rules.'''
+  - 'not a wrong option (or it is the key): ''C. To increase punishments for shoplifting.'''
+  - 'not a wrong option (or it is the key): ''D. To encourage people to break norms.'''
+  - 'wrong options not explained: [''To encourage people to break norms.'', ''To increase punishments for shoplifting.'',
+    ''To reward every employee who follows the rules.'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-tfng-1
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 1c7621f284ab12f8f4e94001504352b5a44c8b99fd641424cb3b2b164ede8a32
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Sociologists may study both with equal interest, but, as a whole, society views crime as far more significant.
+      why_vi: Câu hỏi nói xã hội nói chung coi tội phạm quan trọng hơn nhiều so với các dạng lệch lạc khác, và bài
+        đọc đúng là nói ý này. Cụm 'as a whole, society views crime as far more significant' khớp với 'society as
+        a whole regards crime as much more important'.
+    wrong: []
+  tags_proposed:
+  - paraphrase
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-tfng-2
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 6239a94f03e3dd4194b26768064d39ef84dd7946af054b8a95c8d3f6f93281bd
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - While it was not a widely used substance in the United States, it had been accepted as a medicinal and recreational
+        option, and was neither prohibited nor significantly regulated until the early 1900s.
+      why_vi: 'Bạn thấy câu trong bài nói rõ: cần sa ''not a widely used substance'' và ''neither prohibited nor
+        significantly regulated'' trước đầu những năm 1900. Câu hỏi nói ngược lại (được dùng rộng rãi và bị quản
+        lý chặt), nên đáp án là FALSE.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-tfng-3
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 4c26d2c077b43a3fcac7b025d5bd4f0938b7752a1919f5da9f6c1765846959a1
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - so those same jovial behaviors would be perfectly acceptable, and even encouraged, just an hour later
+      why_vi: Bạn thấy câu này sai vì bài nói rằng trong nhiều nền văn hóa, những hành vi vui vẻ như vậy lại hoàn
+        toàn được chấp nhận, thậm chí được khuyến khích. Vì vậy không phải lúc nào và ở mọi nơi hành vi đó cũng
+        bị coi là lệch lạc.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-tfng-4
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 6cf60e041faebf84b23f7c072cf054f548c3dd9b50d43204b9586a7d9f2661d1
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - While most states had eliminated their anti-LGBTQ laws by the time the Supreme Court struck them down in
+        2003, 14 states still had some version of them on the books.
+      why_vi: Bạn thấy câu hỏi nói 'mọi bang' đã xóa bỏ luật chống LGBTQ vào năm 2003, nhưng bài đọc chỉ nói 'hầu
+        hết các bang', và vẫn còn 14 bang giữ lại một số phiên bản luật này. Vì vậy câu này trái với thông tin trong
+        bài nên là FALSE.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-deviance-and-control-tfng-5
+  passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item_sha256: 497ca30fdf8aedf86c246e81cc54781f4a10e379a83ca8c7ccdb612d3201afcb
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - 'But for decades, a generally non-deviant behavior was made criminal: When otherwise law-abiding people
+        decided to engage in low-stakes and non-excessive gambling, they were breaking the law.'
+      - Even as laws loosened, a state for example may allow betting on horse races but not on sports.
+      why_vi: Bài đọc không hề nói đến số tiền mà các bang thu được từ việc phạt cờ bạc bất hợp pháp. Vì vậy thông
+        tin này không được cung cấp, nên đáp án là NOT GIVEN.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null

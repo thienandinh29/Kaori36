@@ -1,0 +1,256 @@
+text_slug: os-introduction-sociolo-prejudice-discrimination-and-racism
+explanations:
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-completion-1
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: 09dc6cb657dae94a96dafaa9003da855755bc55349ff16a6b23bc5f938c8bbfb
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Stereotypes are oversimplified generalizations about groups of people.
+      why_vi: Bạn chỉ cần tìm đúng câu trong bài nói về định nghĩa của stereotype. Câu đó viết 'Stereotypes are
+        oversimplified generalizations about groups of people', nên từ cần điền là 'generalizations'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-completion-2
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: d3af753bf8d7781661e5de87c20979fcf159f0f1a6d8e4b3915a94826dc38b1e
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - A prejudice is not based on personal experience; instead, it is a prejudgment, originating outside actual
+        experience.
+      why_vi: Bạn chỉ cần tìm câu trong bài nói rằng định kiến là một phán đoán trước, bắt nguồn từ bên ngoài trải
+        nghiệm thực tế. Cụm 'originating outside actual experience' khớp đúng với chỗ trống, nên đáp án là 'experience'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-completion-3
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: 38aaa1a38f58255b6849c5a808bc7e8a1203c5ea1c825bd3c8a0add92c16aa61
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - This is a type of confirmation bias.
+      why_vi: Bạn chỉ cần tìm cụm từ trong bài nói về việc kinh nghiệm khiến người ta thấy định kiến của mình được
+        xác nhận. Bài viết gọi hiện tượng này là 'a type of confirmation bias', nên đáp án là 'confirmation bias'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-mcq-1
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: 45b668f32aa9c94ae09c7029ef64a2ca419bc285b6e73d4f741a6a688b1860a4
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - new stereotypes are rarely created; rather, they are recycled from subordinate groups that have assimilated
+        into society and are reused to describe newly subordinate groups
+      - many stereotypes that are currently used to characterize new immigrants were used earlier in American history
+        to characterize Irish and Eastern European immigrants
+      why_vi: Bạn thấy đáp án đúng vì đoạn văn nói khuôn mẫu mới hiếm khi được tạo ra mà được 'tái chế' từ các nhóm
+        đã hòa nhập vào xã hội rồi dùng lại cho các nhóm mới. Ví dụ về người nhập cư gốc Ireland và Đông Âu xác
+        nhận điều này.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: the personal experiences of dominant group members.
+      quotes:
+      - A prejudice is not based on personal experience; instead, it is a prejudgment, originating outside actual
+        experience.
+      why_vi: Đoạn văn nói định kiến không dựa trên trải nghiệm cá nhân, mà là sự phán xét có từ bên ngoài trải
+        nghiệm. Đáp án này dễ hấp dẫn vì trải nghiệm cá nhân nghe có vẻ hợp lý nhưng trái với ý trong bài.
+    - trap: not_stated
+      index: 2
+      option: government reports about immigration.
+      quotes: []
+      why_vi: Đoạn văn không hề nhắc đến các báo cáo của chính phủ về nhập cư. Đáp án này nghe có vẻ trang trọng
+        và đáng tin nên dễ bị chọn, nhưng bài không nói tới.
+    - trap: not_stated
+      index: 3
+      option: scientific studies of immigrant behaviour.
+      quotes: []
+      why_vi: Bài không đề cập đến các nghiên cứu khoa học về hành vi của người nhập cư. Cụm từ mang tính học thuật
+        này dễ khiến bạn tưởng là nguồn thông tin đáng tin, nhưng bài không nêu.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-mcq-2
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: 45e9293c88654f8040848496399929b0f3920d7113e7cdb4fa0d80831d3f2a4e
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): "A. Hanging ''No Irish Need Apply'' signs."'
+  - 'not a wrong option (or it is the key): ''B. Redlining in housing.'''
+  - 'not a wrong option (or it is the key): ''D. Biased hiring systems.'''
+  - 'wrong options not explained: [''Biased hiring systems.'', "Hanging ''No Irish Need Apply'' signs.", ''Redlining
+    in housing.'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-mcq-3
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: 452ba56857518f4df3b9c4e1adabcde76590da5f4cb794c0044ab64285a67ae8
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - While prejudice refers to biased thinking, discrimination consists of actions against a group of people.
+      why_vi: 'Bạn thấy câu trong bài nói rõ: thành kiến là ''biased thinking'' (suy nghĩ thiên lệch), còn phân
+        biệt đối xử là ''actions against a group of people'' (hành động nhắm vào một nhóm người). Đây chính là điểm
+        khác biệt chính mà đoạn văn nêu ra.'
+    wrong:
+    - trap: opposite
+      index: 0
+      option: Prejudice is about actions, while discrimination is about thoughts.
+      quotes:
+      - While prejudice refers to biased thinking, discrimination consists of actions against a group of people.
+      why_vi: 'Lựa chọn này đảo ngược nội dung bài: bài nói thành kiến là suy nghĩ còn phân biệt đối xử là hành
+        động, không phải ngược lại.'
+    - trap: opposite
+      index: 1
+      option: Prejudice is based on personal experience, while discrimination is not.
+      quotes:
+      - A prejudice is not based on personal experience; instead, it is a prejudgment, originating outside actual
+        experience.
+      why_vi: Bài nói rõ thành kiến KHÔNG dựa trên trải nghiệm cá nhân, nên lựa chọn này sai và còn đảo ngược ý
+        của bài.
+    - trap: not_stated
+      index: 3
+      option: Prejudice is always negative, while discrimination can be positive.
+      quotes: []
+      why_vi: Bài không nói thành kiến luôn tiêu cực hay phân biệt đối xử có thể tích cực. Điều này nghe hợp lý
+        nên dễ bị chọn, nhưng bài không hề nêu.
+  tags_proposed:
+  - paraphrase
+  - scan_detail
+  - main_idea
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-tfng-1
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: d7187c921f20a84363a95e3893c092394a23630914974482ceadca7e599d0b15
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - new stereotypes are rarely created
+      - they are recycled from subordinate groups that have assimilated into society and are reused to describe
+        newly subordinate groups
+      why_vi: Bạn thấy đúng vì bài viết nói rõ rằng các định kiến mới hiếm khi được tạo ra mà thường được tái sử
+        dụng để mô tả các nhóm mới trở thành nhóm phụ thuộc. Điều này khớp với câu hỏi rằng định kiến hiếm khi mới
+        và thường được tái sử dụng cho các nhóm khác nhau.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-tfng-2
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: d8e2aeb9b5b95303999179bb6bb4a8fec402c555ba4c4d30013700ffc979276b
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - A prejudice is not based on personal experience; instead, it is a prejudgment, originating outside actual
+        experience.
+      why_vi: 'Bạn thấy câu hỏi nói thành kiến ''luôn dựa trên trải nghiệm của bản thân'', nhưng bài đọc lại khẳng
+        định điều ngược lại: thành kiến không dựa trên trải nghiệm cá nhân mà hình thành từ bên ngoài trải nghiệm
+        thực tế. Vì vậy câu này sai.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-prejudice-discrimination-and-racism-tfng-3
+  passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item_sha256: 747a655ccb16b2aaac3c279517f53f119ddd9bcb84363b7ecda29e3070b57c8a
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Discrimination can be based on race, ethnicity, age, religion, health, and other categories.
+      why_vi: 'Bạn thấy đúng: đoạn văn nêu phân biệt đối xử có thể dựa trên chủng tộc, sắc tộc, tuổi tác, tôn giáo,
+        sức khỏe và nhiều phạm vi khác, nên nói ''chỉ dựa trên chủng tộc hoặc sắc tộc'' là sai. Từ ''only'' trong
+        câu hỏi mâu thuẫn với danh sách nhiều mục và cụm ''other categories''.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null

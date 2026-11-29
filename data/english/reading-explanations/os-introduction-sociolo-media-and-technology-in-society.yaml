@@ -1,0 +1,316 @@
+text_slug: os-introduction-sociolo-media-and-technology-in-society
+explanations:
+- item_id: os-introduction-sociolo-media-and-technology-in-society-completion-1
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: ae5f629874c3154762cf08ec489ebd11167d769f2f4b3d46dcd0894ce2abb82d
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - From the time the printing press was created (and even before), technology has influenced how and where
+        information is shared.
+      why_vi: 'Bạn chỉ cần tìm đúng câu trong bài nói về máy in: thông tin được chia sẻ ở đâu và như thế nào. Từ
+        còn thiếu đứng ngay trước "is shared" chính là "information".'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-completion-2
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: f1814ebcb08914d446d6bf8b666d299ed803c9d1b26f37b6909c99027b2a5ef3
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - they rely on types of technologies that were not available until about thirty years ago
+      why_vi: Bạn chỉ cần tìm đúng câu trong bài nói về công nghệ mà truyền thông mới dựa vào. Câu đó ghi rõ 'not
+        available until about thirty years ago', nên đáp án là 'thirty'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-completion-3
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: 17b699fcf70112fb68ca77398591939619268646a899ee06a499c4f9d26189c5
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - The classic example of planned obsolescence is the nylon stocking.
+      why_vi: Bạn chỉ cần tìm đúng câu nói về ví dụ điển hình của planned obsolescence; câu đó ghi rõ 'the nylon
+        stocking', nên từ cần điền là 'nylon'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-mcq-1
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: e01400227d44be19a62d6845cfb964b4339cf93fb6d8522fdff77682471b84bc
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - while the new versions can read older files, the old version cannot read the newer ones
+      why_vi: Bạn thấy câu trong bài nói rằng phiên bản mới đọc được file cũ, còn phiên bản cũ thì không đọc được
+        file mới. Vì vậy file tạo bằng phiên bản Windows mới thì bản cũ không mở được.
+    wrong:
+    - trap: outside_knowledge
+      index: 1
+      option: They can only be opened on a desktop computer from 2000.
+      quotes:
+      - who is going to cling to an enormous and slow desktop computer from 2000
+      why_vi: Bài chỉ nhắc đến máy tính để bàn năm 2000 như một ví dụ về thiết bị cũ, không hề nói file mới chỉ
+        mở được trên máy đó.
+    - trap: not_stated
+      index: 2
+      option: They are always smaller than files made with older versions.
+      quotes: []
+      why_vi: Bài không nói gì về kích thước của file, nên chi tiết 'nhỏ hơn' không có trong bài.
+    - trap: opposite
+      index: 3
+      option: They cannot be read by the new version of the software.
+      quotes:
+      - the new versions can read older files
+      why_vi: 'Bài nói ngược lại: phiên bản mới đọc được file cũ, tức là bản mới vẫn đọc được file. Đáp án này đảo
+        ngược thông tin trong bài.'
+  tags_proposed:
+  - scan_detail
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-mcq-2
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: 19345cd9b0ff8c8457af35d495dd43ad55e12f6e9c935af19092ce6a7388f74f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - it was in manufacturers' best interest that their product be regularly replaced
+      why_vi: 'Bạn thấy đoạn văn kể ví dụ về tất nylon: ngành may mặc cố ý không đầu tư vào loại vải chống rách
+        vì lợi ích của nhà sản xuất là sản phẩm phải được thay thế thường xuyên. Vì vậy ý chính là việc làm ra những
+        món đồ mau hỏng có thể phục vụ lợi ích của nhà sản xuất.'
+    wrong:
+    - trap: partly_true
+      index: 0
+      option: Stockings became an everyday staple of women's lives.
+      quotes:
+      - once an everyday staple of women’s lives
+      why_vi: Bài có nhắc tất nylon từng là món đồ hằng ngày của phụ nữ, nhưng đó chỉ là chi tiết phụ để dẫn vào
+        ví dụ, không phải ý chính của đoạn.
+    - trap: not_stated
+      index: 2
+      option: Rip-proof fabric was too costly to develop at the time.
+      quotes:
+      - the garment industry did not invest heavily in finding a rip-proof fabric
+      why_vi: Bài nói ngành may mặc không đầu tư nhiều vào việc tìm vải chống rách, chứ không hề nói là vì chi phí
+        phát triển quá cao. Đây là lý do bạn tự suy ra chứ bài không nêu.
+    - trap: not_stated
+      index: 3
+      option: Consumers generally prefer to buy new stockings each week.
+      quotes:
+      - This requires the stockings to be discarded and new ones purchased.
+      why_vi: Bài không nói người tiêu dùng thích mua tất mới mỗi tuần; họ phải mua lại vì tất bị rách, không phải
+        vì sở thích. Chi tiết 'mỗi tuần' cũng không có trong bài.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-mcq-3
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: 7781d26b17ef066ed38d65e5a5ef61eb4047aa6fafc6f474985cde6a176e5ed4
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - it costs far more to fix a device than to replace it with a newer model
+      why_vi: Bạn thấy trong bài câu nói rằng có thể tốn nhiều tiền để sửa một thiết bị hơn là thay bằng mẫu mới
+        hơn, nên người dùng máy vài năm tuổi có thể thấy thay rẻ hơn sửa. Đây là ý được diễn đạt lại từ 'it costs
+        far more to fix a device than to replace it with a newer model'.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: They are usually offered free repairs by manufacturers.
+      quotes:
+      - the phone company e-mails you saying that you’re eligible for a free new phone
+      why_vi: Bài nói công ty điện thoại gửi email báo bạn đủ điều kiện nhận điện thoại mới miễn phí, chứ không
+        phải sửa chữa miễn phí. Chi tiết 'free new phone' dễ khiến bạn nhầm thành 'free repairs'.
+    - trap: not_stated
+      index: 2
+      option: They are legally required to upgrade their appliances.
+      quotes: []
+      why_vi: Bài không hề nói có quy định pháp luật bắt buộc nâng cấp thiết bị; việc nâng cấp diễn ra vì lý do
+        kinh tế và kỹ thuật, không phải vì luật.
+    - trap: partly_true
+      index: 3
+      option: They can keep using the same model for twenty years.
+      quotes:
+      - they might be fixing some machines that are twenty years old
+      - they generally aren’t fixing those that are seven years old
+      why_vi: Bài có nhắc đến những máy hai mươi năm tuổi nhưng theo lời thợ sửa chữa, và nói chung họ không sửa
+        những máy bảy năm tuổi. Điều này không có nghĩa người dùng có thể tiếp tục dùng cùng một mẫu trong hai mươi
+        năm.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-tfng-1
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: dc880ac6f6353d30b379c83b8ec17de843ab06b309f9779263e45cb74549af6f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Today, it is impossible to discuss media and the ways societies communicate without addressing the fast-moving
+        pace of technology change.
+      why_vi: Bạn thấy câu trong bài nói rõ 'it is impossible to discuss media... without addressing... technology
+        change', nghĩa là không thể bàn về truyền thông mà bỏ qua thay đổi công nghệ. Vì vậy câu hỏi nói 'possible'
+        (có thể) là ngược lại với bài, nên đáp án là FALSE.
+    wrong: []
+  tags_proposed:
+  - fng_logic
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-tfng-2
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: 649d3c945f22ccaf83998dc89090616d8a0b8abf4f18dc6807822f6fd4ac12fd
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - These include social networking sites, blogs, podcasts, wikis, and virtual worlds.
+      why_vi: Bạn thấy câu này đúng vì đoạn văn liệt kê đúng các loại new media đó. Cụm từ trong câu hỏi khớp chính
+        xác với câu trong bài.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-tfng-3
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: dfb7b9aca46adb14521ec72ac492bdf48ae421975daf738e20783e42dbf0ed75
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - This strategy is called planned obsolescence, and it is the business practice of planning for a product
+        to be obsolete or unusable from the time it is created.
+      why_vi: 'Bạn thấy câu hỏi dùng đúng cụm từ định nghĩa trong bài: bài viết nói rõ chiến lược này được gọi là
+        planned obsolescence và định nghĩa nó chính là việc lên kế hoạch để sản phẩm trở nên lỗi thời hoặc không
+        dùng được ngay từ khi được tạo ra. Vì vậy câu này khớp hoàn toàn với bài, đáp án là TRUE.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-tfng-4
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: 4fc2837f01c6fe62e2477227fe674e6deddf39d06198c54067356a91b3044daa
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - From the time the printing press was created (and even before), technology has influenced how and where
+        information is shared.
+      why_vi: Bài đọc chỉ nói đến thời điểm máy in được tạo ra và ảnh hưởng của công nghệ in ấn, nhưng không hề
+        nói máy in được phát minh ở Đức. Vì thông tin này không xuất hiện trong bài, đáp án là NOT GIVEN.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-media-and-technology-in-society-tfng-5
+  passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item_sha256: d079768d83fdeb6759e40ea9f6baa755e06d3e174f72927062202140c53db86f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Not surprisingly, the garment industry did not invest heavily in finding a rip-proof fabric; it was in manufacturers'
+        best interest that their product be regularly replaced.
+      why_vi: 'Bạn thấy câu hỏi nói ngành may mặc đầu tư mạnh vào việc phát triển vải chống rách, nhưng bài đọc
+        nói ngược lại: họ đã không đầu tư mạnh. Vì vậy câu này sai (FALSE).'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null

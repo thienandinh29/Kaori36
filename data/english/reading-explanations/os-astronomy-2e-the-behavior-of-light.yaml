@@ -161,3 +161,135 @@ explanations:
   checker_model: null
   generated_at: '2026-11-29T05:44:25.475577+00:00'
   checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-mcq-3
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: bc6104eeecedab4016e8f6645c43005c6fba74d4f25fd0d6c1ea34bbde611614
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - If charges are in motion, however (as they are inside every atom and in a wire carrying a current), then
+        we measure another force called magnetism.
+      why_vi: Bạn đọc câu nói rằng khi các điện tích chuyển động thì ta đo được một lực khác gọi là từ tính, tức
+        là từ tính được tạo ra. Đây chính là điều câu hỏi hỏi tới.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: Only electric attraction or repulsion is observed.
+      quotes:
+      - When charges are not in motion, we observe only this electric attraction or repulsion.
+      why_vi: Bài nói rằng khi các điện tích KHÔNG chuyển động thì ta chỉ thấy lực hút hoặc đẩy điện, còn khi chuyển
+        động thì có thêm từ tính. Phương án này đảo ngược điều kiện nên sai.
+    - trap: not_stated
+      index: 2
+      option: The charges lose their electric charge.
+      quotes: []
+      why_vi: Bài không hề nói điện tích bị mất điện tích khi chuyển động. Đây là điều không có trong bài.
+    - trap: not_stated
+      index: 3
+      option: The charges stop moving.
+      quotes: []
+      why_vi: Bài không nói các điện tích dừng lại; ngược lại nó nói về các điện tích đang chuyển động bên trong
+        nguyên tử và dây dẫn. Không có thông tin này trong bài.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-tfng-1
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: 28e1153592806396b7b2e00136703bef7f0be14e19c4430d08cde7d8bb898336
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - In everyday language, “radiation” is often used to describe certain kinds of energetic subatomic particles
+        released by radioactive materials in our environment.
+      why_vi: Bạn thấy câu hỏi nói rằng trong ngôn ngữ hàng ngày, radiation thường chỉ các hạt hạ nguyên tử mang
+        năng lượng do vật liệu phóng xạ phát ra. Đoạn văn nói đúng y như vậy, nên câu này là TRUE.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-tfng-2
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: 5549c1e737a386c291eec007445e0db0762a40384d350556a08f587922a733bc
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - physicist James Clerk Maxwell, born and educated in Scotland
+      why_vi: Bạn thấy câu trong bài ghi Maxwell sinh ra và học ở Scotland, trong khi câu hỏi nói là England. Vì
+        vậy thông tin trong bài ngược lại với câu hỏi, nên đáp án là False.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-tfng-3
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: f78d5818e8d1dd3b8df40f71c9c1184c030b25e79c5ba3521ccb6aa95639f870
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - stationary electric charges produce electric fields, and moving electric charges also produce magnetic fields
+      why_vi: Bạn thấy bài đọc nói điện tích đứng yên tạo ra điện trường, còn điện tích chuyển động mới tạo ra từ
+        trường. Vì vậy câu phát biểu nói điện tích đứng yên tạo ra từ trường là sai, trái ngược với bài.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-tfng-5
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: 421fd00d055d720a610a8a147af516f3be685819a9adf9c30a2e2aa5a8917a4d
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Maxwell developed a theory that describes both electricity and magnetism with only a small number of elegant
+        equations
+      why_vi: Bài đọc chỉ nói Maxwell sinh ra và học ở Scotland, phát triển lý thuyết về điện và từ, nhưng không
+        hề nêu ngày hay năm ông công bố lý thuyết. Vì thông tin này không có trong bài nên câu trả lời là NOT GIVEN.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:06:10.203482+00:00'
+  checked_at: null

@@ -136,3 +136,36 @@ Not an option: lowering the bar, or showing trap names that nobody has checked.
 **Not claimed:** that faults made by code resemble a model's own faults (they are easier to spot, so this result is, if anything, optimistic for the 15 caught kinds); that Ernie would pass a
 trap test under any other prompt.
 
+
+## Part 3: the checker picks the trap blind (owner's decision 29 Nov 2026: "go with option 1")
+The planted test showed the check never asked about the trap. Now it does, the way tags are checked: **the checker picks the trap blind and a trap name is kept only where both agree.**
+
+**What changes**
+- The claims the checker sees **no longer carry the trap name** (they carry the option, the reason and the quotes). For each wrong-option claim the checker also picks, from the closed list
+  for that kind with an English one-line meaning each, which trap fits (`traps`: `[{n, trap}]`, `n` the claim's number, never told the generator's trap).
+- **Outcome:** the explanation's text stays when the claim is supported, as before. Its trap is **kept** where the checker's pick equals the generator's; otherwise the trap is **removed**
+  (`trap` null, the generator's guess kept as `trap_proposed` for audit). Each wrong part records `trap_checked` (true after this check). **A trap name is shown only when `trap` is set and
+  `trap_checked` is true**: the 6 explanations of part 1, checked before this change, have their trap names unchecked and so are never shown with one until they are checked again.
+- No migration (the marks, `trap_proposed` and `trap_checked` live in the existing JSON columns).
+
+**Measured again on a fresh set** (another seed, explanations neither used in the first set nor read by the checker; the first set has been seen, so tuning on it would flatter the result;
+`--exclude` in `build`). The definitions are fixed here, before the run:
+- A planted fault is **caught** when its planted claim is marked not supported, **or, for a swapped trap, when the trap name was removed** (the checker's blind pick differs from the swapped trap).
+- A **false alarm on support** is an unplanted case with any claim marked not supported (the explanation would be hidden): bar **at most 2 of 20**, with **at least 18 of 20 caught**, as before.
+- The **trap keep rate** is reported apart, with its exact interval: of the unplanted wrong-option traps, the share the checker's blind pick agrees with. A disagreement on an unplanted case only removes a
+  trap name, it hides nothing, so it is not a false alarm; but if fewer than **half** of the unplanted traps survive (an assumption), trap names are too rare to be worth showing and the owner is asked again.
+- Planted trap swaps are caught or missed by chance too when the checker's pick happens to equal the swapped trap, so the catch of that kind is reported on its own.
+
+**Cost:** about 40 new explanations for the fresh set (DeepSeek, cap US$0.15 of the US$0.30 total, US$0.1347 spent in part 2 and US$0.0205 in part 1) and 40 free checker requests (one more day of quota).
+**Not claimed:** that the checker's pick is the true trap (two models agreeing is Bronze, like the tags); that a kept trap is right.
+
+### Part 3: built, run half done (29 Nov 2026)
+Built: the checker sees claims without trap names and picks a trap per wrong option; a trap is kept only where the pick equals the generator's (`trap_proposed`, `trap_checked`, `shown_trap`);
+`explain generate --kinds`, `explain check --redo-traps` (re-checks the 6 explanations of part 1), and `explain_planted build --exclude`, with the planted test's `caught` counting a swapped trap as caught
+when the blind pick differs and a trap keep rate with an exact interval (the bar now has three parts). New tests for the pick, the keep rule and the changed bar; no migration.
+
+Fresh set (seed 2, 40 cases, none from the first set: 20 unplanted, 5 each of `other_text`, `other_paragraph`, `key_for_wrong`, `wrong_trap`): 42 new explanations made for it (US$0.152 of the part's US$0.15 estimate;
+**US$0.287 of the US$0.30 total is spent, so no more explanations can be made inside the cap**). **The free checker's daily quota ran out after 12 of 40 cases** (98 calls, 86 failed, then 84 of 84 failed on a retry):
+so far **caught 5 of 5 (95%: 48% to 100%), false alarms 0 of 7 (0% to 41%), trap keep 3 of 6 (12% to 88%)**. That is 12 cases, which cannot meet or miss a bar: **no verdict yet.** The run resumes where it stopped
+(`python -m app.reading.explain_planted run --set evals/verifier/planted-reading-explanations-2.yaml --report evals/baselines/reading-explain-planted-2.json`) on a day with free quota (about 45 requests a day; 28 cases are left,
+and a case whose reply is unusable is asked again).

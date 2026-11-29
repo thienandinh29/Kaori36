@@ -1,0 +1,134 @@
+{
+  "set": "evals/verifier/planted-reading-explanations-2.yaml",
+  "date": "2026-11-29",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "cases": 40,
+  "answered": 12,
+  "caught": "5/5 = 100% (95%: 48% to 100%)",
+  "false_alarms": "0/7 = 0% (95%: 0% to 41%)",
+  "trap_keep": "3/6 = 50% (95%: 12% to 88%)",
+  "trap_keep_k": 3,
+  "trap_total": 6,
+  "caught_k": 5,
+  "planted": 20,
+  "alarms_k": 0,
+  "good": 20,
+  "by_kind": {
+    "other_text": {
+      "planted": 5,
+      "answered": 1,
+      "caught": 1
+    },
+    "other_paragraph": {
+      "planted": 5,
+      "answered": 1,
+      "caught": 1
+    },
+    "wrong_trap": {
+      "planted": 5,
+      "answered": 2,
+      "caught": 2
+    },
+    "key_for_wrong": {
+      "planted": 5,
+      "answered": 1,
+      "caught": 1
+    }
+  },
+  "misses": [],
+  "alarms": [],
+  "bar": "caught >= 18/20 and false alarms on support <= 2/20 and at least 50% of the unplanted traps kept",
+  "meets_bar": null,
+  "note": "Faults are planted by code, so the truth is known by construction; they are easier to spot than a model's own faults, so passing is necessary, not sufficient. An alarm on an unplanted case may be a real fault of the generator: the false-alarm rate is an upper bound. Intervals: exact 95%.",
+  "results": {
+    "p04": {
+      "unsupported": [],
+      "traps_removed": [
+        2
+      ],
+      "caught": true
+    },
+    "p05": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p06": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p07": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p08": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p09": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p10": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p11": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [
+        2
+      ],
+      "traps_kept": 2,
+      "traps_total": 3
+    },
+    "p12": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [
+        3,
+        4
+      ],
+      "traps_kept": 1,
+      "traps_total": 3
+    },
+    "p13": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p16": {
+      "unsupported": [],
+      "traps_removed": [
+        4
+      ],
+      "caught": true
+    },
+    "p28": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    }
+  }
+}

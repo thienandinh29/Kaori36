@@ -1,0 +1,93 @@
+text_slug: os-world-history-volume-the-age-of-empires-in-the-americas
+explanations:
+- item_id: os-world-history-volume-the-age-of-empires-in-the-americas-mcq-1
+  passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item_sha256: 75c1c84031ce46e36eb86131feb1cf04df4471fc2f62d6443a5fb47b77e4c262
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - an equally impressive new civilization was on the rise in the Andes region of South America
+      - The empire’s growth began in earnest around 1430 during his reign, and as king he oversaw the conquest of
+        much of modern Peru.
+      why_vi: 'Cả đoạn văn kể về nguồn gốc và quá trình lớn mạnh của nền văn minh Inca cùng đế chế của nó: từ một
+        cộng đồng nông nghiệp nhỏ ở Cuzco, qua các truyền thuyết về nguồn gốc, đến việc mở rộng đế chế dưới thời
+        Pachacuti và các vị vua kế tiếp. Các chi tiết về Aztec, hồ Titicaca hay người Tây Ban Nha chỉ là thông tin
+        phụ, không phải ý chính.'
+    wrong:
+    - trap: not_stated
+      index: 0
+      option: The religious beliefs of the Aztecs
+      quotes:
+      - At around the same time the Aztec Empire was expanding across Mesoamerica
+      why_vi: Đoạn văn chỉ nhắc Aztec như một đế chế đang mở rộng, không hề nói về tín ngưỡng tôn giáo của họ. Chi
+        tiết về thần linh chỉ liên quan đến Inca.
+    - trap: partly_true
+      index: 2
+      option: The geography of Lake Titicaca
+      quotes:
+      - northwest of the shores of Lake Titicaca
+      why_vi: Hồ Titicaca chỉ được nhắc một lần khi nói vị trí của Cuzco, không phải chủ đề của cả bài. Một chi
+        tiết nhỏ dễ khiến bạn nhầm là ý chính.
+    - trap: partly_true
+      index: 3
+      option: Spanish exploration of the Eastern Woodlands
+      quotes:
+      - where the early Spanish explorers also trod
+      why_vi: Đoạn đầu chỉ nhắc rằng người Tây Ban Nha từng đi qua vùng Đông Woodlands, nhưng đây chỉ là một câu
+        phụ. Phần lớn bài viết nói về Inca, không phải về các cuộc thám hiểm của người Tây Ban Nha.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-the-age-of-empires-in-the-americas-mcq-2
+  passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item_sha256: 6509a0b36f069265c013a7199f301976fe99b4fd0d21ce76b4745c0d5c77d760
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - paraphrase
+  - scan_detail
+  - inference
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''A. It is entirely accurate history'''
+  - 'not a wrong option (or it is the key): ''C. It proves that climate change ended the Inca'''
+  - 'not a wrong option (or it is the key): ''D. It was invented by the Spanish'''
+  - 'wrong options not explained: [''It is entirely accurate history'', ''It proves that climate change ended the
+    Inca'', ''It was invented by the Spanish'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-the-age-of-empires-in-the-americas-mcq-3
+  passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item_sha256: 0ad9173081ef9644fa08cc36a1f51f5f4746339fba26503a2c99fdc45176588d
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''A. By using gunpowder weapons'''
+  - 'not a wrong option (or it is the key): ''C. By avoiding all contact with enemies'''
+  - 'not a wrong option (or it is the key): ''D. By fighting only in the Amazon basin'''
+  - 'wrong options not explained: [''By avoiding all contact with enemies'', ''By fighting only in the Amazon basin'',
+    ''By using gunpowder weapons'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T06:04:52.429515+00:00'
+  checked_at: null
