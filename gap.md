@@ -56,7 +56,7 @@ the owner's request for it; fix them in one small pull request, each to what the
 ## 4. Decisions waiting on the owner (an agent may propose, never decide)
 Speaking pronunciation trial on free speech (step 5.12: a rule change in `SPEC.md` first); the US$10 checker credit; the next
 explanation cap; CP4c, CP6 and Speaking order; the notice wordings for 5.3b and 5.11; the privacy review before
-`TESTERS_MAY_RECORD`; the SPK-001 corpus licence; a teacher and a trained rater. Full list: `dolater.md`.
+`TESTERS_MAY_RECORD`; the SPK-001 corpus licence (signed on the owner's word, 29 Nov; the `LICENCE.txt` note and the folder layout are still to come); a teacher and a trained rater. Full list: `dolater.md`.
 
 ## 5. Before you open a pull request: a 60-second check
 1. Did I touch anything in section 1? If yes, where is the owner's go, quoted?

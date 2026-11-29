@@ -151,7 +151,7 @@ contact, payment or thanks) and tick the jobs you want from that person. Add the
   2025 licence in full on Cambridge's ELiT site and sign it if it suits. Tell the agent: (a) may a model trained on it run
   inside NodeTrail for you, and later, free, for friends and family; (b) may the audio sit in a private free GPU notebook
   (Kaggle, Colab); (c) may results be published in your portfolio. Nothing is downloaded before that. **The feature-extraction command is built (28 Nov, `specs/speaking/step-5.6.md`):**
-  after you sign, put a one-line note in `data/private/spk-001/LICENCE.txt` (it refuses corpus rows without it), tell the agent the
+  **Owner's word, 29 Nov 2026: the licence is signed; (a) yes, for the owner first and for friends and family later; (b) yes, a private notebook; (c) yes, results may be published (the agent has not seen the licence text; this is recorded on the owner's word).** After you sign, put a one-line note in `data/private/spk-001/LICENCE.txt` (it refuses corpus rows without it), tell the agent the
   corpus's folder layout so the adapter can be written, and run `python -m app.speaking.spk001 extract MANIFEST` on your laptop
   with the `asr` profile (`COMPOSE_PROFILES=...,asr`, `ASR_URL=http://localhost:8050`). Recognition of about 300 hours is slow on
   4 GB: time one hour first. The model, the evaluation and the report are yours (`research/experiments/SPK-001.yaml`).
