@@ -27,6 +27,7 @@ data:
     B1 to B2+. Read 27 Nov 2026 on Cambridge's dataset page and the paper's abstract only (Bronze until the corpus's own
     documentation is read).
   licence: >
+    Owner's word, 29 Nov 2026 (the agent has not seen the licence text): signed; (a) a model trained on it may run inside NodeTrail for the owner first and later for the people around the owner; (b) audio may sit in a private free GPU notebook; (c) decided by the owner 29 Nov: publish only the method, the results and the benchmark, never any corpus data, audio, transcripts or scores; whether the licence permits even that is NOT confirmed and is to be checked against the licence text before any publication.
     Non-commercial research and educational use under a licence agreement with the University of Cambridge (owner,
     27 Nov 2026); no sub-licensing; never shared in full or in part through Hugging Face, GitHub or similar sites. Kept
     only in git-ignored data/private/; never committed. To read in the full text before any download: (a) may a model

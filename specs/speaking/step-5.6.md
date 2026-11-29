@@ -52,7 +52,7 @@ That these features can predict a speaking level (that is the experiment); anyth
 ## Tasks
 - [x] T1 Features, manifest, extraction, command; tests
 - [x] T2 Run for real on synthetic speech; docs
-- [ ] T3 (after the owner's licence note) the corpus adapter: the corpus's metadata to this manifest
+- [x] T3 the corpus adapter: the corpus's metadata to this manifest (built 29 Nov, see "T3 built" below; the owner says the licence is signed and wrote `LICENCE.txt`, 29 Nov)
 - [ ] T4 (owner) the model, the evaluation and the report; then the level on the result page only after the bar
 
 ## Built (28 Nov 2026)
@@ -69,3 +69,23 @@ refused" still holds for the owner's own recordings and any manifest that names 
 report must say that held-out speakers cannot be guaranteed on the corpus's own split (`research/experiments/SPK-001.yaml`, "found_on_reading_the_papers"). The corpus
 audio is 16 kHz mono FLAC: convert to WAV first (`ffmpeg -i in.flac -ar 16000 -ac 1 -c:a pcm_s16le out.wav`), and its file lists and annotations are TSV, JSON and STM files.
 No code changed.
+
+## T3 built (29 Nov 2026): the corpus adapter
+The owner says the licence is signed (29 Nov) and wrote `data/private/spk-001/LICENCE.txt`; the corpus's metadata archive
+(`sandi-corpus-2025`, 241 MB) is in `data/private/spk-001/`. **The layout was read from names and counts only** (the owner's local agent
+printed file names, field counts and yes/no answers; no id, score, transcript or audio was seen here):
+- `reference-materials/flists.flac/{split}-sla-{part}.tsv`: one row per recording, `id<TAB>path` (`data/flac/{split}/NN/{id}.flac`), no header;
+- `reference-materials/sla-marks/`: one file per split and part, no header, **one row per submission** (`submission<TAB>score`); a recording's
+  submission is the first two dash-separated parts of its id; dev 438 submissions, eval 300, train 1,742 (overall) to 3,085 (per part);
+- parts P1, P3, P4, P5 (P3 and P4 one recording per submission, P1 and P5 several) and `overall`.
+- **The audio is not in this archive** (no `.flac` among its files): it is a separate download, still to come (`README-install-dataset.txt`).
+
+`python -m app.speaking.spk001 corpus ROOT [--splits dev eval] [--submissions N] [--no-convert]` (`app/speaking/spk001/corpus.py`): refuses to
+start without the licence note and outside `data/private/`; writes `corpus-manifest.csv` (one row per recording, `source=corpus`, `speaker`
+empty, `test` the submission, `part`, `score` that submission's mark for the part, untouched) and `corpus-overall.csv` (the overall mark
+per submission), and converts each FLAC to 16 kHz mono WAV with ffmpeg under `wav/` (written aside and moved, so a stopped run leaves no
+half file; a rerun converts only what is missing). Recordings whose FLAC is not there, or whose submission has no mark, are counted and
+left out. It prints counts only. `--submissions N` keeps the first N submissions of each split with all their parts, to time a run first.
+The mark files' exact names were not sent: the one starting with the split, ending with the part and not the dev subset's is taken, and
+anything else stops the run. Tests: 7 on a made-up corpus with the real layout; ffmpeg checked on a synthetic FLAC (16 kHz, mono, 16-bit).
+**Not run on the real corpus** (no audio yet); the speaker overlap stays unknown (no speaker ids).
