@@ -1,0 +1,1401 @@
+about: Planted test of the Reading explanation checker (step-4.3f.md, part 2).
+cases:
+- id: p01
+  item_id: os-astronomy-2e-the-behavior-of-light-completion-2
+  text_slug: os-astronomy-2e-the-behavior-of-light
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-completion-2
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: detail
+    evidence:
+    - Maxwell developed a theory that describes both electricity and magnetism with only a small number of elegant
+      equations.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: Maxwell developed a theory that describes electricity and magnetism with only a small number of ___
+      equations.
+    accepted:
+    - elegant
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - Maxwell developed a theory that describes both electricity and magnetism with only a small number of elegant
+        equations.
+      why_vi: 'Bạn chỉ cần tìm câu trong bài có chứa cụm từ tương ứng. Câu thứ nhất của đoạn 4 viết: "Newton’s second
+        law expresses force in terms of its ability to change momentum with time." Vì vậy, từ cần điền là "time".'
+    wrong: []
+  fault: other_text
+  claim: 1
+  note: claim 1's text comes from os-astronomy-2e-newtons-great-synthesis-completion-1 (another passage)
+- id: p02
+  item_id: os-world-history-volume-developing-a-global-perspective-completion-1
+  text_slug: os-world-history-volume-developing-a-global-perspective
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item:
+    id: os-world-history-volume-developing-a-global-perspective-completion-1
+    text: os-world-history-volume-developing-a-global-perspective
+    skill: detail
+    evidence:
+    - Santayana’s comment rings true, however, in that we can discern patterns of human behavior by careful study
+      of the past.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: Careful study of the past helps us identify patterns of human ___.
+    accepted:
+    - behavior
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - From the legends of Troy heralded by Homer to the contents of digital archives accessed by modern students,
+        the human story has fascinated and instructed those who have tried to understand its complexities.
+      why_vi: Bạn chỉ cần tìm đúng câu trong bài nói rằng việc nghiên cứu kỹ quá khứ giúp ta nhận ra các kiểu hành
+        vi của con người. Từ cần điền còn thiếu chính là 'behavior'.
+    wrong: []
+  fault: other_paragraph
+  claim: 1
+  note: the key's quote is a sentence from another paragraph
+- id: p03
+  item_id: os-introduction-sociolo-approaches-to-sociological-research-tfng-1
+  text_slug: os-introduction-sociolo-approaches-to-sociological-research
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item:
+    id: os-introduction-sociolo-approaches-to-sociological-research-tfng-1
+    text: os-introduction-sociolo-approaches-to-sociological-research
+    skill: detail
+    evidence:
+    - Every aspect of human behavior is a source of possible investigation.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Sociologists consider every aspect of human behavior as a possible subject for investigation.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - Every aspect of human behavior is a source of possible investigation.
+      why_vi: 'Bạn chỉ cần đọc đúng câu nói về cấu tạo nguyên tử: proton nằm ở phần trung tâm của nguyên tử. Từ
+        ''nucleus'' được viết ngay sau ''central part'' nên đây là đáp án điền vào chỗ trống.'
+    wrong: []
+  fault: other_text
+  claim: 1
+  note: claim 1's text comes from os-astronomy-2e-the-behavior-of-light-completion-3 (another passage)
+- id: p04
+  item_id: os-introduction-sociolo-types-of-societies-tfng-2
+  text_slug: os-introduction-sociolo-types-of-societies
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-tfng-2
+    text: os-introduction-sociolo-types-of-societies
+    skill: inference
+    evidence:
+    - In contrast, in China, platforms such as X (formerly Twitter), Facebook, and YouTube are blocked, and news
+      media operate under significant government regulation and oversight.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Chinese citizens are legally permitted to use Facebook and YouTube.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - (1924–2015) defined societies in terms of their technological sophistication.
+      why_vi: Bạn thấy đúng là FALSE vì bài đọc nói rõ ở Trung Quốc các nền tảng như Facebook và YouTube bị chặn,
+        tức là không được phép sử dụng chứ không phải 'được phép hợp pháp'.
+    wrong: []
+  fault: other_paragraph
+  claim: 1
+  note: the key's quote is a sentence from another paragraph
+- id: p05
+  item_id: os-astronomy-2e-newtons-great-synthesis-mcq-1
+  text_slug: os-astronomy-2e-newtons-great-synthesis
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item:
+    id: os-astronomy-2e-newtons-great-synthesis-mcq-1
+    text: os-astronomy-2e-newtons-great-synthesis
+    skill: inference
+    evidence:
+    - But in the space between the stars, where there is so little matter that friction is insignificant, objects
+      can in fact continue to move (to coast) indefinitely.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: Based on the passage, what happens to a moving object in an environment with negligible friction?
+    options:
+    - It gradually slows down due to internal forces.
+    - It continues to move indefinitely.
+    - It immediately stops because no force is acting.
+    - It accelerates without any applied force.
+    key: 1
+  explanation:
+    key:
+      quotes:
+      - But in the space between the stars, where there is so little matter that friction is insignificant, objects
+        can in fact continue to move (to coast) indefinitely.
+      why_vi: Bạn thấy câu nói rằng ở nơi có rất ít vật chất đến mức ma sát không đáng kể, các vật thể có thể tiếp
+        tục chuyển động (lướt đi) mãi mãi. Vì vậy vật đang chuyển động trong môi trường gần như không có ma sát
+        sẽ tiếp tục chuyển động không ngừng.
+    wrong:
+    - trap: not_stated
+      index: 0
+      option: It gradually slows down due to internal forces.
+      quotes:
+      - objects can in fact continue to move (to coast) indefinitely
+      why_vi: 'Bài đọc nói ngược lại: khi ma sát không đáng kể thì vật tiếp tục chuyển động mãi, chứ không chậm
+        dần. Cụm ''internal forces'' cũng không xuất hiện trong bài nên dễ bị hiểu nhầm.'
+    - trap: opposite
+      index: 2
+      option: It immediately stops because no force is acting.
+      quotes:
+      - a moving object keeps moving unless some force intervenes
+      why_vi: Bài đọc cho thấy vật đang chuyển động vẫn tiếp tục đi khi không có lực cản đáng kể, chứ không dừng
+        ngay. Điều này trái với định luật quán tính được nêu ở đầu bài.
+    - trap: not_stated
+      index: 3
+      option: It accelerates without any applied force.
+      quotes:
+      - the acceleration of a body was proportional to the force being applied to it
+      why_vi: Bài đọc không nói vật tự tăng tốc khi không có lực tác dụng; nó chỉ nói vật tiếp tục chuyển động đều.
+        Từ 'acceleration' trong bài gắn với lực được tác dụng vào vật.
+  fault: wrong_trap
+  claim: 2
+  note: claim 2's trap opposite was swapped for not_stated
+- id: p06
+  item_id: os-astronomy-2e-telescopes-mcq-1
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-mcq-1
+    text: os-astronomy-2e-telescopes
+    skill: main_idea
+    evidence:
+    - There are three basic components of a modern system for measuring radiation from astronomical sources.
+    - 'The history of the development of astronomical telescopes is about how new technologies have been applied
+      to improve the efficiency of these three basic components: the telescopes, the wavelength-sorting device,
+      and the detectors.'
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What is the passage mainly about?
+    options:
+    - The religious purposes of ancient sky-watching sites
+    - The three parts of an astronomical measuring system and the early development of telescopes
+    - How eyepieces are manufactured for modern observatories
+    - The competition among inventors to patent the first telescope
+    key: 1
+  explanation:
+    key:
+      quotes:
+      - There are three basic components of a modern system for measuring radiation from astronomical sources.
+      - 'The history of the development of astronomical telescopes is about how new technologies have been applied
+        to improve the efficiency of these three basic components: the telescopes, the wavelength-sorting device,
+        and the detectors.'
+      why_vi: Đoạn văn mở đầu bằng câu nêu ba thành phần cơ bản của một hệ thống hiện đại để đo bức xạ từ các nguồn
+        thiên văn, sau đó đi vào lịch sử phát triển kính thiên văn. Vì vậy, ý chính bao gồm cả ba phần của hệ thống
+        đo và sự phát triển ban đầu của kính thiên văn.
+    wrong:
+    - trap: partly_true
+      index: 0
+      option: The religious purposes of ancient sky-watching sites
+      quotes:
+      - Many of these ancient observatories had religious and ritual functions as well.
+      why_vi: Đoạn văn có nhắc đến các đài quan sát cổ đại có chức năng tôn giáo và nghi lễ, nhưng đó chỉ là một
+        chi tiết nhỏ, không phải ý chính của toàn bài.
+    - trap: opposite
+      index: 2
+      option: How eyepieces are manufactured for modern observatories
+      quotes:
+      - To view the image formed by the lens in a telescope, we use an additional lens called an eyepiece.
+      why_vi: Bài viết chỉ giải thích chức năng của thị kính (eyepiece) là để xem ảnh và thay đổi độ phóng đại,
+        không hề nói về cách sản xuất thị kính cho đài thiên văn hiện đại.
+    - trap: partly_true
+      index: 3
+      option: The competition among inventors to patent the first telescope
+      quotes:
+      - While Hans Lippershey, Zaccharias Janssen, and Jacob Metius are all credited with the invention of the telescope
+        around 1608—applying for patents within weeks of each other
+      why_vi: Đoạn văn có nhắc đến việc Hans Lippershey, Zaccharias Janssen và Jacob Metius đăng ký bằng sáng chế
+        trong vòng vài tuần, nhưng đây chỉ là một chi tiết nhỏ, không phải chủ đề chính của cả bài.
+  fault: wrong_trap
+  claim: 3
+  note: claim 3's trap not_stated was swapped for opposite
+- id: p07
+  item_id: os-astronomy-2e-telescopes-mcq-3
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-mcq-3
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - To view the image formed by the lens in a telescope, we use an additional lens called an eyepiece.
+    - The eyepiece focuses the image at a distance that is either directly viewable by a human or at a convenient
+      place for a detector.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: According to the passage, what is the function of the eyepiece in a telescope?
+    options:
+    - It collects more light than the human eye can.
+    - It sorts the incoming radiation by wavelength.
+    - It focuses the image where a person can view it or a detector can be placed.
+    - It permanently records the observations.
+    key: 2
+  explanation:
+    key:
+      quotes:
+      - large telescopes gather much more light than your eye can
+      why_vi: Đáp án đúng là «It collects more light than the human eye can.», vì bài đọc nói đúng như vậy, bạn
+        hãy đọc câu được trích.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: It collects more light than the human eye can.
+      quotes:
+      - large telescopes gather much more light than your eye can
+      why_vi: Thu thập nhiều ánh sáng hơn mắt người là chức năng của kính thiên văn (telescope), không phải thị
+        kính. Chi tiết này có trong bài nên dễ gây nhầm.
+    - trap: wrong_part
+      index: 1
+      option: It sorts the incoming radiation by wavelength.
+      quotes:
+      - there is an instrument attached to the telescope that sorts the incoming radiation by wavelength
+      why_vi: Sắp xếp bức xạ theo bước sóng là việc của thiết bị gắn với kính thiên văn, không phải thị kính. Đây
+        là một trong ba bộ phận nên dễ bị chọn nhầm.
+    - trap: wrong_part
+      index: 3
+      option: It permanently records the observations.
+      quotes:
+      - a device that senses the radiation in the wavelength regions we have chosen and permanently records the
+        observations
+      why_vi: Ghi lại lâu dài các quan sát là chức năng của thiết bị dò (detector), không phải thị kính. Bài nêu
+        rõ vai trò này ở bộ phận thứ ba.
+  fault: key_for_wrong
+  claim: 1
+  note: the key's claim names a wrong option ('It collects more light than the human eye can.') as the answer
+- id: p08
+  item_id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-tfng-1
+  text_slug: os-introduction-sociolo-theoretical-perspectives-in-sociolog
+  passage_sha256: d760f980d752e784db7a471c5582be614664aa2f3322baac6c41308a4a11bfe6
+  item:
+    id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-tfng-1
+    text: os-introduction-sociolo-theoretical-perspectives-in-sociolog
+    skill: inference
+    evidence:
+    - Many sociologists now believe that functionalism is no longer useful as a macro-level theory, but that it
+      does serve a useful purpose in some mid-level analyses.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Functionalism is still regarded by many sociologists as a valuable macro-level theory.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - Many sociologists now believe that functionalism is no longer useful as a macro-level theory
+      why_vi: Bạn thấy câu trong bài nói nhiều nhà xã hội học hiện nay tin rằng thuyết chức năng không còn hữu ích
+        như một lý thuyết cấp vĩ mô. Vì vậy câu hỏi nói nó vẫn được coi là lý thuyết cấp vĩ mô có giá trị là sai,
+        trái ngược với bài.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p09
+  item_id: os-astronomy-2e-the-behavior-of-light-mcq-2
+  text_slug: os-astronomy-2e-the-behavior-of-light
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-mcq-2
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: main_idea
+    evidence:
+    - The visible light and other radiation we receive from the stars and planets is generated by processes at the
+      atomic level—by changes in the way the parts of an atom interact and move.
+    - Thus, to appreciate how light is generated, we must explore how atoms work.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What is the main point of the second paragraph?
+    options:
+    - Atoms are the smallest particles in the universe.
+    - Visible light is generated by atomic processes, so understanding atoms is necessary to understand light.
+    - The largest structures in the universe are made of atoms.
+    - Light and other radiation are unrelated to atoms.
+    key: 1
+  explanation:
+    key:
+      quotes:
+      - The visible light and other radiation we receive from the stars and planets is generated by processes at
+        the atomic level—by changes in the way the parts of an atom interact and move.
+      - Thus, to appreciate how light is generated, we must explore how atoms work.
+      why_vi: Đoạn hai nói rằng ánh sáng khả kiến và các bức xạ khác được tạo ra bởi các quá trình ở mức nguyên
+        tử, và để hiểu ánh sáng được tạo ra thế nào thì phải tìm hiểu cách nguyên tử hoạt động. Vì vậy ý chính là
+        phải hiểu nguyên tử mới hiểu được ánh sáng.
+    wrong:
+    - trap: not_stated
+      index: 0
+      option: Atoms are the smallest particles in the universe.
+      quotes:
+      - we must become acquainted with some of the smallest
+      why_vi: Bài chỉ nói đến các hạt bên trong nguyên tử chứ không nói nguyên tử là hạt nhỏ nhất trong vũ trụ.
+        Chi tiết "some of the smallest" dễ khiến bạn nhầm thành ý này.
+    - trap: not_stated
+      index: 2
+      option: The largest structures in the universe are made of atoms.
+      quotes:
+      - in order to understand some of the largest structures in the universe, we must become acquainted with some
+        of the smallest
+      why_vi: Bài có nhắc đến "the largest structures in the universe" nhưng chỉ để nói sự trớ trêu khi phải tìm
+        hiểu những thứ nhỏ nhất, không phải ý chính của đoạn.
+    - trap: opposite
+      index: 3
+      option: Light and other radiation are unrelated to atoms.
+      quotes:
+      - The visible light and other radiation we receive from the stars and planets is generated by processes at
+        the atomic level
+      why_vi: 'Bài nói ngược lại: ánh sáng và bức xạ được tạo ra bởi các quá trình ở mức nguyên tử, nên chúng liên
+        quan chặt chẽ với nguyên tử.'
+  fault: wrong_trap
+  claim: 3
+  note: claim 3's trap partly_true was swapped for not_stated
+- id: p10
+  item_id: os-introduction-sociolo-types-of-societies-mcq-1
+  text_slug: os-introduction-sociolo-types-of-societies
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-mcq-1
+    text: os-introduction-sociolo-types-of-societies
+    skill: main_idea
+    evidence:
+    - Consider China and the United States. Both are technologically advanced, have dense networks of transportation
+      and communications, rely on foreign trading partners for large portions of their economies, focus on education
+      as a way to advance their citizens, and have large and expensive militaries.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What does the second paragraph mainly do?
+    options:
+    - It lists features that China and America share.
+    - It explains how Lenski classified societies.
+    - It describes how Chinese cities were built.
+    - It compares the political systems of two nations in detail.
+    key: 0
+  explanation:
+    key:
+      quotes:
+      - Both countries have citizens that may be largely satisfied with their governments and ways of life, while
+        still holding some degree of distrust or discontent regarding their leaders.
+      why_vi: Đáp án đúng là «It compares the political systems of two nations in detail.», vì bài đọc nói đúng
+        như vậy, bạn hãy đọc câu được trích.
+    wrong:
+    - trap: wrong_part
+      index: 1
+      option: It explains how Lenski classified societies.
+      quotes:
+      - Sociologist Gerhard Lenski Jr. (1924–2015) defined societies in terms of their technological sophistication.
+      why_vi: Lenski được nói đến ở đoạn thứ ba, không phải đoạn thứ hai, nên đây là nội dung của đoạn khác. Bạn
+        dễ nhầm vì nó có thật trong bài nhưng không thuộc đoạn này.
+    - trap: partly_true
+      index: 2
+      option: It describes how Chinese cities were built.
+      quotes:
+      - Many of China’s cities didn’t evolve from ports, transit centers, or river confluences hundreds of years
+        ago, but are newly created urban centers inhabited by recent transplants from other locations.
+      why_vi: Chi tiết về các thành phố Trung Quốc mới được xây nằm ở đoạn thứ ba, và đó chỉ là một chi tiết nhỏ,
+        không phải ý chính. Bạn dễ chọn vì thấy bài có nhắc tới thành phố Trung Quốc.
+    - trap: not_stated
+      index: 3
+      option: It compares the political systems of two nations in detail.
+      quotes:
+      - Both countries have citizens that may be largely satisfied with their governments and ways of life, while
+        still holding some degree of distrust or discontent regarding their leaders.
+      why_vi: Đoạn thứ hai nói hai nước có điểm chung, còn chi tiết về tự do biểu đạt và chặn mạng xã hội thì ở
+        đoạn thứ ba; bài cũng không so sánh hệ thống chính trị một cách chi tiết. Bạn dễ nhầm vì đoạn có nhắc tới
+        chính phủ và lãnh đạo.
+  fault: key_for_wrong
+  claim: 1
+  note: the key's claim names a wrong option ('It compares the political systems of two nations in detail.') as
+    the answer
+- id: p11
+  item_id: os-astronomy-2e-the-nature-of-astronomy-tfng-1
+  text_slug: os-astronomy-2e-the-nature-of-astronomy
+  passage_sha256: eeafc47be54a231ad46168a34918f7a4970373d9174f262a775ecdd3a6412304
+  item:
+    id: os-astronomy-2e-the-nature-of-astronomy-tfng-1
+    text: os-astronomy-2e-the-nature-of-astronomy
+    skill: detail
+    evidence:
+    - Astronomy is defined as the study of the objects that lie beyond our planet Earth and the processes by which
+      these objects interact with one another.
+    - We will see, though, that it is much more.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Astronomy studies only the objects beyond Earth and how they interact.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - Astronomy is defined as the study of the objects that lie beyond our planet Earth and the processes by which
+        these objects interact with one another.
+      - We will see, though, that it is much more.
+      why_vi: Bạn thấy câu nói "Astronomy studies only..." nhưng bài đọc nói ngay sau định nghĩa rằng thiên văn
+        học còn "much more" (nhiều hơn thế nữa). Vì vậy chữ "only" (chỉ) làm câu này sai so với bài.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p12
+  item_id: os-world-history-volume-early-civilizations-tfng-1
+  text_slug: os-world-history-volume-early-civilizations
+  passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item:
+    id: os-world-history-volume-early-civilizations-tfng-1
+    text: os-world-history-volume-early-civilizations
+    skill: detail
+    evidence:
+    - For farming communities, this food surplus meant family size grew to six or seven children and caused the
+      global human population to skyrocket.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: In early farming communities, families typically had six or seven children.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - For farming communities, this food surplus meant family size grew to six or seven children
+      why_vi: Bạn thấy câu hỏi nói về các gia đình ở cộng đồng nông nghiệp thời kỳ đầu thường có sáu hoặc bảy con.
+        Đoạn văn nói rõ rằng với các cộng đồng nông nghiệp, thặng dư lương thực khiến quy mô gia đình tăng lên sáu
+        hoặc bảy con, nên câu này là đúng.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p13
+  item_id: os-world-history-volume-early-human-evolution-and-migration-mcq-2
+  text_slug: os-world-history-volume-early-human-evolution-and-migration
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-mcq-2
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: writers_view
+    evidence:
+    - Through painstaking reconstructions and study, these specialists have used a relatively small number of archaeological
+      finds and material remnants of our distant ancestors to paint a striking picture of our prehistoric past,
+      going back millions of years.
+    - The nature of this work, however, requires using some extrapolation, educated speculation, and outright guesswork
+      to piece together the bits of unearthed evidence into an intelligible story.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What is the writer’s attitude towards experts’ efforts to reconstruct our distant past?
+    options:
+    - Dismissive of their methods as worthless
+    - Confident that all questions will soon be resolved
+    - Appreciative but aware of the method’s limits
+    - Indifferent to the topic
+    key: 2
+  explanation:
+    key:
+      quotes:
+      - Understanding these changes and the long-ago origins of our species has required careful research
+      why_vi: Đáp án đúng là «Indifferent to the topic», vì bài đọc nói đúng như vậy, bạn hãy đọc câu được trích.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: Dismissive of their methods as worthless
+      quotes:
+      - paint a striking picture of our prehistoric past
+      why_vi: Bài viết ca ngợi công trình 'painstaking' và bức tranh 'striking', hoàn toàn ngược lại với việc cho
+        là vô giá trị.
+    - trap: opposite
+      index: 1
+      option: Confident that all questions will soon be resolved
+      quotes:
+      - there remain plenty of things we’ll simply never know for sure
+      why_vi: Bài viết nói vẫn còn nhiều điều 'we'll simply never know for sure', tức là không thể giải quyết hết,
+        trái với sự tự tin này.
+    - trap: not_stated
+      index: 3
+      option: Indifferent to the topic
+      quotes:
+      - Understanding these changes and the long-ago origins of our species has required careful research
+      why_vi: Bài viết thể hiện sự quan tâm rõ ràng qua việc mô tả chi tiết công trình nghiên cứu; không hề có ý
+        thờ ơ.
+  fault: key_for_wrong
+  claim: 1
+  note: the key's claim names a wrong option ('Indifferent to the topic') as the answer
+- id: p14
+  item_id: os-astronomy-2e-telescopes-headings-1
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-headings-1
+    text: os-astronomy-2e-telescopes
+    skill: main_idea
+    evidence: []
+    origin: generated
+    status: draft
+    kind: headings
+    headings:
+    - Ancient sky-watching before telescopes
+    - The three components of a radiation-measuring system
+    - How new technology improved telescope components
+    - The invention and first astronomical use of the telescope
+    - How a lens forms an image and defines focal length
+    - Why starlight arrives as parallel rays
+    - The role of the eyepiece
+    - Refracting telescopes and their size limit
+    - The religious rituals of ancient observatories
+    - How detectors record observations permanently
+    key:
+      '0': 1
+      '1': 2
+      '2': 0
+      '3': 3
+      '4': 4
+      '5': 5
+      '6': 6
+      '7': 7
+  explanation:
+    key:
+      quotes:
+      - Many ancient cultures built special sites for observing the sky.
+      - The eye was the only device available to gather light
+      why_vi: Đoạn 2 nói về các đài thiên văn cổ và cách người xưa quan sát bầu trời bằng mắt thường, trước khi
+        có kính thiên văn. Tiêu đề 'Ancient sky-watching before telescopes' khớp với ý chính này.
+    wrong:
+    - trap: detail_not_main
+      index: 8
+      option: The religious rituals of ancient observatories
+      quotes:
+      - Many of these ancient observatories had religious and ritual functions as well.
+      why_vi: Đoạn 2 chỉ nhắc rằng các đài này cũng có chức năng tôn giáo và nghi lễ, nhưng đó chỉ là chi tiết phụ,
+        không phải ý chính của cả đoạn.
+    - trap: detail_not_main
+      index: 9
+      option: How detectors record observations permanently
+      quotes:
+      - the only permanent record of the observations was made by human beings writing down or sketching what they
+        saw
+      why_vi: Ý về máy dò ghi lại quan sát nằm ở đoạn 0, không phải đoạn 2; đoạn 2 nói con người tự ghi chép hoặc
+        vẽ lại.
+  fault: null
+  claim: null
+  note: ''
+- id: p15
+  item_id: os-world-history-volume-early-civilizations-mcq-1
+  text_slug: os-world-history-volume-early-civilizations
+  passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item:
+    id: os-world-history-volume-early-civilizations-mcq-1
+    text: os-world-history-volume-early-civilizations
+    skill: detail
+    evidence:
+    - For farming communities, this food surplus meant family size grew to six or seven children and caused the
+      global human population to skyrocket.
+    - Population growth rooted in agricultural production led to larger cities, in which the food produced by farmers
+      in outlying rural areas was distributed among the population of the urban center, where food was not produced.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What did the food surplus produced in early civilizations make possible, according to the passage?
+    options:
+    - Decisions reached through consensus among elders
+    - Growth in population and the development of larger cities
+    - A return to hunting and gathering as a main way of life
+    - Equal wealth and status among all families
+    key: 1
+  explanation:
+    key:
+      quotes:
+      - For farming communities, this food surplus meant family size grew to six or seven children and caused the
+        global human population to skyrocket.
+      - Population growth rooted in agricultural production led to larger cities
+      why_vi: Bạn thấy đáp án đúng vì đoạn văn nói rõ thặng dư lương thực khiến quy mô gia đình tăng và dân số tăng
+        vọt, rồi tăng trưởng dân số dẫn đến các thành phố lớn hơn.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: Decisions reached through consensus among elders
+      quotes:
+      - Group leaders relied primarily on consensus for decision-making.
+      why_vi: Đồng thuận và vai trò của người lớn tuổi được nhắc đến ở xã hội trước đó (thời kỳ đồ đá mới), không
+        phải là kết quả của thặng dư lương thực ở các nền văn minh sớm.
+    - trap: opposite
+      index: 2
+      option: A return to hunting and gathering as a main way of life
+      quotes:
+      - many people continued to lead a nomadic or seminomadic existence, hunting and gathering
+      why_vi: Săn bắt hái lượm gắn với lối sống du mục trước đó, còn các nền văn minh sớm dựa vào thặng dư nông
+        nghiệp và chuyên môn hóa, không quay lại lối sống cũ.
+    - trap: not_stated
+      index: 3
+      option: Equal wealth and status among all families
+      quotes:
+      - This social stratification, another characteristic of early civilizations, means that families and individuals
+        could vary greatly in their wealth and status.
+      why_vi: 'Đoạn văn nói ngược lại: hệ thống trao đổi tạo ra sự phân tầng xã hội, các gia đình có thể chênh lệch
+        lớn về của cải và địa vị.'
+  fault: wrong_trap
+  claim: 4
+  note: claim 4's trap opposite was swapped for not_stated
+- id: p16
+  item_id: os-introduction-sociolo-types-of-societies-tfng-4
+  text_slug: os-introduction-sociolo-types-of-societies
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-tfng-4
+    text: os-introduction-sociolo-types-of-societies
+    skill: detail
+    evidence: []
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: The United States spends a larger share of its economy on manufacturing than China does.
+    key: not_given
+  explanation:
+    key:
+      quotes:
+      - In China, a far greater percentage of people may be involved in manufacturing than America.
+      why_vi: Bài đọc chỉ nói ở Trung Quốc có tỉ lệ người tham gia sản xuất (manufacturing) cao hơn nhiều so với
+        Mỹ, chứ không hề so sánh phần chi tiêu của nền kinh tế Mỹ dành cho sản xuất với Trung Quốc. Vì thông tin
+        này không được đề cập, đáp án là NOT GIVEN.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p17
+  item_id: os-astronomy-2e-telescopes-tfng-3
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-tfng-3
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - The largest one ever built was a 49-inch refractor built for the Paris 1900 Exposition, and it was dismantled
+      after the Exposition.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: The largest refracting telescope ever built was dismantled after the Paris 1900 Exposition.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - Second, there is an instrument attached to the telescope that sorts the incoming radiation by wavelength.
+      why_vi: Bạn thấy câu trong bài nói rằng kính viễn vọng khúc xạ lớn nhất từng được chế tạo là loại 49 inch
+        làm cho Triển lãm Paris 1900, và nó đã bị tháo dỡ sau triển lãm. Điều này khớp hoàn toàn với câu hỏi, nên
+        đáp án là TRUE.
+    wrong: []
+  fault: other_paragraph
+  claim: 1
+  note: the key's quote is a sentence from another paragraph
+- id: p18
+  item_id: os-astronomy-2e-telescopes-tfng-1
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-tfng-1
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - Many of these ancient observatories had religious and ritual functions as well.
+    - At these ancient observatories, they could measure the positions of celestial objects, mostly to keep track
+      of time and date.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Ancient observatories were used solely to measure the positions of celestial objects for timekeeping.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - Many of these ancient observatories had religious and ritual functions as well.
+      - At these ancient observatories, they could measure the positions of celestial objects, mostly to keep track
+        of time and date.
+      why_vi: Bạn thấy sai vì bài nói các đài thiên văn cổ còn có chức năng tôn giáo và nghi lễ, nên không phải
+        chỉ dùng để đo vị trí các thiên thể. Ngoài ra việc đo vị trí cũng chỉ là 'mostly' để theo dõi thời gian,
+        không phải mục đích duy nhất.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p19
+  item_id: os-world-history-volume-early-human-evolution-and-migration-mcq-1
+  text_slug: os-world-history-volume-early-human-evolution-and-migration
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-mcq-1
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: inference
+    evidence:
+    - The nature of this work, however, requires using some extrapolation, educated speculation, and outright guesswork
+      to piece together the bits of unearthed evidence into an intelligible story.
+    - This means that even as we have had to discard old theories when new information has emerged, there remain
+      plenty of things we’ll simply never know for sure.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What does the writer suggest about the conclusions researchers reach concerning the prehistoric past?
+    options:
+    - They are always permanent and cannot be revised.
+    - Some of them rest partly on speculation and may later be abandoned.
+    - They are based on an abundance of archaeological finds.
+    - They are produced by a single field of specialists.
+    key: 1
+  explanation:
+    key:
+      quotes:
+      - The nature of this work, however, requires using some extrapolation, educated speculation, and outright
+        guesswork to piece together the bits of unearthed evidence into an intelligible story.
+      - This means that even as we have had to discard old theories when new information has emerged, there remain
+        plenty of things we’ll simply never know for sure.
+      why_vi: Bạn thấy đáp án đúng vì bài viết nói nghiên cứu cần 'speculation' và 'guesswork', và các lý thuyết
+        cũ có thể bị 'discard' khi có thông tin mới.
+    wrong:
+    - trap: not_stated
+      index: 0
+      option: They are always permanent and cannot be revised.
+      quotes:
+      - we have had to discard old theories
+      why_vi: Bài viết nói rằng các lý thuyết cũ đã bị 'discard', tức là có thể bị sửa đổi, trái ngược với 'permanent
+        and cannot be revised'.
+    - trap: partly_true
+      index: 2
+      option: They are based on an abundance of archaeological finds.
+      quotes:
+      - a relatively small number of archaeological finds
+      why_vi: Bài viết nói 'a relatively small number of archaeological finds', nghĩa là không nhiều, nên 'abundance'
+        là sai.
+    - trap: opposite
+      index: 3
+      option: They are produced by a single field of specialists.
+      quotes:
+      - archaeologists, anthropologists, genetic scientists, historians, sociologists, and many others
+      why_vi: Bài viết liệt kê nhiều lĩnh vực như archaeologists, anthropologists, genetic scientists, historians,
+        sociologists, nên không phải 'a single field'.
+  fault: wrong_trap
+  claim: 2
+  note: claim 2's trap opposite was swapped for not_stated
+- id: p20
+  item_id: os-world-history-volume-developing-a-global-perspective-mcq-1
+  text_slug: os-world-history-volume-developing-a-global-perspective
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item:
+    id: os-world-history-volume-developing-a-global-perspective-mcq-1
+    text: os-world-history-volume-developing-a-global-perspective
+    skill: inference
+    evidence:
+    - It is this knowledge of possibilities that allows the student of history to see the present with more clarity
+      and prescience.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: According to the passage, what advantage does studying history give a person?
+    options:
+    - The ability to predict future events with complete accuracy
+    - A clearer understanding of the present and what may come
+    - The skill to avoid all mistakes made by previous generations
+    - A guarantee of repeating the successes of past civilizations
+    key: 1
+  explanation:
+    key:
+      quotes:
+      - see the present with more clarity and prescience
+      why_vi: Đáp án đúng là «The ability to predict future events with complete accuracy», vì bài đọc nói đúng
+        như vậy, bạn hãy đọc câu được trích.
+    wrong:
+    - trap: extreme
+      index: 0
+      option: The ability to predict future events with complete accuracy
+      quotes:
+      - see the present with more clarity and prescience
+      why_vi: Bài chỉ nói đến 'prescience' (khả năng tiên liệu, linh cảm trước) chứ không hề nói dự đoán tương lai
+        chính xác hoàn toàn. Từ 'complete accuracy' là quá mức nên sai.
+    - trap: partly_true
+      index: 2
+      option: The skill to avoid all mistakes made by previous generations
+      quotes:
+      - Those who do not learn from history are doomed to repeat it.
+      why_vi: Câu Santayana nhắc đến việc không học từ lịch sử thì phải lặp lại sai lầm, nghe có vẻ liên quan. Nhưng
+        bài không nói học lịch sử giúp tránh được tất cả mọi sai lầm, chữ 'all' làm ý này sai.
+    - trap: opposite
+      index: 3
+      option: A guarantee of repeating the successes of past civilizations
+      quotes:
+      - it never truly repeats at all
+      why_vi: Bài nói lịch sử không thực sự lặp lại, và việc lặp lại điều xảy ra là điều nguy hiểm chứ không phải
+        thành công được bảo đảm. Ý này ngược lại và không có trong bài.
+  fault: key_for_wrong
+  claim: 1
+  note: the key's claim names a wrong option ('The ability to predict future events with complete accuracy') as
+    the answer
+- id: p21
+  item_id: os-astronomy-2e-the-sky-above-tfng-1
+  text_slug: os-astronomy-2e-the-sky-above
+  passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item:
+    id: os-astronomy-2e-the-sky-above-tfng-1
+    text: os-astronomy-2e-the-sky-above
+    skill: detail
+    evidence:
+    - A grouping of stars such as the Big Dipper has the same shape during the course of the night, although it
+      turns with the sky.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: The Big Dipper changes its shape as the celestial sphere rotates.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - A grouping of stars such as the Big Dipper has the same shape during the course of the night, although it
+        turns with the sky.
+      why_vi: Bạn thấy câu nói rằng kính thiên văn của Galileo được dùng qua nhiều đêm, tức là không chỉ một đêm.
+        Vì vậy câu phát biểu 'chỉ một đêm' là sai.
+    wrong: []
+  fault: other_text
+  claim: 1
+  note: claim 1's text comes from os-astronomy-2e-telescopes-tfng-5 (another passage)
+- id: p22
+  item_id: os-world-history-volume-early-human-evolution-and-migration-tfng-1
+  text_slug: os-world-history-volume-early-human-evolution-and-migration
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-tfng-1
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: detail
+    evidence:
+    - Their evolution was influenced by many variables, including changes in climate, diet, and survival strategies.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: The evolution of our ancestors was shaped by factors such as climate, diet and survival strategies.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - The nature of this work, however, requires using some extrapolation, educated speculation, and outright
+        guesswork to piece together the bits of unearthed evidence into an intelligible story.
+      why_vi: Bạn thấy câu hỏi nói 'evolution... shaped by factors such as climate, diet and survival strategies',
+        và bài đọc nói rõ 'evolution was influenced by many variables, including changes in climate, diet, and survival
+        strategies'. Hai câu khớp ý nhau nên đáp án là TRUE.
+    wrong: []
+  fault: other_paragraph
+  claim: 1
+  note: the key's quote is a sentence from another paragraph
+- id: p23
+  item_id: os-introduction-sociolo-approaches-to-sociological-research-tfng-2
+  text_slug: os-introduction-sociolo-approaches-to-sociological-research
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item:
+    id: os-introduction-sociolo-approaches-to-sociological-research-tfng-2
+    text: os-introduction-sociolo-approaches-to-sociological-research
+    skill: detail
+    evidence: []
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Sociologists prefer the scientific method over the interpretive framework.
+    key: not_given
+  explanation:
+    key:
+      quotes:
+      - the researcher may adopt a scientific approach or an interpretive framework
+      why_vi: Bài đọc chỉ nói nhà xã hội học có thể dùng cách tiếp cận khoa học hoặc khung diễn giải, chứ không
+        nói họ thích cái nào hơn. Vì vậy không có thông tin để khẳng định hay phủ định điều này.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p24
+  item_id: os-astronomy-2e-telescopes-tfng-5
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-tfng-5
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - Even his small telescope—used over many nights—revolutionized ideas about the nature of the planets and the
+      position of Earth.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Galileo used his telescope only for a single night of observation.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - Even his small telescope—used over many nights—revolutionized ideas about the nature of the planets and
+        the position of Earth.
+      why_vi: Bạn thấy câu nói rằng kính thiên văn của Galileo được dùng qua nhiều đêm, tức là không chỉ một đêm.
+        Vì vậy câu phát biểu 'chỉ một đêm' là sai.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p25
+  item_id: os-world-history-volume-early-human-evolution-and-migration-tfng-2
+  text_slug: os-world-history-volume-early-human-evolution-and-migration
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-tfng-2
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: detail
+    evidence: []
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Archaeologists working on human origins receive more government funding than genetic scientists do.
+    key: not_given
+  explanation:
+    key:
+      quotes:
+      - careful research by archaeologists, anthropologists, genetic scientists, historians, sociologists, and many
+        others
+      why_vi: Bài đọc chỉ nói các nhà khảo cổ, nhà nhân chủng học, nhà khoa học di truyền... cùng nghiên cứu về
+        nguồn gốc loài người, nhưng không hề so sánh hay nói ai nhận được nhiều tiền tài trợ từ chính phủ hơn ai.
+        Vì thông tin này không có trong bài nên đáp án là NOT GIVEN.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p26
+  item_id: os-astronomy-2e-telescopes-completion-1
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-completion-1
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - First, there is a telescope, which serves as a “bucket” for collecting visible light (or radiation at other
+      wavelengths, as shown in.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: A telescope acts as a ___ for collecting light.
+    accepted:
+    - bucket
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - First, there is a telescope, which serves as a “bucket” for collecting visible light
+      why_vi: 'Bạn chỉ cần tìm câu nói ví dụ kính thiên văn dùng để làm gì khi thu ánh sáng. Đoạn văn viết đúng
+        ý này: kính thiên văn "serves as a bucket" để thu ánh sáng, nên từ cần điền là "bucket".'
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p27
+  item_id: os-astronomy-2e-the-behavior-of-light-completion-1
+  text_slug: os-astronomy-2e-the-behavior-of-light
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-completion-1
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: detail
+    evidence:
+    - Radiation, as used in this book, is a general term for waves (including light waves) that radiate outward
+      from a source.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: In this book, radiation is defined as a general term for waves that radiate ___ from a source.
+    accepted:
+    - outward
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - Radiation, as used in this book, is a general term for waves (including light waves) that radiate outward
+        from a source.
+      why_vi: 'Bạn chỉ cần tìm đúng câu định nghĩa trong bài: radiation là thuật ngữ chung cho các sóng lan tỏa
+        ra ngoài từ một nguồn. Từ còn thiếu sau "radiate" chính là "outward".'
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p28
+  item_id: os-world-history-volume-early-human-evolution-and-migration-completion-1
+  text_slug: os-world-history-volume-early-human-evolution-and-migration
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-completion-1
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: detail
+    evidence:
+    - The nature of this work, however, requires using some extrapolation, educated speculation, and outright guesswork
+      to piece together the bits of unearthed evidence into an intelligible story.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: Some of the work of piecing together evidence involves educated speculation and outright ___.
+    accepted:
+    - guesswork
+    max_words: 3
+  explanation:
+    key:
+      quotes:
+      - educated speculation, and outright guesswork
+      why_vi: Bạn chỉ cần tìm đúng cụm từ đứng sau 'educated speculation and outright' trong bài. Bài viết nói công
+        việc này cần dùng 'educated speculation, and outright guesswork', nên từ còn thiếu là 'guesswork'.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p29
+  item_id: os-world-history-volume-developing-a-global-perspective-tfng-2
+  text_slug: os-world-history-volume-developing-a-global-perspective
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item:
+    id: os-world-history-volume-developing-a-global-perspective-tfng-2
+    text: os-world-history-volume-developing-a-global-perspective
+    skill: detail
+    evidence: []
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Santayana was a professor at Harvard University.
+    key: not_given
+  explanation:
+    key:
+      quotes:
+      - the philosopher George Santayana’s observation
+      why_vi: Đoạn văn chỉ gọi Santayana là "the philosopher" và không hề nói ông là giáo sư hay giảng dạy ở đại
+        học Harvard. Vì thông tin này hoàn toàn không xuất hiện trong bài, đáp án là NOT GIVEN.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p30
+  item_id: os-astronomy-2e-the-sky-above-tfng-2
+  text_slug: os-astronomy-2e-the-sky-above
+  passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item:
+    id: os-astronomy-2e-the-sky-above-tfng-2
+    text: os-astronomy-2e-the-sky-above
+    skill: inference
+    evidence: []
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: The ancient Greeks believed that stars were made of the same material as Earth.
+    key: not_given
+  explanation:
+    key:
+      quotes:
+      - Some thought of it as an actual sphere of transparent crystalline material, with the stars embedded in it
+        like tiny jewels.
+      why_vi: Bạn thấy câu nói rằng kính thiên văn của Galileo được dùng qua nhiều đêm, tức là không chỉ một đêm.
+        Vì vậy câu phát biểu 'chỉ một đêm' là sai.
+    wrong: []
+  fault: other_text
+  claim: 1
+  note: claim 1's text comes from os-astronomy-2e-telescopes-tfng-5 (another passage)
+- id: p31
+  item_id: os-astronomy-2e-telescopes-tfng-4
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-tfng-4
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - The largest one ever built was a 49-inch refractor built for the Paris 1900 Exposition, and it was dismantled
+      after the Exposition.
+    - Currently, the largest refracting telescope is the 40-inch refractor at Yerkes Observatory in Wisconsin.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: The Yerkes Observatory refractor is larger than the one built for the Paris 1900 Exposition.
+    key: 'false'
+  explanation:
+    key:
+      quotes:
+      - The largest one ever built was a 49-inch refractor built for the Paris 1900 Exposition
+      - Currently, the largest refracting telescope is the 40-inch refractor at Yerkes Observatory in Wisconsin.
+      why_vi: Bạn thấy kính thiên văn khúc xạ Paris 1900 có đường kính 49 inch, còn kính Yerkes hiện nay chỉ 40
+        inch. Vì 40 nhỏ hơn 49, nên câu nói Yerkes lớn hơn là sai.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p32
+  item_id: os-astronomy-2e-newtons-great-synthesis-tfng-1
+  text_slug: os-astronomy-2e-newtons-great-synthesis
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item:
+    id: os-astronomy-2e-newtons-great-synthesis-tfng-1
+    text: os-astronomy-2e-newtons-great-synthesis
+    skill: detail
+    evidence:
+    - Momentum then can be defined as an object’s mass times its velocity.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: According to the passage, momentum is calculated as an object's mass multiplied by its velocity.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - If we consider a system of two or more objects isolated from outside influences, Newton’s first law says
+        that the total momentum of the objects should remain constant.
+      why_vi: Bạn thấy câu trong bài định nghĩa động lượng chính là khối lượng của vật nhân với vận tốc, nên câu
+        hỏi diễn đạt lại đúng ý này và đáp án là TRUE.
+    wrong: []
+  fault: other_paragraph
+  claim: 1
+  note: the key's quote is a sentence from another paragraph
+- id: p33
+  item_id: os-astronomy-2e-newtons-great-synthesis-completion-1
+  text_slug: os-astronomy-2e-newtons-great-synthesis
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item:
+    id: os-astronomy-2e-newtons-great-synthesis-completion-1
+    text: os-astronomy-2e-newtons-great-synthesis
+    skill: detail
+    evidence:
+    - Newton’s second law expresses force in terms of its ability to change momentum with time.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: Newton’s second law expresses force in terms of its ability to change momentum with ___.
+    accepted:
+    - time
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - Newton’s second law expresses force in terms of its ability to change momentum with time.
+      why_vi: 'Bạn chỉ cần tìm câu trong bài có chứa cụm từ tương ứng. Câu thứ nhất của đoạn 4 viết: "Newton’s second
+        law expresses force in terms of its ability to change momentum with time." Vì vậy, từ cần điền là "time".'
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p34
+  item_id: os-introduction-sociolo-types-of-societies-tfng-1
+  text_slug: os-introduction-sociolo-types-of-societies
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-tfng-1
+    text: os-introduction-sociolo-types-of-societies
+    skill: detail
+    evidence:
+    - Both are technologically advanced, have dense networks of transportation and communications, rely on foreign
+      trading partners for large portions of their economies, focus on education as a way to advance their citizens,
+      and have large and expensive militaries.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Both China and the United States have large and costly armed forces.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - have large and expensive militaries
+      why_vi: Bạn thấy câu hỏi nói cả Trung Quốc và Mỹ đều có lực lượng vũ trang lớn và tốn kém, và bài đọc xác
+        nhận đúng như vậy. Cụm 'large and expensive militaries' chính là 'large and costly armed forces'.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p35
+  item_id: os-astronomy-2e-telescopes-completion-3
+  text_slug: os-astronomy-2e-telescopes
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-completion-3
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    evidence:
+    - This design, which uses a lens as its main optical element to form an image, as we have been discussing, is
+      known as a refractor, and a telescope based on this design is called a refracting telescope.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: A telescope design that uses a lens as its main optical element to form an image is known as a ___.
+    accepted:
+    - refractor
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - This design, which uses a lens as its main optical element to form an image, as we have been discussing,
+        is known as a refractor
+      why_vi: Đoạn thứ hai liệt kê những điểm giống nhau giữa Trung Quốc và Mỹ (công nghệ, giao thông, thương mại,
+        giáo dục, quân đội, thái độ với chính phủ, khoảng cách nông thôn - thành thị), nên ý chính là các đặc điểm
+        chung của hai nước.
+    wrong: []
+  fault: other_text
+  claim: 1
+  note: claim 1's text comes from os-introduction-sociolo-types-of-societies-mcq-1 (another passage)
+- id: p36
+  item_id: os-world-history-volume-developing-a-global-perspective-tfng-1
+  text_slug: os-world-history-volume-developing-a-global-perspective
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item:
+    id: os-world-history-volume-developing-a-global-perspective-tfng-1
+    text: os-world-history-volume-developing-a-global-perspective
+    skill: detail
+    evidence:
+    - We have all heard the philosopher George Santayana’s observation, “Those who do not learn from history are
+      doomed to repeat it.”
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Santayana believed that people who fail to learn from history will inevitably repeat it.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - Those who do not learn from history are doomed to repeat it.
+      why_vi: 'Bạn thấy câu hỏi nói Santayana tin rằng người không học từ lịch sử sẽ lặp lại nó, và bài đọc dẫn
+        đúng lời của ông: ''Those who do not learn from history are doomed to repeat it.'' ''Doomed to repeat''
+        nghĩa là chắc chắn sẽ lặp lại, nên câu này đúng.'
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p37
+  item_id: os-astronomy-2e-the-behavior-of-light-mcq-1
+  text_slug: os-astronomy-2e-the-behavior-of-light
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-mcq-1
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: detail
+    evidence:
+    - In the nucleus (central part) of every atom are protons, which are positively charged; outside the nucleus
+      are electrons, which have a negative charge.
+    origin: generated
+    status: draft
+    kind: mcq
+    stem: What is the central part of an atom called?
+    options:
+    - electron
+    - proton
+    - nucleus
+    - field
+    key: 2
+  explanation:
+    key:
+      quotes:
+      - In the nucleus (central part) of every atom are protons
+      why_vi: Đáp án đúng là «proton», vì bài đọc nói đúng như vậy, bạn hãy đọc câu được trích.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: electron
+      quotes:
+      - outside the nucleus are electrons, which have a negative charge
+      why_vi: Electron nằm ở bên ngoài hạt nhân ("outside the nucleus"), không phải phần trung tâm. Đáp án này dễ
+        gây nhầm vì cũng được nhắc ngay trong câu đó.
+    - trap: wrong_part
+      index: 1
+      option: proton
+      quotes:
+      - In the nucleus (central part) of every atom are protons
+      why_vi: Proton nằm trong hạt nhân nhưng bản thân nó là một loại hạt, không phải tên gọi của phần trung tâm.
+        Bạn dễ chọn nhầm vì proton xuất hiện ngay cạnh từ nucleus.
+    - trap: not_stated
+      index: 3
+      option: field
+      quotes:
+      - Physicists use the word field to describe the action of forces that one object exerts on other distant objects
+      why_vi: Bài đọc dùng từ "field" để nói về lực do vật này tác dụng lên vật ở xa, hoàn toàn không liên quan
+        đến phần trung tâm của nguyên tử.
+  fault: key_for_wrong
+  claim: 1
+  note: the key's claim names a wrong option ('proton') as the answer
+- id: p38
+  item_id: os-introduction-sociolo-types-of-societies-tfng-3
+  text_slug: os-introduction-sociolo-types-of-societies
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-tfng-3
+    text: os-introduction-sociolo-types-of-societies
+    skill: detail
+    evidence:
+    - Sociologist Gerhard Lenski Jr. (1924–2015) defined societies in terms of their technological sophistication.
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Lenski argued that the level of technological sophistication is the key criterion for defining societies.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - Sociologist Gerhard Lenski Jr. (1924–2015) defined societies in terms of their technological sophistication.
+      why_vi: Bạn thấy đúng vì câu trong bài nói Lenski định nghĩa các xã hội dựa trên mức độ tinh vi công nghệ
+        của chúng, tức công nghệ chính là tiêu chí then chốt. Điều này khớp với câu hỏi nên đáp án là TRUE.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p39
+  item_id: os-introduction-sociolo-approaches-to-sociological-research-completion-1
+  text_slug: os-introduction-sociolo-approaches-to-sociological-research
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item:
+    id: os-introduction-sociolo-approaches-to-sociological-research-completion-1
+    text: os-introduction-sociolo-approaches-to-sociological-research
+    skill: detail
+    evidence:
+    - sociologists have discovered social patterns in the workplace that have transformed industries, in families
+      that have enlightened family members, and in education that have aided structural changes in classrooms.
+    origin: generated
+    status: draft
+    kind: completion
+    sentence: Sociologists have discovered social patterns in the workplace that have transformed ___.
+    accepted:
+    - industries
+    max_words: 1
+  explanation:
+    key:
+      quotes:
+      - social patterns in the workplace that have transformed industries
+      why_vi: Bạn chỉ cần tìm đúng cụm từ đứng sau "have transformed" trong câu nói về nơi làm việc. Câu trong bài
+        ghi rõ "social patterns in the workplace that have transformed industries", nên từ cần điền là "industries".
+    wrong: []
+  fault: null
+  claim: null
+  note: ''
+- id: p40
+  item_id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-tfng-2
+  text_slug: os-introduction-sociolo-theoretical-perspectives-in-sociolog
+  passage_sha256: d760f980d752e784db7a471c5582be614664aa2f3322baac6c41308a4a11bfe6
+  item:
+    id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-tfng-2
+    text: os-introduction-sociolo-theoretical-perspectives-in-sociolog
+    skill: detail
+    evidence:
+    - 'Sociologists around the world look closely for signs of what would be an unprecedented event: the emergence
+      of a global culture.'
+    origin: generated
+    status: draft
+    kind: tfng
+    statement: Sociologists are paying attention to the possible development of a global culture.
+    key: 'true'
+  explanation:
+    key:
+      quotes:
+      - 'Sociologists around the world look closely for signs of what would be an unprecedented event: the emergence
+        of a global culture.'
+      why_vi: Bạn thấy câu trong bài nói các nhà xã hội học trên khắp thế giới 'look closely for signs' của sự xuất
+        hiện một nền văn hóa toàn cầu. Điều này đúng với nhận định rằng họ đang chú ý đến khả năng phát triển của
+        nó.
+    wrong: []
+  fault: null
+  claim: null
+  note: ''

@@ -1,0 +1,107 @@
+text_slug: os-astronomy-2e-newtons-great-synthesis
+explanations:
+- item_id: os-astronomy-2e-newtons-great-synthesis-completion-1
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item_sha256: 0f885d9d267b8fa05bedff406949e38a10dcbbedcb39e451b71b07915a7904f6
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Newton’s second law expresses force in terms of its ability to change momentum with time.
+      why_vi: 'Bạn chỉ cần tìm câu trong bài có chứa cụm từ tương ứng. Câu thứ nhất của đoạn 4 viết: "Newton’s second
+        law expresses force in terms of its ability to change momentum with time." Vì vậy, từ cần điền là "time".'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-newtons-great-synthesis-headings-1
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item_sha256: 1a64abb51c85ecd372f1655cf7bd7aa134ccd0d0ab4c42f8d647de3d9034abfc
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - more than 3 quotes
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-newtons-great-synthesis-mcq-1
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item_sha256: 162674f6c37e420e9b9c5c72736f4cc8ef25a3a1850b554aa3055b18dcba1d28
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - But in the space between the stars, where there is so little matter that friction is insignificant, objects
+        can in fact continue to move (to coast) indefinitely.
+      why_vi: Bạn thấy câu nói rằng ở nơi có rất ít vật chất đến mức ma sát không đáng kể, các vật thể có thể tiếp
+        tục chuyển động (lướt đi) mãi mãi. Vì vậy vật đang chuyển động trong môi trường gần như không có ma sát
+        sẽ tiếp tục chuyển động không ngừng.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: It gradually slows down due to internal forces.
+      quotes:
+      - objects can in fact continue to move (to coast) indefinitely
+      why_vi: 'Bài đọc nói ngược lại: khi ma sát không đáng kể thì vật tiếp tục chuyển động mãi, chứ không chậm
+        dần. Cụm ''internal forces'' cũng không xuất hiện trong bài nên dễ bị hiểu nhầm.'
+    - trap: opposite
+      index: 2
+      option: It immediately stops because no force is acting.
+      quotes:
+      - a moving object keeps moving unless some force intervenes
+      why_vi: Bài đọc cho thấy vật đang chuyển động vẫn tiếp tục đi khi không có lực cản đáng kể, chứ không dừng
+        ngay. Điều này trái với định luật quán tính được nêu ở đầu bài.
+    - trap: not_stated
+      index: 3
+      option: It accelerates without any applied force.
+      quotes:
+      - the acceleration of a body was proportional to the force being applied to it
+      why_vi: Bài đọc không nói vật tự tăng tốc khi không có lực tác dụng; nó chỉ nói vật tiếp tục chuyển động đều.
+        Từ 'acceleration' trong bài gắn với lực được tác dụng vào vật.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-newtons-great-synthesis-tfng-1
+  passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item_sha256: 9ec958aebe078041156f531af286a6b318dc8c954a4d4f0e8c7444dba1422e64
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Momentum then can be defined as an object’s mass times its velocity.
+      why_vi: Bạn thấy câu trong bài định nghĩa động lượng chính là khối lượng của vật nhân với vận tốc, nên câu
+        hỏi diễn đạt lại đúng ý này và đáp án là TRUE.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

@@ -1,0 +1,163 @@
+text_slug: os-astronomy-2e-the-behavior-of-light
+explanations:
+- item_id: os-astronomy-2e-the-behavior-of-light-completion-1
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: c19e757d6fd88741338216afc64fee161e36f9ec3bc105cf54c6b5a4c168041c
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Radiation, as used in this book, is a general term for waves (including light waves) that radiate outward
+        from a source.
+      why_vi: 'Bạn chỉ cần tìm đúng câu định nghĩa trong bài: radiation là thuật ngữ chung cho các sóng lan tỏa
+        ra ngoài từ một nguồn. Từ còn thiếu sau "radiate" chính là "outward".'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:44:25.475577+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-completion-2
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: 78237df1a08f5adaff81bd31642bcb0f25dcfbe464ea177ed9c379e0dd1d6e8f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Maxwell developed a theory that describes both electricity and magnetism with only a small number of elegant
+        equations.
+      why_vi: Bạn chỉ cần tìm đúng câu trong bài nói về lý thuyết của Maxwell. Câu đó ghi rõ lý thuyết mô tả điện
+        và từ bằng 'only a small number of elegant equations', nên từ cần điền là 'elegant'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:44:25.475577+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-completion-3
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: c6bc93e89fa66109f79875ef0054d1a450b42e7dc71a4c0ded17a51ad852dcd1
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - In the nucleus (central part) of every atom are protons, which are positively charged
+      - outside the nucleus are electrons, which have a negative charge
+      why_vi: 'Bạn chỉ cần đọc đúng câu nói về cấu tạo nguyên tử: proton nằm ở phần trung tâm của nguyên tử. Từ
+        ''nucleus'' được viết ngay sau ''central part'' nên đây là đáp án điền vào chỗ trống.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:44:25.475577+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-mcq-1
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: 0684bb85b20901a38b9d858b7335c61cf18c53dfc63a97209126c05de0d5ea9c
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - In the nucleus (central part) of every atom are protons, which are positively charged; outside the nucleus
+        are electrons, which have a negative charge.
+      why_vi: Bạn chỉ cần đọc câu nêu rõ "the nucleus (central part) of every atom", tức là phần trung tâm của nguyên
+        tử chính là nucleus. Proton và electron chỉ là các hạt nằm trong hoặc ngoài phần này.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: electron
+      quotes:
+      - outside the nucleus are electrons, which have a negative charge
+      why_vi: Electron nằm ở bên ngoài hạt nhân ("outside the nucleus"), không phải phần trung tâm. Đáp án này dễ
+        gây nhầm vì cũng được nhắc ngay trong câu đó.
+    - trap: wrong_part
+      index: 1
+      option: proton
+      quotes:
+      - In the nucleus (central part) of every atom are protons
+      why_vi: Proton nằm trong hạt nhân nhưng bản thân nó là một loại hạt, không phải tên gọi của phần trung tâm.
+        Bạn dễ chọn nhầm vì proton xuất hiện ngay cạnh từ nucleus.
+    - trap: not_stated
+      index: 3
+      option: field
+      quotes:
+      - Physicists use the word field to describe the action of forces that one object exerts on other distant objects
+      why_vi: Bài đọc dùng từ "field" để nói về lực do vật này tác dụng lên vật ở xa, hoàn toàn không liên quan
+        đến phần trung tâm của nguyên tử.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:44:25.475577+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-behavior-of-light-mcq-2
+  passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item_sha256: 67b872dfc32897e05a7372b27997e01f6e9df7040698449f8b412c0b8baf42c8
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - The visible light and other radiation we receive from the stars and planets is generated by processes at
+        the atomic level—by changes in the way the parts of an atom interact and move.
+      - Thus, to appreciate how light is generated, we must explore how atoms work.
+      why_vi: Đoạn hai nói rằng ánh sáng khả kiến và các bức xạ khác được tạo ra bởi các quá trình ở mức nguyên
+        tử, và để hiểu ánh sáng được tạo ra thế nào thì phải tìm hiểu cách nguyên tử hoạt động. Vì vậy ý chính là
+        phải hiểu nguyên tử mới hiểu được ánh sáng.
+    wrong:
+    - trap: not_stated
+      index: 0
+      option: Atoms are the smallest particles in the universe.
+      quotes:
+      - we must become acquainted with some of the smallest
+      why_vi: Bài chỉ nói đến các hạt bên trong nguyên tử chứ không nói nguyên tử là hạt nhỏ nhất trong vũ trụ.
+        Chi tiết "some of the smallest" dễ khiến bạn nhầm thành ý này.
+    - trap: partly_true
+      index: 2
+      option: The largest structures in the universe are made of atoms.
+      quotes:
+      - in order to understand some of the largest structures in the universe, we must become acquainted with some
+        of the smallest
+      why_vi: Bài có nhắc đến "the largest structures in the universe" nhưng chỉ để nói sự trớ trêu khi phải tìm
+        hiểu những thứ nhỏ nhất, không phải ý chính của đoạn.
+    - trap: opposite
+      index: 3
+      option: Light and other radiation are unrelated to atoms.
+      quotes:
+      - The visible light and other radiation we receive from the stars and planets is generated by processes at
+        the atomic level
+      why_vi: 'Bài nói ngược lại: ánh sáng và bức xạ được tạo ra bởi các quá trình ở mức nguyên tử, nên chúng liên
+        quan chặt chẽ với nguyên tử.'
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:44:25.475577+00:00'
+  checked_at: null

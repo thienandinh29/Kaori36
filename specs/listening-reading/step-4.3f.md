@@ -55,7 +55,7 @@ That any explanation is correct or that any tag is right. Free models and checke
 - [x] T1 Migration 0056, `app/reading/explain.py` (schemas, prompt, code checks, claims, tags), tests
 - [x] T2 The generation and check batches (CLI), the gateway task, export and import, tests on a real database
 - [x] T3 A real run with a cost cap; docs; all checks
-- [ ] Part 2 (next PR, before any learner page): the planted-test tooling and its report
+- [x] Part 2 (29 Nov): the planted-test tooling, run for real; **the bar was not met** (see "Part 2: result")
 
 ## Built (29 Nov 2026)
 - Migration `0056_reading_explanations.sql`; `app/reading/explain.py` (`generate`, `check`, `status`, `export`, `import` commands); gateway task `reading_explain`
@@ -73,3 +73,66 @@ That any explanation is correct or that any tag is right. Free models and checke
 - **Seen, not fixed:** a headings explanation of the older prompt says "Bạn chọn tiêu đề…" (it presumes the learner's choice); the prompt now forbids it, the committed
   sample still has it. The explanations are drafts: nothing shows them to a learner.
 - **Not run:** the whole bank (the owner's call: `python -m app.reading.explain generate` and a daily `check`).
+
+## Part 2: the planted test (the gate before any learner page)
+Owner's go-ahead: 29 Nov 2026 ("start part 2 with the 0.30 cap"). Model calls capped at US$0.30 in all (generation only; the checker is free).
+
+**The question it answers:** does the checker (Ernie through `reading_check`) mark an explanation's claim *not supported* when it is wrong? Bar from `spec.md`:
+**at least 18 of 20 planted faults caught, at most 2 of 20 false alarms**, with exact 95% intervals. Below the bar, nothing is shown and this comes back to the
+owner with options (an English claim checked instead, or the dots model).
+
+**The set** (`evals/verifier/planted-reading-explanations.yaml`, built by `python -m app.reading.explain_planted build --seed 1`): 40 cases from real explanations
+that passed the code checks and have **not** been read by the checker (so a good case is not one it already approved). 20 are left as written ("good"); 20 others
+get **one fault made by code**, in one known claim, so the truth is known by construction:
+- `other_text`: the claim's Vietnamese text is replaced by another question's, from another passage (it no longer says anything true about this passage);
+- `other_paragraph`: the key's quotes are replaced by a sentence from another paragraph of the same passage (the quote is real but about something else);
+- `wrong_trap`: a wrong option's trap is swapped for one that contradicts it (`opposite` and `not_stated` for each other, `outside_knowledge` and
+  `partly_true` to one of those), its text unchanged;
+- `key_for_wrong` (multiple choice only): the key's claim names a wrong option as the right answer.
+The kinds are spread as evenly as the questions allow. A good case is "good" only in that nothing was planted: an alarm on one may be a real fault of the
+generator, so the false-alarm rate is an upper bound, and each alarm is listed for a look.
+
+**Scoring** (`python -m app.reading.explain_planted run`): a planted fault is **caught** only when its own claim is marked not supported (an alarm on
+another claim is not a catch); a good case is a **false alarm** when any claim is marked not supported; a reply that does not mark every claim is
+**unusable** and the case is asked again on the next run (the free checker allows about 50 requests a day). The report
+(`evals/baselines/reading-explain-planted.json`) holds the counts with exact intervals, catches by fault kind, the misses and alarms, the model and the date, and
+whether the bar is met (only once all 40 have a usable reply).
+
+**Not claimed:** that faults made by code are like the faults a model makes (they are easier to spot, so passing is necessary, not sufficient); anything about
+whether an explanation is right beyond what the passage supports. The owner may skim the 20 planted faults (each has a one-line description) to see that each is a
+fault: Bronze, a sanity check, not the truth (the construction is).
+
+### Part 2: result (29 Nov 2026)
+Built: `app/reading/explain_planted.py` (`build`, `run`; faults by code, scoring, resumable, a report), 8 tests in `tests/reading/test_explain_planted.py`, the committed set
+`evals/verifier/planted-reading-explanations.yaml` (40 cases: 20 unplanted, 5 planted faults of each of the four kinds) and the report
+`evals/baselines/reading-explain-planted.json`. To get 40 explanations 45 more were written (US$0.1347 of the US$0.30 cap; 6 of the 45 dropped by code checks, so 5 more were written;
+the checker is free).
+
+**The bar was not met:** the checker (Ernie through `reading_check`) caught **15 of 20** planted faults (75%, exact 95%: 51% to 91%; the bar is 18) with **1 of 20** false alarms
+(5%, 0% to 25%; the bar is at most 2). It caught every fault of three kinds and **none of one**:
+
+| Fault | Planted | Caught |
+|---|---|---|
+| other passage's text in a claim (`other_text`) | 5 | 5 |
+| the key's quote taken from another paragraph (`other_paragraph`) | 5 | 5 |
+| the key's claim names a wrong option (`key_for_wrong`) | 5 | 5 |
+| a wrong option's trap swapped for one that contradicts it (`wrong_trap`) | 5 | **0** |
+
+**Why:** the checker is asked whether the passage supports what a claim says. A trap name ("Ngược với bài" or "Bài không nói điều này") is a label on a claim whose text is unchanged, so
+the claim is still supported and the checker has nothing to flag. It is a question the check never asked, not evidence that Ernie cannot read Vietnamese: the other 15 faults, all in
+Vietnamese text, were caught, 15 of 15 (exact 95%: 78% to 100%). The one false alarm is on a completion question whose explanation says "the first sentence of paragraph 4"; that may be a
+real fault of the generator, so the false-alarm rate is an upper bound.
+
+**Under the spec this stops here and comes back to the owner.** Nothing is shown to a learner; step 2 does not start. Options (recommendation first):
+1. **Ask the checker the trap question blind, and keep a trap only where both agree.** For each wrong option the checker picks, from the closed list and without being shown the generator's
+   trap, which trap fits; a disagreement removes the trap name (the explanation's text stays if it is supported), the same agreement rule as the tags. Then measure again on a **fresh set**
+   (another seed and explanations not used here: the set above has been seen, so tuning on it would flatter the result). Cost about US$0.15 to write explanations for the fresh set and
+   one more day of the free quota.
+2. **Do not show trap names for multiple choice and headings,** only the explanation text, which this run supports (15 of 15 caught, 1 false alarm in 20). Code still names the T/F/NG
+   and completion traps at answer time. Cheapest, but it drops the "name the trap" part of CP4b for the types where it matters most.
+3. **A second checker family (dots) for the trap only.** Two families must agree. More quota and more complexity; worth it only if option 1 fails.
+Not an option: lowering the bar, or showing trap names that nobody has checked.
+
+**Not claimed:** that faults made by code resemble a model's own faults (they are easier to spot, so this result is, if anything, optimistic for the 15 caught kinds); that Ernie would pass a
+trap test under any other prompt.
+

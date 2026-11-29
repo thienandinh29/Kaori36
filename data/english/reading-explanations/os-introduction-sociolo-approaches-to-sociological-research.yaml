@@ -1,0 +1,89 @@
+text_slug: os-introduction-sociolo-approaches-to-sociological-research
+explanations:
+- item_id: os-introduction-sociolo-approaches-to-sociological-research-completion-1
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item_sha256: 7f5f1e0ef3fed2a54be5dc465a4c649e923c24124421b224535151babeecd56e
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - social patterns in the workplace that have transformed industries
+      why_vi: Bạn chỉ cần tìm đúng cụm từ đứng sau "have transformed" trong câu nói về nơi làm việc. Câu trong bài
+        ghi rõ "social patterns in the workplace that have transformed industries", nên từ cần điền là "industries".
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-approaches-to-sociological-research-mcq-1
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item_sha256: b3921324bfefbe7c4352871ac67edd7ead617ddf452352eb60f8a5e58096c77a
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''B. that workplaces are off limits for research'''
+  - 'not a wrong option (or it is the key): ''C. that family members are enlightened'''
+  - 'not a wrong option (or it is the key): ''D. that classrooms undergo structural changes'''
+  - 'wrong options not explained: [''that classrooms undergo structural changes'', ''that family members are enlightened'',
+    ''that workplaces are off limits for research'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-approaches-to-sociological-research-tfng-1
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item_sha256: 96bc9dc0a691bbddeda04346de022f1daac7a543718932d1bb83d384cfe7e576
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Every aspect of human behavior is a source of possible investigation.
+      why_vi: Bạn thấy câu trong bài nói rõ mọi khía cạnh hành vi của con người đều là nguồn có thể điều tra, tức
+        là đối tượng có thể nghiên cứu; điều này khớp với nhận định nên đáp án là TRUE.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-approaches-to-sociological-research-tfng-2
+  passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item_sha256: 5760b58e789ecb62ce4449af37cf4d8985dba5f25b8d0a133ecb073535bf80b9
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - the researcher may adopt a scientific approach or an interpretive framework
+      why_vi: Bài đọc chỉ nói nhà xã hội học có thể dùng cách tiếp cận khoa học hoặc khung diễn giải, chứ không
+        nói họ thích cái nào hơn. Vì vậy không có thông tin để khẳng định hay phủ định điều này.
+    wrong: []
+  tags_proposed:
+  - fng_logic
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

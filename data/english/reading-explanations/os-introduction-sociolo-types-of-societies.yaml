@@ -77,3 +77,144 @@ explanations:
   checker_model: baidu/ernie-5.5-flash-preview:free
   generated_at: '2026-11-29T04:57:21.064011+00:00'
   checked_at: '2026-11-29T04:57:24.534477+00:00'
+- item_id: os-introduction-sociolo-types-of-societies-mcq-1
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: 1212aae6ca13745b475ec675b38b5ea93939f5add9fbe8fdb52a44bed8515717
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Consider China and the United States. Both are technologically advanced, have dense networks of transportation
+        and communications, rely on foreign trading partners for large portions of their economies, focus on education
+        as a way to advance their citizens, and have large and expensive militaries.
+      - An individual family or even a whole office full of people in one of the countries may look and act very
+        similarly to families or offices in the other country.
+      why_vi: Đoạn thứ hai liệt kê những điểm giống nhau giữa Trung Quốc và Mỹ (công nghệ, giao thông, thương mại,
+        giáo dục, quân đội, thái độ với chính phủ, khoảng cách nông thôn - thành thị), nên ý chính là các đặc điểm
+        chung của hai nước.
+    wrong:
+    - trap: wrong_part
+      index: 1
+      option: It explains how Lenski classified societies.
+      quotes:
+      - Sociologist Gerhard Lenski Jr. (1924–2015) defined societies in terms of their technological sophistication.
+      why_vi: Lenski được nói đến ở đoạn thứ ba, không phải đoạn thứ hai, nên đây là nội dung của đoạn khác. Bạn
+        dễ nhầm vì nó có thật trong bài nhưng không thuộc đoạn này.
+    - trap: partly_true
+      index: 2
+      option: It describes how Chinese cities were built.
+      quotes:
+      - Many of China’s cities didn’t evolve from ports, transit centers, or river confluences hundreds of years
+        ago, but are newly created urban centers inhabited by recent transplants from other locations.
+      why_vi: Chi tiết về các thành phố Trung Quốc mới được xây nằm ở đoạn thứ ba, và đó chỉ là một chi tiết nhỏ,
+        không phải ý chính. Bạn dễ chọn vì thấy bài có nhắc tới thành phố Trung Quốc.
+    - trap: not_stated
+      index: 3
+      option: It compares the political systems of two nations in detail.
+      quotes:
+      - Both countries have citizens that may be largely satisfied with their governments and ways of life, while
+        still holding some degree of distrust or discontent regarding their leaders.
+      why_vi: Đoạn thứ hai nói hai nước có điểm chung, còn chi tiết về tự do biểu đạt và chặn mạng xã hội thì ở
+        đoạn thứ ba; bài cũng không so sánh hệ thống chính trị một cách chi tiết. Bạn dễ nhầm vì đoạn có nhắc tới
+        chính phủ và lãnh đạo.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-types-of-societies-tfng-1
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: 3ea4fcc5273b98a90fe18d93d4d46fa922c7c3f7fc34cf15925ee5f0477b6c03
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - have large and expensive militaries
+      why_vi: Bạn thấy câu hỏi nói cả Trung Quốc và Mỹ đều có lực lượng vũ trang lớn và tốn kém, và bài đọc xác
+        nhận đúng như vậy. Cụm 'large and expensive militaries' chính là 'large and costly armed forces'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-types-of-societies-tfng-2
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: d29aa25ddd9533d3c0902e0622946c1efc1965572c6b8025221bff4f0743f938
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - In contrast, in China, platforms such as X (formerly Twitter), Facebook, and YouTube are blocked
+      why_vi: Bạn thấy đúng là FALSE vì bài đọc nói rõ ở Trung Quốc các nền tảng như Facebook và YouTube bị chặn,
+        tức là không được phép sử dụng chứ không phải 'được phép hợp pháp'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-types-of-societies-tfng-3
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: 28229dac4e8968655f484be09564e4fec126a064b788747b687c9c46b412bcf1
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Sociologist Gerhard Lenski Jr. (1924–2015) defined societies in terms of their technological sophistication.
+      why_vi: Bạn thấy đúng vì câu trong bài nói Lenski định nghĩa các xã hội dựa trên mức độ tinh vi công nghệ
+        của chúng, tức công nghệ chính là tiêu chí then chốt. Điều này khớp với câu hỏi nên đáp án là TRUE.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-types-of-societies-tfng-4
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: 15422f3dad7f1868194e1dc5a5d80dbdb8fc7615758f8fb9f87086f81138f51d
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - In China, a far greater percentage of people may be involved in manufacturing than America.
+      why_vi: Bài đọc chỉ nói ở Trung Quốc có tỉ lệ người tham gia sản xuất (manufacturing) cao hơn nhiều so với
+        Mỹ, chứ không hề so sánh phần chi tiêu của nền kinh tế Mỹ dành cho sản xuất với Trung Quốc. Vì thông tin
+        này không được đề cập, đáp án là NOT GIVEN.
+    wrong: []
+  tags_proposed:
+  - fng_logic
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

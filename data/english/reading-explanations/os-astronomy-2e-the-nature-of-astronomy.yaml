@@ -1,0 +1,48 @@
+text_slug: os-astronomy-2e-the-nature-of-astronomy
+explanations:
+- item_id: os-astronomy-2e-the-nature-of-astronomy-mcq-1
+  passage_sha256: eeafc47be54a231ad46168a34918f7a4970373d9174f262a775ecdd3a6412304
+  item_sha256: b4c9f27574f6c378eb5dd4bee5b021db6bf78b12ccb7ee285967a1ca85da6c65
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - paraphrase
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems:
+  - 'not a wrong option (or it is the key): ''A. It stays the same.'''
+  - 'not a wrong option (or it is the key): ''C. It is getting smaller.'''
+  - 'not a wrong option (or it is the key): ''D. It is only a few thousand years old.'''
+  - 'wrong options not explained: [''It is getting smaller.'', ''It is only a few thousand years old.'', ''It stays
+    the same.'']'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-nature-of-astronomy-tfng-1
+  passage_sha256: eeafc47be54a231ad46168a34918f7a4970373d9174f262a775ecdd3a6412304
+  item_sha256: 718321e975e1c5379863f190d3f1c1dc742a162f5fe182422b6ca4192053765f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Astronomy is defined as the study of the objects that lie beyond our planet Earth and the processes by which
+        these objects interact with one another.
+      - We will see, though, that it is much more.
+      why_vi: Bạn thấy câu nói "Astronomy studies only..." nhưng bài đọc nói ngay sau định nghĩa rằng thiên văn
+        học còn "much more" (nhiều hơn thế nữa). Vì vậy chữ "only" (chỉ) làm câu này sai so với bài.
+    wrong: []
+  tags_proposed:
+  - fng_logic
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

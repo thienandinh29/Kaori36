@@ -1,0 +1,82 @@
+text_slug: os-astronomy-2e-the-sky-above
+explanations:
+- item_id: os-astronomy-2e-the-sky-above-headings-1
+  passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item_sha256: ecb916c2e14056cb30c4c55d17debd765b78ff601387670fd78d2395aff045ed
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - the key has no quote
+  - 'key: why_vi has 653 characters (allowed 20 to 400)'
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-sky-above-mcq-1
+  passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item_sha256: b3c7b8306e9d54c6fb9d913ba386e544fdf3e5a4c6881f5f0e0176677bf9103f
+  status: dropped
+  explanation: null
+  tags_proposed: []
+  tags_picked: null
+  tags: []
+  problems:
+  - tags must be 1 to 3 distinct names, got []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-sky-above-tfng-1
+  passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item_sha256: b83ee393555e5f5ddd547c7d036f511c0b575acfc22a71429eda67a7bb1f4156
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - A grouping of stars such as the Big Dipper has the same shape during the course of the night, although it
+        turns with the sky.
+      why_vi: Bạn thấy câu nói rằng chòm sao như Big Dipper giữ nguyên hình dạng trong suốt đêm, dù nó quay theo
+        bầu trời. Vì vậy câu 'đổi hình dạng' là sai, trái ngược với bài đọc.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-the-sky-above-tfng-2
+  passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item_sha256: fceffdef21eec5a28b0f5f6fcb39423c6e3784878b8b4f78dc9ede93eb2ddf29
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Some thought of it as an actual sphere of transparent crystalline material, with the stars embedded in it
+        like tiny jewels.
+      why_vi: Đoạn văn có nhắc đến người Hy Lạp cổ và việc họ coi bầu trời là một khối cầu trong suốt, nhưng không
+        nói gì về việc các ngôi sao được làm bằng chất liệu gì hay có giống Trái Đất không. Vì thông tin này không
+        hề xuất hiện trong bài, đáp án là Not Given.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
