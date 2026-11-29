@@ -94,3 +94,16 @@ Run on the real metadata (the owner, 29 Nov, `--no-convert`, no audio): `{'recor
 8,825 recordings (dev 5,616 plus eval 3,209) all found their submission's mark, the 738 submissions (dev 438, eval 300) match the counts the
 owner sent, and the mark files were found by the pattern. **The zip extracts into a folder of the same name: the corpus root is the inner
 `sandi-corpus-2025`** (a wrong folder is now named as such). The audio is still to be downloaded.
+
+## First timing on the owner's laptop (29 to 30 Nov 2026)
+Dev and eval audio downloaded (3.2 GB of zips; the eval zip unpacked one folder too deep and was moved to `data/flac/eval`, where the file
+lists point); the corpus lives on D: through a junction at `data/private/spk-001/sandi-corpus-2025`, and the WAVs through another at
+`data/private/spk-001/wav`. A slice of 12 dev submissions (156 recordings, **59.8 minutes of audio**) converted and checked; `extract
+--no-language` with the recogniser in Docker: **134 recordings in 68.7 minutes, 0 failed** (22 were done by an earlier run). That is about
+**1.3 to 1.4 times slower than real time** (the 134 recordings' own length was not summed apart; assumed proportional), so at the same
+settings dev plus eval (about 70 h) would take about 4 days of computing and train (244 h) about 2 weeks. Not yet tried: more CPUs for
+Docker. LanguageTool was off (`--no-language`), so the grammar rates are not in these rows yet.
+
+**Fixes from this run:** the `asr` service published no port, so the host could not reach it (`--asr-url http://localhost:8050` was refused);
+it is now published on `127.0.0.1:8050` only. `extract` logs every 10 recordings with the time so far and a rough time left (counts only);
+`check` says "no speaker ids" for corpus rows instead of "speakers 1".

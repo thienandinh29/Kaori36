@@ -7,6 +7,7 @@ the next run; a service that is down stops the run (everything written so far is
 """
 
 import json
+import time
 from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import Any
@@ -83,6 +84,15 @@ def one(
     return {**_meta(item), "features": features.row(measures, checked)}
 
 
+def progress(counts: dict[str, int], n: int, left: int, seconds: float) -> str:
+    """`30/156 done (0 failed), 12.4 min, about 52 min left` from the counts so far."""
+    remaining = (seconds / n) * (left - n) if n else 0.0
+    return (
+        f"{n}/{left} done ({counts['failed']} failed), {seconds / 60:.1f} min, "
+        f"about {remaining / 60:.0f} min left"
+    )
+
+
 def run(
     items: Iterable[Item],
     out: Path,
@@ -90,14 +100,20 @@ def run(
     nlp: Callable[[str], Any] | None,
     language: LanguageStep | None,
     log: Callable[[str], None] = lambda _: None,
+    clock: Callable[[], float] = time.monotonic,
+    every: int = 10,
 ) -> dict[str, int]:
     """Extract every item not yet done, appending one JSON line each; returns the counts.
-    `Unavailable` (the service is down) propagates after what was done is kept."""
+    `Unavailable` (the service is down) propagates after what was done is kept. Every `every`
+    recordings it logs counts, elapsed minutes and a rough time left (counts only, never an id)."""
     out.parent.mkdir(parents=True, exist_ok=True)
     finished = done_ids(out)
+    todo = list(items)
+    left = sum(1 for i in todo if i.id not in finished)
     counts = {"done": 0, "failed": 0, "skipped": 0}
+    start = clock()
     with out.open("a", encoding="utf-8") as f:
-        for item in items:
+        for item in todo:
             if item.id in finished:
                 counts["skipped"] += 1
                 continue
@@ -109,6 +125,7 @@ def run(
             f.write(json.dumps(result, ensure_ascii=False) + "\n")
             f.flush()
             counts["failed" if "failed" in result else "done"] += 1
-            if (counts["done"] + counts["failed"]) % 50 == 0:
-                log(f"{counts['done']} done, {counts['failed']} failed")
+            n = counts["done"] + counts["failed"]
+            if n % every == 0 or n == left:
+                log(progress(counts, n, left, clock() - start))
     return counts
