@@ -50,14 +50,13 @@ Cách làm việc với dự án (cho người và AI agent): [`AGENTS.md`](AGEN
 | 1 | Lộ trình, kiểm tra trình độ, từ vựng, ngữ pháp | Đã làm; chờ duyệt câu hỏi và đo độ chính xác xếp trình độ |
 | 2 | Viết (Task 2, rồi Task 1) | Đã làm (2.1–2.8); cổng đo chờ bài viết có điểm giám khảo |
 | 3 | Phát âm | Đã làm (3.1–3.7c, cả phát âm từng từ vựng); cổng đo chờ nhãn của người có chuyên môn ngữ âm trên 50–100 bản ghi |
-| 4 | Đọc và Nghe | Đang làm: Đọc và Nghe đã chạy; 30 bài đọc OpenStax, 291 câu hỏi trên bản bài đọc hiện tại (52 câu đã kiểm chứng mù, chờ duyệt); còn bài kiểm tra lỗi cài sẵn và báo cáo cổng đo |
+| 4 | Đọc và Nghe | Đang làm: Đọc và Nghe đã chạy; 30 bài đọc OpenStax, đợt kiểm chứng mù hằng ngày đã xong (267 câu đã kiểm chứng mù, 14 cần xem lại, 2 đã duyệt, 6 loại); phần giải thích bẫy trên bài người học tự dán đã chạy, còn phần giải thích trên ngân hàng đang chờ qua bài kiểm tra lỗi cài sẵn (12/40 câu) và báo cáo cổng đo |
 | Song song | Hệ thống kiểm chứng (nhãn Vàng/Bạc/Đồng, cổng duyệt cho giáo viên, nghiên cứu tiến bộ cá nhân); hai bản đồ và «Hôm nay» | Đã làm |
-| 5 | Nói, và mở cho người dùng thử | Đang làm: bài thi nói thử (5.4a) đã chạy |
+| 5 | Nói, và mở cho người dùng thử | Đang làm: đã dựng 5.1–5.5, 5.7–5.11 và phần 1 của 5.6 (phần ghi âm cho người dùng thử vẫn đóng chờ rà soát quyền riêng tư); cổng đo chờ dữ liệu thật, giám khảo và giấy phép kho dữ liệu |
 
 ## Hiện trạng trung thực
 
-- **Kiểm thử** (đo cục bộ ngày 20/11/2026): 2.290 kiểm thử API đạt, 22 bị bỏ qua; ruff và mypy sạch; 240 kiểm thử web
-  đạt; 39 kiểm thử trình duyệt (Playwright) đạt trên toàn bộ hệ thống, cũng chạy trong CI. Ba cổng mô phỏng chạy trong
+- **Kiểm thử:** 2.695 kiểm thử API đạt (cập nhật theo `HANDOFF.md` tại #179); ruff và mypy sạch; kiểm thử web và kiểm thử trình duyệt (Playwright) chạy trên toàn bộ hệ thống trong CI (lần đếm đầy đủ ngày 20/11/2026: 240 kiểm thử web, 39 kiểm thử trình duyệt; đã thêm các bài kiểm thử mới cho Viết, Đọc và Nói sau đó). Ba cổng mô phỏng chạy trong
   CI: xếp trình độ, lộ trình tiếng Anh, và bộ gợi ý việc học (đúng 100% ở cả hai kịch bản).
 - **Nội dung còn là bản nháp:** câu hỏi ngữ pháp, danh sách từ, bài học mẫu, âm chuẩn của câu đọc, liên kết giữa kỹ năng
   thi và nền tảng, và luật chấm kỹ năng Viết đều chờ giáo viên kiểm tra. Những gì chưa duyệt chỉ chủ dự án thấy, và được ghi rõ «Bản nháp».

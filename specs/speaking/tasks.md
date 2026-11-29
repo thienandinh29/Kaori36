@@ -3,9 +3,9 @@
 **Owner's decisions, before 5.1 starts:**
 - [x] The recognition model (27 Nov): Whisper small.en, int8, with the verbatim prompt; size measured on the laptop by the owner (`step-5.1.md`). Was: the recognition model and its size (after reading its card and measuring speed and memory on your machine). Study with measurements: `docs/v2/asr-candidates.md` (19 Nov; recommended: Whisper small.en via faster-whisper with a verbatim prompt, silence trimmed, grammar flags shown as hints until measured)
 - [ ] The voice policy from phase 3 (audio and transcripts), and the consent wording for transcripts sent to a model
-- [x] The band (20 Nov 2026, changed 27 Nov 2026): never from an LLM, never a point or per criterion; a CEFR level with its IELTS range, labelled an estimate, only from a model trained on human-rated speech that passes SPK-001's bar; the owner's band comes from the progress study's rated mocks (`spec.md`, "The band")
+- [x] The band (20 Nov 2026, changed 27 Nov and 28 Nov 2026): no overall band, no Pronunciation band, no single-point band, and no Speaking band as evidence; a CEFR level with its IELTS range, labelled an estimate, only from a model trained on human-rated speech that passes SPK-001's bar (`spec.md`, "The band"); plus the owner-only trial LLM range for three criteria (`step-5.11.md`, changed 28 Nov)
 - [ ] The Speak & Improve Corpus 2025 licence read in full and signed on Cambridge's ELiT site; answer the three questions in `research/experiments/SPK-001.yaml` (`data.licence`)
-- [ ] Accounts and limits for testers (the project has one learner and no login today)
+- [x] Accounts and limits for testers (`step-5.5.md`, built 28 Nov, shut until the privacy review sets `TESTERS_MAY_RECORD=true`)
 
 **Owner's hands-on work:**
 - [ ] Record 20 answers and type what you said, word for word, for the word error rate; mark the grammar flags right or wrong

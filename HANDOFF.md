@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 29 Nov 2026, `main` at `54a3908` (#179 merged: CP4b part 3, the blind trap pick). `gap.md` (the guard rail) was added in the docs PR that follows.
+**Last updated:** 29 Nov 2026, `main` at `beffc06` (#180 merged: `gap.md` added, `AGENTS.md` updated, G1–G3 closed); branch `docs/close-gap-g4-g8` closes G4–G8.
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -118,7 +118,7 @@ wins; fix this page.
   (the transcript with what was really said), `python -m app.speaking.reports summary --learner ID` (reports over hints shown: a lower bound on false alarms;
   the recogniser's word error rate from the typed corrections; the owner's judgement is Bronze), fillers marked in the sentence, and the word being
   spoken lit while the audio plays. Found on the real stack: the proxy refused DELETE of a report until its path was allowed (`lessons.md`).
-- **Not done:** add `TESTERS_MAY_RECORD=` to `.env.example` (that file is not read by the agent). A second rater is needed before "how much do raters agree" can be said.
+- **Not done:** a second rater is needed before "how much do raters agree" can be said. (`TESTERS_MAY_RECORD=` was added to `.env.example` in `docs/close-gap-g4-g8`.)
 
 ## Merged in #173 (5.7 and 5.8)
 - **Speaking 5.8** (`specs/speaking/step-5.8.md`, no migration): a finished test shows the four IELTS criteria as plain numbers (no band, no bars): fluency,

@@ -28,18 +28,18 @@ data as real, show a learner an unchecked explanation or trap name, or spend bey
 ## 2. Known gaps between the documents and the code (so nobody "fixes" them the wrong way)
 Checked on `main` at `54a3908` (29 Nov 2026) unless marked *reported*. Fixing these is a docs-only change and needs no go beyond
 the owner's request for it; fix them in one small pull request, each to what the code and `PLAN.md` Log already say.
-**Closed on 29 Nov 2026 (this pull request): G1, G2, G3.** G4 stays open (see below). Keep the closed rows as a record.
+**Closed on 29 Nov 2026: G1–G3 (`#180`) and G4–G8 (`docs/close-gap-g4-g8`).** Keep the closed rows as a record.
 
 | # | Gap | Right fix |
 |---|---|---|
 | G1 (closed) | `HANDOFF.md` line 7 said #179 was "merged when CI is green" | Say `main` at `54a3908`, #179 merged; keep the next steps |
 | G2 (closed) | `SPEC.md` said "Last checked 20 Nov" and "79 paths" | Recounted from the app's OpenAPI: 103 paths on 29 Nov; the date says only the route count was re-checked, the feature rows were last read in full on 20 Nov (G7 is the open part). No rule edited |
 | G3 (closed) | `step-4.3f.md` named `reading_explain_check`; the code reuses `reading_check` | Now names `reading_check` and says the other task was tried and removed |
-| G4 (open) | `.env.example` has no `ASR_URL=` or `TESTERS_MAY_RECORD=` (the agent's permissions block that file, so it could not be fixed or even re-read) | **The owner adds the two lines**, empty, with a comment each; an agent that can edit it may do the same, then close G4 |
-| G5 | `PLAN.md` "Where we are (20 Nov 2026)" and the `README.md` honest-status section cite 20 Nov numbers (*reported*) | Update to the 29 Nov numbers in the `PLAN.md` Log and `HANDOFF.md` |
-| G6 | `PLAN.md` phase table lists Phase 5 as "specified" while 5.1–5.11 are built (*reported*) | Status becomes "in progress" with the gate still unmeasured |
-| G7 | `SPEC.md` feature 10 "Explanations of wrong answers" is "specified"; part 1–3 are built but nothing is shown to a learner (*reported*) | "partly built: made and checked offline; no learner page until the planted test passes" |
-| G8 | `dolater.md` "Last updated 20 Nov" and old counts; `specs/listening-reading/tasks.md` and `specs/speaking/tasks.md` top checklists lag the built steps (*reported*) | Tick what is built, quote the Log |
+| G4 (closed) | `.env.example` had no `ASR_URL=` or `TESTERS_MAY_RECORD=` | Added `ASR_URL=`, `ASR_MEMORY_LIMIT=`, and `TESTERS_MAY_RECORD=` (empty, with comments) to `.env.example` |
+| G5 (closed) | `PLAN.md` "Where we are (20 Nov 2026)" and the `README.md` honest-status section cited 20 Nov numbers | Updated to the 29 Nov numbers in the `PLAN.md` Log and `HANDOFF.md` |
+| G6 (closed) | `PLAN.md` phase table listed Phase 5 as "specified" while 5.1–5.11 were built | Status updated to `in progress` (`5.1–5.5`, `5.7–5.11` and `5.6` part 1 built; gate unmeasured) |
+| G7 (closed) | `SPEC.md` feature 10 "Explanations of wrong answers" was "specified" | Updated to `partly built: made and checked offline; no learner page until the planted test passes` (4.3d pasted tests built) |
+| G8 (closed) | `dolater.md` "Last updated 20 Nov" and old counts; `specs/listening-reading/tasks.md` and `specs/speaking/tasks.md` top checklists lagged the built steps | Updated `dolater.md` date, Reading counts, and `.env.example`/Speaking notes; ticked built items in both `tasks.md` files |
 
 ## 3. Known gaps in what is measured (never close these by wording)
 - **No phase gate is measured.** Every gate waits on the owner or a reviewer. Do not write "passed", "verified" or "accurate" for

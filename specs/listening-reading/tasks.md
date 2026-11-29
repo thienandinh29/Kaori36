@@ -17,8 +17,8 @@ word list.
 - [ ] Label 30 texts with a CEFR level; add the Reading and Listening skill nodes to the roadmap
 
 **Build (agent), in order:**
-- [ ] 4.1 text bank with licences and level features
-- [ ] 4.2 Reading items, blind verification, review queue, planted-error test
+- [x] 4.1 text bank with licences and level features (`step-4.1.md`, built 15 Nov; 30 OpenStax texts in `data/english/texts/`, Simple English Wikipedia awaits laptop fetch)
+- [x] 4.2 Reading items, blind verification, review queue (`step-4.2a.md`–`4.2f.md`, built; CP2a done: 267 verified, 14 needs_review, 2 approved, 6 rejected; CP2b planted-error test next)
 - [x] 4.3 Reading practice, competency evidence (`step-4.3.md`, built 19 Nov; serves nothing until CP1 texts and Silver questions exist)
 - [x] 4.3d part 1 (CP4b first, 23 Nov): a test taken outside the app, pasted, read back, confirmed, marked from the official
       key, wrong answers explained with the trap list (`step-4.3d.md`); part 2 (vocabulary cards, summary across tests) next
