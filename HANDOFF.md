@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 28 Nov 2026, `main` at `e27795d` (#174 merged: Speaking 5.9 and 5.10); Speaking 5.11 (the trial band range) is on `feat/speaking-ai-estimate` (committed locally, not pushed).
+**Last updated:** 29 Nov 2026, `main` at `d7c6af1` (#175 merged: Speaking 5.11 and the SPK-001 findings). Nothing is open on a branch.
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,14 +64,22 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, not pushed (5.11 on `feat/speaking-ai-estimate`)
+## Merged in #175 (5.11 and the SPK-001 findings)
 - **Speaking 5.11, a trial band range from an LLM** (`specs/speaking/step-5.11.md`, migration `0055`, **owner's decision on 28 Nov to change the rule**): on a finished full
   test (all three parts, at least 2 minutes of speech), after a notice (a draft wording), the owner gets a **range of 0.5 to 1 band for Fluency and Coherence, Lexical Resource and
   Grammatical Range and Accuracy only** (never an overall band, never Pronunciation, never a point, never evidence, never in the progress study), from the transcripts, the official
   band descriptors (`data/speaking/estimate/descriptors.yaml`) and the software's counts; quotes and ranges checked by code; up to 3 runs per test, the earlier ranges shown; the rater's
   bands beside it when a rater has marked the test (5.10), a measured comparison and a **warning after 2 misses in the first 3 rated tests**; `python -m app.speaking.estimate compare`.
   Run for real with DeepSeek (US$0.0125): one invented test gave stable ranges (fc 6-7, 5.5-6.5, 6-7; lr and gra 5-6). **Nothing says it is right until a rater marks a test.**
-  Opening it to anyone else is the owner's decision after the comparison.
+  Opening it to anyone else is the owner's decision after the comparison. **The notice's wording is a draft** (`messages/vi.ts`, `speakingEstimate`): set it before relying on it.
+- **SPK-001 findings** (docs only, 28-29 Nov; `research/experiments/SPK-001.yaml`, `step-5.6.md` fix note): the ready-made comparison model `saugataroy/ielts-speaking-scorer` is trained on YouTube
+  mock tests with title bands and weak teacher labels (MAE 0.87 band on 43 recordings, bias +0.41, data permissions unresolved), so it is compared as it is and never fine-tuned; on the owner's
+  8 GB laptop it would run on the host outside Docker's 4 GB VM (not measured). The two Speak & Improve papers were read in full: **the corpus has no speaker id or first language**, a speaker may be
+  in both train and test, only about 5% is C1, the tasks are Linguaskill-style with short answers, scores are single annotators' marks per part (2 to 5.5), every one of the 315 h has a score
+  (Dev 35 h, Eval 35 h, Train 244 h), and a published baseline (Whisper small + BERT) reaches Pearson 0.746 on Dev. **The bar was reworded** (owner's decision, `SPEC.md` first): "QWK >= 0.75 on the
+  corpus's eval split, the speaker overlap stated, and the owner's rated mocks as the only truly held-out check". Nothing runs until the owner signs the licence; the corpus adapter (T3) waits on its
+  folder layout. A draft email with the three licence questions is in `dolater.md`.
+- **Environment:** `arxiv.org` was added to the NodeTrail environment's allowed hosts (29 Nov, owner approved).
 - **Sandbox note:** the Docker daemon in the cloud sandbox stops often; if it will not start, kill `containerd` and `dockerd`, start `containerd` by hand, then `dockerd --containerd=/run/containerd/containerd.sock`,
   and recreate the database with `docker compose up -d --wait db` (a broken container layer cannot be restarted). The Speaking browser specs that need the real stack fail under `next dev`; run them against `pnpm build` and `next start`.
 
@@ -106,9 +114,8 @@ wins; fix this page.
   owner's; the level appears on no page before the bar. Run for real on four synthetic clips.
 
 ## In progress
-Writing 2.12 part 2 (`feat/writing-2.12-eval`, pull request #168): the comparison of five band methods, the
-per-criterion descriptor model, its store in `scorer.yaml` (`method`, `descriptors`) and the served band. Run end to end on
-synthetic essays only; the measurement waits on the owner's examiner-banded essays (`dolater.md`, Phase 2, has the commands).
+Nothing on a branch. Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
+synthetic essays only, and the measurement waits on the owner's examiner-banded essays (`dolater.md`, Phase 2, has the commands).
 
 ## Open from the code review (28 Nov, none urgent)
 - Writing stage timings are recorded (`_timings` in each new essay's result; the query is in `specs/writing/step-2.1.md`). Read them on
@@ -118,7 +125,7 @@ synthetic essays only; the measurement waits on the owner's examiner-banded essa
   checked and measured with `export_review` before it is an issue again.
 
 ## Next (build)
-0. **Owner:** find a trained rater (`dolater.md`, Speaking 5.10): until then the rater page is untried by a person and the 5.11 range has nothing to be measured against. Take a full test and press "Ước lượng band (thử nghiệm)".
+0. **Owner:** find a trained rater, even one who marks a few recordings asynchronously (`dolater.md`, Speaking 5.10): until then the rater page is untried by a person and the 5.11 range has nothing to be measured against. Take a full three-part test (at least 2 minutes of speech, "giữ bản ghi" ticked) and press "Ước lượng band (thử nghiệm)". Then read and sign the Speak & Improve licence (email draft in `dolater.md`); after that the agent writes the corpus adapter (needs its folder layout) and the owner times `extract` on Dev plus Eval (70 h; the owner's 8 GB laptop, host outside Docker).
 1. The owner edits the five draft tests (`data/speaking/tests/`) and takes two full tests on `/noi/thi`; rated mocks are
    recorded with `--criteria`; about 20 typed references give 5.1's word error rate (`dolater.md`).
 2. Next build: the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
@@ -139,7 +146,7 @@ synthetic essays only; the measurement waits on the owner's examiner-banded essa
 - ~20 web essays for the Writing feedback stability run (`specs/writing/step-2.11.md`, 2.11a; the 60% bar stays
   "proposed" until the owner has seen the result).
 - A teacher (reviewer brief: `specs/validation/reviewer-brief.vi.md`); every phase gate waits on Gold labels.
-- Decisions: the wording of the 5.3b transcript notice (a draft now) and the SPK-001 corpus licence (read, sign, answer its three questions); whether the machine voice is good enough for whole-passage Listening;
+- Decisions: the wording of the 5.3b and 5.11 notices (drafts now) and the SPK-001 corpus licence (read, sign, answer its three questions); whether the machine voice is good enough for whole-passage Listening;
   licences (L2-ARCTIC, Simple English Wikipedia). Full list: `dolater.md`.
 
 ## Running on its own
@@ -153,3 +160,4 @@ Nothing. The daily Reading blind-check task was turned off on 28 Nov (the bank i
 ## Already decided, do not reopen
 Speaking: no overall band, no Pronunciation band and no single point from an LLM, and no Speaking band as evidence; the only model range is the labelled trial range of 5.11 for three criteria, owner only (changed 28 Nov from "never a band from an LLM"); a CEFR level only after SPK-001's bar; target 7.0 overall; everything outside the English app is frozen (`AGENTS.md`, "English
 only"); Cambridge material never enters the shared bank.
+SPK-001's bar is on the corpus's eval split with the speaker overlap stated, and the owner's rated mocks are the only held-out check (reworded 29 Nov, the corpus has no speaker ids).
