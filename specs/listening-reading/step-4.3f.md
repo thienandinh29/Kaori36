@@ -29,7 +29,7 @@ explanations exist **when** a question is approved. **Nothing is shown for a que
   NOT GIVEN key and headings have none: the closest sentence is quoted); wrong parts cover every wrong option or every unkeyed paragraph, each named by its
   exact text (so the shown order does not matter), none for the key; `why_vi` 20 to 400 characters and Vietnamese outside quotes; no mention of a band.
 - **Fingerprints:** an explanation stores the passage's and the question's SHA-256; if either changes it is not used.
-- **Gateway only:** tasks `reading_explain` (DeepSeek) and `reading_explain_check` (the lesson-check route, another family); every call in `llm_calls`; the run
+- **Gateway only:** tasks `reading_explain` (DeepSeek) and `reading_check` (the approved free-checker route, another family; a separate `reading_explain_check` task was tried and removed); every call in `llm_calls`; the run
   stops at `--max-cost`; the checker shares the free 50-a-day limit with the questions' own checks (`--max-checks`), so `check` is a daily batch.
 - **Table `reading_explanations` (migration 0056):** one row per question: status `generated` (passed code checks), `dropped` (did not; problems kept),
   `verified` (the checker supports the key's claim; unsupported wrong-option claims removed), `unsupported` (the key's claim is not supported); the
