@@ -11,7 +11,7 @@
 - [ ] Record 20 answers and type what you said, word for word, for the word error rate; mark the grammar flags right or wrong
 - [ ] Write the cue cards and Part 1 and Part 3 questions (authored, not copied from past papers)
 - [ ] Recruit 10 testers and run the 2-week retention measure; collect later essays to see old errors fall
-- [ ] SPK-001 (after 5.1–5.2 and the licence): fit the models, evaluate on held-out speakers, write the report (negative results kept)
+- [ ] SPK-001 (after 5.1–5.2 and the licence): fit the models, evaluate on the corpus's eval split (no speaker ids: say the overlap), check on the owner's rated mocks, write the report (negative results kept)
 
 **Build (agent), in order:**
 - [x] 5.4a the examiner test before transcription (`step-5.4a.md`, owner's go-ahead 27 Nov): voice examiner, real timing, answers recorded, replay; no model call

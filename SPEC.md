@@ -107,8 +107,9 @@ the trace.
   rater has marked the test, and with a warning once it has missed the rater on 2 of the first 3 rated tests. Opening it to
   anyone else needs the owner's decision after that comparison. A full mock test may also show a CEFR level with the IELTS
   range IELTS publishes for it, labelled "ước tính", only from a model trained on human-rated speech (Speak & Improve Corpus
-  2025, research track SPK-001) that reaches QWK ≥ 0.75 on held-out speakers, and only while it agrees with the owner's rated
-  mocks (`specs/speaking/spec.md`, "The band"). Until then, no level.
+  2025, research track SPK-001) that reaches QWK ≥ 0.75 on the corpus's evaluation split (the corpus has no speaker ids, so
+  overlap with the training speakers is stated in the report, not excluded), and only while it agrees with the owner's rated mocks,
+  which are the only truly held-out check (`specs/speaking/spec.md`, "The band"). Until then, no level.
 - Progress is measured by independent tests (`progress_tests`, touched only by `app/progress/`), never by NodeTrail's own
   estimates.
 

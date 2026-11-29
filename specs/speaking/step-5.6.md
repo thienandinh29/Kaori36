@@ -9,7 +9,7 @@ file layout is unknown to us (only its abstract was read), so no corpus adapter 
 
 **Not built, and why:** the corpus adapter (needs the corpus's documentation, after the licence); the model, the evaluation and
 the report (the owner's hands-on work: `PLAN.md`); the CEFR→IELTS range mapping (to be read on IELTS's own page first); and
-**anything a learner sees**: the level appears on the result page only after the model passes QWK ≥ 0.75 on held-out speakers and
+**anything a learner sees**: the level appears on the result page only after the model passes QWK ≥ 0.75 on the corpus's eval split (reworded 29 Nov: it has no speaker ids) and
 the owner's rated mocks agree (`spec.md`, "The band"). Nothing in this step changes the app.
 
 ## What it does

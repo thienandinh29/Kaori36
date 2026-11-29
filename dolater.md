@@ -156,7 +156,7 @@ contact, payment or thanks) and tick the jobs you want from that person. Add the
   4 GB: time one hour first. The model, the evaluation and the report are yours (`research/experiments/SPK-001.yaml`).
   **After the agent read the papers (29 Nov):** the corpus is 315 h in all and every hour carries a human score (Dev 35 h, Eval 35 h, Train 244 h), so a first run on
   Dev plus Eval (70 h) is the sensible start; it has no speaker ids (so "held-out speakers" cannot be guaranteed on its split), almost no C1 (5%), and its
-  tasks are Linguaskill-style with short answers (10 to 20 s). Decide whether to reword the bar in `SPEC.md` ("QWK >= 0.75 on the corpus's eval split, with the
+  tasks are Linguaskill-style with short answers (10 to 20 s). The bar was reworded in `SPEC.md` on 29 Nov at your decision ("QWK >= 0.75 on the corpus's eval split, with the
   speaker overlap said, and agreement with your rated mocks as the only held-out check"). The licence questions can go to support@speakandimprove.com; a draft:
   "Hello, I am an individual student researcher in Vietnam preparing for IELTS and building a free personal study tool. I would like to request the Speak & Improve
   Corpus 2025 for non-commercial research. Before I sign, please confirm: (a) may a model that I train on the corpus be run inside my own non-commercial

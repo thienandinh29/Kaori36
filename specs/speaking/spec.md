@@ -95,13 +95,15 @@ estimate** may be shown, but only when all of these hold:
 - it comes from a model trained on human-rated speech: the Speak & Improve Corpus 2025 (Cambridge University Press & Assessment,
   CEFR-level holistic scores by trained assessors, non-commercial licence), research track SPK-001
   (`research/experiments/SPK-001.yaml`);
-- that model reached QWK ≥ 0.75 against the human scores on held-out speakers, with the interval reported, and its errors at B2
-  and C1 (where the 7.0 target lies) are reported;
+- that model reached QWK ≥ 0.75 against the human scores on the corpus's evaluation split, with the interval reported, and its errors at B2
+  and C1 (where the 7.0 target lies) are reported. **Reworded 29 Nov 2026, owner's decision:** the corpus records no speaker id or first
+  language and its authors say a speaker may be in both the train and the test sets, so "held-out speakers" cannot be guaranteed on its split;
+  the report says so, and the owner's rated mocks (never used to train or tune) are the only truly held-out check;
 - it is shown as a CEFR level with the IELTS range IELTS publishes for that level (read on IELTS's own page first), labelled
   "ước tính", next to the latest independent rated mock. Never a point such as "7.5", never per criterion (the corpus has
   holistic scores only), never from an LLM;
 - only for a full mock test (all three parts) whose recordings pass the quality check and hold enough speech;
-- it is checked against the owner's rated mocks as they come (N-of-1). Proposed: if the rater's band falls outside the shown
+- it is checked against the owner's rated mocks as they come (N-of-1; the only check that cannot share speakers with training). Proposed: if the rater's band falls outside the shown
   range on 2 of the first 3, the estimate is hidden until the cause is known.
 
 **28 Nov 2026, owner's decision (the owner is the tester): a trial range from an LLM, as well.** The sentence above, "a band from a
