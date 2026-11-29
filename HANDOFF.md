@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 29 Nov 2026, `main` at `dc60520` (#178 merged: CP4b part 2, the planted test); CP4b part 3, the blind trap pick (step 4.3f), is on `feat/reading-cp4b-trap` (committed locally, not pushed).
+**Last updated:** 29 Nov 2026, `main` at `dc60520` (#178 merged: CP4b part 2, the planted test); CP4b part 3, the blind trap pick (step 4.3f), is PR #179 (`feat/reading-cp4b-trap`, merged when CI is green).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,7 +64,7 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, not pushed (CP4b part 3, the blind trap pick, on `feat/reading-cp4b-trap`)
+## CP4b part 3, the blind trap pick (PR #179)
 - **Owner's decision "go with option 1"** (`step-4.3f.md`, "Part 3"): the checker no longer sees trap names and picks each wrong option's trap from the closed list; a trap is kept only where its pick equals the generator's and is shown only once checked this way (`trap_checked`; the 6 old explanations need `explain check --redo-traps`). `explain generate --kinds`, `explain_planted build --exclude`; the planted test's bar has a third part (trap keep rate at least 50%, an assumption fixed before the run). 2,695 API tests pass.
 - **The fresh planted run is half done: 12 of 40 cases answered**, then the free checker's daily quota ran out (caught 5/5, false alarms 0/7, trap keep 3/6; intervals too wide for a verdict). **Resume on a day with free quota:** `cd apps/api && DEEPSEEK_API_KEY=proxy-injected DEEPSEEK_FREE_MODEL=deepseek-chat OPENROUTER_API_KEY=proxy-injected LLM_USE_ENV_PROXY=1 uv run python -m app.reading.explain_planted run --set ../../evals/verifier/planted-reading-explanations-2.yaml --report ../../evals/baselines/reading-explain-planted-2.json --max-checks 45` (the 28 left may need two days). Then write "Part 3: result" in the step page. US$0.287 of the US$0.30 explanation cap is spent: no more generation without the owner's go.
 
