@@ -30,6 +30,8 @@ word list.
       teacher's 50 labels on the portal
 - [ ] 4.3d (CP4b) why the wrong answer tempted you, three PRs (`spec.md`): (1) migration, generation, code checks, planted test,
       run; (2) learner pages and the flag; (3) "Theo dạng câu hỏi" and the Hôm nay link
+- [x] 4.3f (CP4b PR 1 on the bank, part 1, 29 Nov): migration 0056, generation, code checks, the blind check by another family,
+      skill tags, export and import, a real run on 6 questions (`step-4.3f.md`); [ ] part 2: the planted-test tooling, before any learner page
 - [ ] CP4c exam details (timer warnings, highlighting, side by side, one-play Listening), when the owner chooses
 - [ ] 4.4 Listening audio and items
 - [ ] 4.5 gate report
