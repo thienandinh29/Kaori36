@@ -33,7 +33,8 @@ data:
   learner: >
     The owner's full mock tests rated by a trained rater (the progress study, every 4 weeks). Used only to check the
     estimate, never to train or tune it.
-split: the corpus's own train / dev / eval split; tuned on dev only; eval scored once. **No speaker id exists in the corpus (see found_on_reading_the_papers): held-out speakers can be guaranteed only for the owner's own tests, not on this split**
+split: >
+  the corpus's own train / dev / eval split; tuned on dev only; eval scored once. **No speaker id exists in the corpus (see found_on_reading_the_papers): held-out speakers can be guaranteed only for the owner's own tests, not on this split**
 features:
   - fluency from word timings (step 5.2): speech rate, articulation rate, pauses per minute, long pauses, longest fluent run
   - vocabulary from the transcript: share of words above B1 in NodeTrail's word list, lexical diversity
