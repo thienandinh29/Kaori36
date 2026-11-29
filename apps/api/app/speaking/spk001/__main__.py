@@ -1,4 +1,4 @@
-"""`python -m app.speaking.spk001 check|extract MANIFEST` (specs/speaking/step-5.6.md)."""
+"""`python -m app.speaking.spk001 corpus ROOT | check MANIFEST | extract MANIFEST` (step-5.6.md)."""
 
 import argparse
 import sys
@@ -21,7 +21,32 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--out", type=Path, default=DEFAULT_OUT)
     e.add_argument("--asr-url", default="", help="the recognition service (default: ASR_URL)")
     e.add_argument("--no-language", action="store_true", help="skip grammar and vocabulary checks")
+    k = sub.add_parser("corpus", help="the Speak & Improve Corpus 2025 to a manifest (T3)")
+    k.add_argument("root", type=Path, help="the corpus folder (sandi-corpus-2025)")
+    k.add_argument("--out", type=Path, default=PRIVATE / "spk-001")
+    k.add_argument("--splits", nargs="+", default=["dev", "eval"])
+    k.add_argument(
+        "--submissions", type=int, default=0, help="only the first N submissions per split (timing)"
+    )
+    k.add_argument("--no-convert", action="store_true", help="list only audio already converted")
     args = p.parse_args(argv)
+    if args.cmd == "corpus":
+        from app.speaking.spk001 import corpus
+
+        try:
+            counts = corpus.build(
+                args.root,
+                args.out,
+                PRIVATE,
+                args.splits,
+                args.submissions,
+                None if args.no_convert else corpus.ffmpeg_convert,
+            )
+        except manifest.ManifestError as exc:
+            print(f"corpus: {exc}", file=sys.stderr)
+            return 2
+        print(f"{counts} -> {args.out / corpus.MANIFEST}")
+        return 0
     try:
         items = manifest.load(args.manifest)
         if args.cmd == "check":
