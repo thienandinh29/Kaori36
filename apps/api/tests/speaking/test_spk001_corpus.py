@@ -140,3 +140,23 @@ def test_a_wrong_corpus_folder_is_named_as_such(tmp_path: Path) -> None:
     root, private = make_corpus(tmp_path)
     with pytest.raises(manifest.ManifestError, match="not the corpus folder"):
         corpus.build(root.parent, private / "out", private, convert=fake_convert, log=print)
+
+
+def test_progress_reports_counts_time_and_time_left() -> None:
+    from app.speaking.spk001.extract import progress
+
+    line = progress({"done": 29, "failed": 1}, 30, 156, 600.0)
+    assert line == "30/156 done (1 failed), 10.0 min, about 42 min left"
+    assert progress({"done": 0, "failed": 0}, 0, 5, 0.0).endswith("about 0 min left")
+
+
+def test_check_says_no_speaker_ids_for_corpus_rows(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    root, private = make_corpus(tmp_path)
+    out = private / "spk-001"
+    corpus.build(root, out, private, convert=fake_convert, log=print)
+    capsys.readouterr()
+    assert main(["check", str(out / corpus.MANIFEST)]) == 0
+    printed = capsys.readouterr().out
+    assert "no speaker ids" in printed and "speakers 1" not in printed

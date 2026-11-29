@@ -51,9 +51,11 @@ def main(argv: list[str] | None = None) -> int:
         items = manifest.load(args.manifest)
         if args.cmd == "check":
             by = {s: sum(1 for i in items if i.split == s) for s in manifest.SPLITS}
-            print(
-                f"{len(items)} recordings; splits {by}; speakers {len({i.speaker for i in items})}"
-            )
+            named = {i.speaker for i in items if i.speaker}
+            who = f"speakers {len(named)}" if named else "no speaker ids"
+            if named and len(named) < len(items) and any(not i.speaker for i in items):
+                who += f" ({sum(1 for i in items if not i.speaker)} recordings without one)"
+            print(f"{len(items)} recordings; splits {by}; {who}")
             return 0
         manifest.guard(items, args.out, PRIVATE)
     except manifest.ManifestError as exc:
