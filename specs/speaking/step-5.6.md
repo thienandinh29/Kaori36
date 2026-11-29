@@ -52,7 +52,7 @@ That these features can predict a speaking level (that is the experiment); anyth
 ## Tasks
 - [x] T1 Features, manifest, extraction, command; tests
 - [x] T2 Run for real on synthetic speech; docs
-- [x] T3 the corpus adapter: the corpus's metadata to this manifest (built 29 Nov, see "T3 built" below)
+- [x] T3 the corpus adapter: the corpus's metadata to this manifest (built 29 Nov, see "T3 built" below; the owner says the licence is signed and wrote `LICENCE.txt`, 29 Nov)
 - [ ] T4 (owner) the model, the evaluation and the report; then the level on the result page only after the bar
 
 ## Built (28 Nov 2026)
