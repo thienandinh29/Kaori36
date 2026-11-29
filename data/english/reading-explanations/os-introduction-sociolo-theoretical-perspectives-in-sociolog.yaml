@@ -1,0 +1,67 @@
+text_slug: os-introduction-sociolo-theoretical-perspectives-in-sociolog
+explanations:
+- item_id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-headings-1
+  passage_sha256: d760f980d752e784db7a471c5582be614664aa2f3322baac6c41308a4a11bfe6
+  item_sha256: 8556f5862603b5ce7b78026510babb1cf70f2be95ff469bb0792eaeb995707df
+  status: dropped
+  explanation: null
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems:
+  - trap 'detail_not_main' needs a quote ('How to conduct online surveys')
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-tfng-1
+  passage_sha256: d760f980d752e784db7a471c5582be614664aa2f3322baac6c41308a4a11bfe6
+  item_sha256: 33df8ded603b5bed6e747f153650aaa9534a2d36e3d229fa1a8bacb34a049186
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Many sociologists now believe that functionalism is no longer useful as a macro-level theory
+      why_vi: Bạn thấy câu trong bài nói nhiều nhà xã hội học hiện nay tin rằng thuyết chức năng không còn hữu ích
+        như một lý thuyết cấp vĩ mô. Vì vậy câu hỏi nói nó vẫn được coi là lý thuyết cấp vĩ mô có giá trị là sai,
+        trái ngược với bài.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-tfng-2
+  passage_sha256: d760f980d752e784db7a471c5582be614664aa2f3322baac6c41308a4a11bfe6
+  item_sha256: 009a90bbfd1bf9ebaaf9017f7040f52acb37566db6cc31b3659504d2845f7fa5
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - 'Sociologists around the world look closely for signs of what would be an unprecedented event: the emergence
+        of a global culture.'
+      why_vi: Bạn thấy câu trong bài nói các nhà xã hội học trên khắp thế giới 'look closely for signs' của sự xuất
+        hiện một nền văn hóa toàn cầu. Điều này đúng với nhận định rằng họ đang chú ý đến khả năng phát triển của
+        nó.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

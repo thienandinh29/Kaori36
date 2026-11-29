@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 29 Nov 2026, `main` at `32bf504` (#176); CP4b on the bank's own questions, part 1 (step 4.3f) is on `feat/reading-cp4b-bank` (committed locally, not pushed).
+**Last updated:** 29 Nov 2026, `main` at `1c7e5e9` (#177 merged: CP4b part 1); CP4b part 2, the planted test (step 4.3f), is on `feat/reading-cp4b-planted` (committed locally, not pushed).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -64,7 +64,15 @@ wins; fix this page.
 - **Daily Reading blind checks done** (#137–#146, 28 Nov): 267 verified, 14 needs_review, 2 approved, 6 rejected,
   112 dropped (76 of them stale questions of replaced passages, `itemfile drop-stale`), 1 unchecked. The daily task is off.
 
-## Built, not pushed (CP4b on the bank, part 1, on `feat/reading-cp4b-bank`)
+## Built, not pushed (CP4b part 2, the planted test, on `feat/reading-cp4b-planted`)
+- **The planted test of the explanation checker was run and the bar was NOT met** (`specs/listening-reading/step-4.3f.md`, "Part 2: result"): `python -m app.reading.explain_planted build | run`; 40 cases from real
+  explanations (20 unplanted, 20 with a fault made by code, 5 of each of four kinds). Ernie caught **15 of 20** (75%, exact 95%: 51% to 91%; the bar is 18) with 1 of 20 false alarms: every fault of three kinds (other
+  passage's text, a quote from another paragraph, the key's claim naming a wrong option: 15 of 15) and **none of the trap swaps (0 of 5)**, because the check asks whether the passage supports a claim and a trap
+  name is only a label on it. Under the spec this stops and goes to the owner; **nothing is shown to a learner and step 2 does not start**. Options (recommended first, in the step page): the checker picks the trap blind
+  and a trap is kept only where both agree, then a fresh planted set; or no trap names for multiple choice and headings; or a second family for the trap. US$0.1347 of the US$0.30 cap spent. 56 explanations are
+  committed (`data/english/reading-explanations/`), 6 `dropped` by code checks.
+
+## Merged in #177 (CP4b on the bank, part 1)
 - **Reading 4.3f** (`specs/listening-reading/step-4.3f.md`, migration `0056`): `python -m app.reading.explain generate | check | status | export | import`. One DeepSeek call per question
   (task `reading_explain`) writes, in Vietnamese, why the key is right and, for multiple choice and headings, the trap and reason for each wrong option or unused heading, with passage
   quotes, and proposes 1 to 3 skill tags (`step-4.3e.md`). Code checks it (closed trap and tag lists, quotes in the passage, evidence overlap, every wrong option covered by its exact text,
@@ -73,7 +81,7 @@ wins; fix this page.
   part 2**, before any learner page (then step 2, learner pages and the flag; step 3, "Theo dạng câu hỏi" and the Hôm nay link). Run for real on 6 questions (US$0.0205): 5 passed code checks,
   1 headings question needed a tighter prompt; Ernie supported all 6, which says nothing about its catch rate. The whole bank is about US$0.8 and six daily check batches (the free limit is
   shared with the questions' own checks): the owner's call (`dolater.md`).
-- **Not built:** the planted test; the learner pages; the tag proposal for pasted tests (`step-4.3e.md` build step 1, code only); the per-skill lines; time per question.
+- **Not built:** the learner pages (blocked on the owner's decision after the planted test); the tag proposal for pasted tests (`step-4.3e.md` build step 1, code only); the per-skill lines; time per question.
 
 ## Merged in #175 (5.11 and the SPK-001 findings)
 - **Speaking 5.11, a trial band range from an LLM** (`specs/speaking/step-5.11.md`, migration `0055`, **owner's decision on 28 Nov to change the rule**): on a finished full
@@ -139,7 +147,7 @@ synthetic essays only, and the measurement waits on the owner's examiner-banded 
 0. **Owner:** find a trained rater, even one who marks a few recordings asynchronously (`dolater.md`, Speaking 5.10): until then the rater page is untried by a person and the 5.11 range has nothing to be measured against. Take a full three-part test (at least 2 minutes of speech, "giữ bản ghi" ticked) and press "Ước lượng band (thử nghiệm)". Then read and sign the Speak & Improve licence (email draft in `dolater.md`); after that the agent writes the corpus adapter (needs its folder layout) and the owner times `extract` on Dev plus Eval (70 h; the owner's 8 GB laptop, host outside Docker).
 1. The owner edits the five draft tests (`data/speaking/tests/`) and takes two full tests on `/noi/thi`; rated mocks are
    recorded with `--criteria`; about 20 typed references give 5.1's word error rate (`dolater.md`).
-2. Next build: CP4b part 2, the planted test (agent), or the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
+2. Next build: **the owner decides the fix after the planted test** (`step-4.3f.md`, "Part 2: result"), or the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
 
 ## Next
 1. **Owner first: try 4.3d on a real test** (`dolater.md`, section 1, ~40 min): one Cambridge Reading passage under exam

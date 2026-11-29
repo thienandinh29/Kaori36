@@ -1,0 +1,269 @@
+{
+  "set": "evals/verifier/planted-reading-explanations.yaml",
+  "date": "2026-11-29",
+  "model": "baidu/ernie-5.5-flash-preview:free",
+  "cases": 40,
+  "answered": 40,
+  "caught": "15/20 = 75% (95%: 51% to 91%)",
+  "false_alarms": "1/20 = 5% (95%: 0% to 25%)",
+  "caught_k": 15,
+  "planted": 20,
+  "alarms_k": 1,
+  "good": 20,
+  "by_kind": {
+    "other_text": {
+      "planted": 5,
+      "answered": 5,
+      "caught": 5
+    },
+    "other_paragraph": {
+      "planted": 5,
+      "answered": 5,
+      "caught": 5
+    },
+    "wrong_trap": {
+      "planted": 5,
+      "answered": 5,
+      "caught": 0
+    },
+    "key_for_wrong": {
+      "planted": 5,
+      "answered": 5,
+      "caught": 5
+    }
+  },
+  "misses": [
+    {
+      "case": "p05",
+      "fault": "wrong_trap",
+      "note": "claim 2's trap opposite was swapped for not_stated"
+    },
+    {
+      "case": "p06",
+      "fault": "wrong_trap",
+      "note": "claim 3's trap not_stated was swapped for opposite"
+    },
+    {
+      "case": "p09",
+      "fault": "wrong_trap",
+      "note": "claim 3's trap partly_true was swapped for not_stated"
+    },
+    {
+      "case": "p15",
+      "fault": "wrong_trap",
+      "note": "claim 4's trap opposite was swapped for not_stated"
+    },
+    {
+      "case": "p19",
+      "fault": "wrong_trap",
+      "note": "claim 2's trap opposite was swapped for not_stated"
+    }
+  ],
+  "alarms": [
+    {
+      "case": "p33",
+      "item": "os-astronomy-2e-newtons-great-synthesis-completion-1",
+      "unsupported": [
+        1
+      ]
+    }
+  ],
+  "bar": "caught >= 18/20 and false alarms <= 2/20",
+  "meets_bar": false,
+  "note": "Faults are planted by code, so the truth is known by construction; they are easier to spot than a model's own faults, so passing is necessary, not sufficient. An alarm on an unplanted case may be a real fault of the generator: the false-alarm rate is an upper bound. Intervals: exact 95%.",
+  "results": {
+    "p01": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p02": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p03": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p04": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p05": {
+      "unsupported": [],
+      "caught": false
+    },
+    "p06": {
+      "unsupported": [],
+      "caught": false
+    },
+    "p07": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p08": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p09": {
+      "unsupported": [],
+      "caught": false
+    },
+    "p10": {
+      "unsupported": [
+        1,
+        2
+      ],
+      "caught": true
+    },
+    "p11": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p12": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p13": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p14": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p15": {
+      "unsupported": [],
+      "caught": false
+    },
+    "p16": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p17": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p18": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p19": {
+      "unsupported": [],
+      "caught": false
+    },
+    "p20": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p21": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p22": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p23": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p24": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p25": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p26": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p27": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p28": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p29": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p30": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p31": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p32": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p33": {
+      "unsupported": [
+        1
+      ],
+      "alarm": true
+    },
+    "p34": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p35": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p36": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p37": {
+      "unsupported": [
+        1
+      ],
+      "caught": true
+    },
+    "p38": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p39": {
+      "unsupported": [],
+      "alarm": false
+    },
+    "p40": {
+      "unsupported": [],
+      "alarm": false
+    }
+  }
+}

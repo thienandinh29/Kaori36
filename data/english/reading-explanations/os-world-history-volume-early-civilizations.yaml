@@ -1,0 +1,93 @@
+text_slug: os-world-history-volume-early-civilizations
+explanations:
+- item_id: os-world-history-volume-early-civilizations-completion-1
+  passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item_sha256: 29fefc0f14cdbd12c75dabda1adda5203a270c51d356036859837b89edd6a99c
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Individuals performed specific tasks such as farming, writing, or performing religious rituals.
+      why_vi: Bạn chỉ cần tìm câu nói về các cá nhân thực hiện những nhiệm vụ cụ thể, và cụm 'specific tasks' đứng
+        ngay sau 'performed' trong bài, khớp với chỗ trống.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-early-civilizations-mcq-1
+  passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item_sha256: a7a9020aa7863ea0ffdf7808e57c234c17f84954150fa00b079600b5a50ed8bb
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - For farming communities, this food surplus meant family size grew to six or seven children and caused the
+        global human population to skyrocket.
+      - Population growth rooted in agricultural production led to larger cities
+      why_vi: Bạn thấy đáp án đúng vì đoạn văn nói rõ thặng dư lương thực khiến quy mô gia đình tăng và dân số tăng
+        vọt, rồi tăng trưởng dân số dẫn đến các thành phố lớn hơn.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: Decisions reached through consensus among elders
+      quotes:
+      - Group leaders relied primarily on consensus for decision-making.
+      why_vi: Đồng thuận và vai trò của người lớn tuổi được nhắc đến ở xã hội trước đó (thời kỳ đồ đá mới), không
+        phải là kết quả của thặng dư lương thực ở các nền văn minh sớm.
+    - trap: opposite
+      index: 2
+      option: A return to hunting and gathering as a main way of life
+      quotes:
+      - many people continued to lead a nomadic or seminomadic existence, hunting and gathering
+      why_vi: Săn bắt hái lượm gắn với lối sống du mục trước đó, còn các nền văn minh sớm dựa vào thặng dư nông
+        nghiệp và chuyên môn hóa, không quay lại lối sống cũ.
+    - trap: opposite
+      index: 3
+      option: Equal wealth and status among all families
+      quotes:
+      - This social stratification, another characteristic of early civilizations, means that families and individuals
+        could vary greatly in their wealth and status.
+      why_vi: 'Đoạn văn nói ngược lại: hệ thống trao đổi tạo ra sự phân tầng xã hội, các gia đình có thể chênh lệch
+        lớn về của cải và địa vị.'
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-early-civilizations-tfng-1
+  passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item_sha256: 0e7fe5473b9d4498f84e4042f4b63f5e7200b955d2ecac73ff29b200ee7aee06
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - For farming communities, this food surplus meant family size grew to six or seven children
+      why_vi: Bạn thấy câu hỏi nói về các gia đình ở cộng đồng nông nghiệp thời kỳ đầu thường có sáu hoặc bảy con.
+        Đoạn văn nói rõ rằng với các cộng đồng nông nghiệp, thặng dư lương thực khiến quy mô gia đình tăng lên sáu
+        hoặc bảy con, nên câu này là đúng.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

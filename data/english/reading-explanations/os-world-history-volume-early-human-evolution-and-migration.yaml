@@ -1,0 +1,165 @@
+text_slug: os-world-history-volume-early-human-evolution-and-migration
+explanations:
+- item_id: os-world-history-volume-early-human-evolution-and-migration-completion-1
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item_sha256: 6a20cb6a6ca14d3449070f012a9bdf02ff81321aebea5b479729fae7c89f3bed
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - educated speculation, and outright guesswork
+      why_vi: Bạn chỉ cần tìm đúng cụm từ đứng sau 'educated speculation and outright' trong bài. Bài viết nói công
+        việc này cần dùng 'educated speculation, and outright guesswork', nên từ còn thiếu là 'guesswork'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-early-human-evolution-and-migration-mcq-1
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item_sha256: 20d9c98fa6a9a2ae358a2ca5f1453215821fb2f2e6857167656c0b738dad7812
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - The nature of this work, however, requires using some extrapolation, educated speculation, and outright
+        guesswork to piece together the bits of unearthed evidence into an intelligible story.
+      - This means that even as we have had to discard old theories when new information has emerged, there remain
+        plenty of things we’ll simply never know for sure.
+      why_vi: Bạn thấy đáp án đúng vì bài viết nói nghiên cứu cần 'speculation' và 'guesswork', và các lý thuyết
+        cũ có thể bị 'discard' khi có thông tin mới.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: They are always permanent and cannot be revised.
+      quotes:
+      - we have had to discard old theories
+      why_vi: Bài viết nói rằng các lý thuyết cũ đã bị 'discard', tức là có thể bị sửa đổi, trái ngược với 'permanent
+        and cannot be revised'.
+    - trap: partly_true
+      index: 2
+      option: They are based on an abundance of archaeological finds.
+      quotes:
+      - a relatively small number of archaeological finds
+      why_vi: Bài viết nói 'a relatively small number of archaeological finds', nghĩa là không nhiều, nên 'abundance'
+        là sai.
+    - trap: opposite
+      index: 3
+      option: They are produced by a single field of specialists.
+      quotes:
+      - archaeologists, anthropologists, genetic scientists, historians, sociologists, and many others
+      why_vi: Bài viết liệt kê nhiều lĩnh vực như archaeologists, anthropologists, genetic scientists, historians,
+        sociologists, nên không phải 'a single field'.
+  tags_proposed:
+  - inference
+  - main_idea
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-early-human-evolution-and-migration-mcq-2
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item_sha256: 9bb644f0386592f8cb4a61129d4237072e018524e2765dfcb4543b0df67c60e4
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Through painstaking reconstructions and study, these specialists have used a relatively small number of
+        archaeological finds
+      - paint a striking picture of our prehistoric past
+      - requires using some extrapolation, educated speculation, and outright guesswork
+      why_vi: Bạn thấy tác giả đánh giá cao nỗ lực của các chuyên gia qua cụm 'painstaking reconstructions' và 'paint
+        a striking picture', nhưng cũng thừa nhận phương pháp này có giới hạn vì phải dùng 'extrapolation, educated
+        speculation, and outright guesswork'. Vì vậy thái độ là trân trọng nhưng ý thức được hạn chế của cách làm.
+    wrong:
+    - trap: opposite
+      index: 0
+      option: Dismissive of their methods as worthless
+      quotes:
+      - paint a striking picture of our prehistoric past
+      why_vi: Bài viết ca ngợi công trình 'painstaking' và bức tranh 'striking', hoàn toàn ngược lại với việc cho
+        là vô giá trị.
+    - trap: opposite
+      index: 1
+      option: Confident that all questions will soon be resolved
+      quotes:
+      - there remain plenty of things we’ll simply never know for sure
+      why_vi: Bài viết nói vẫn còn nhiều điều 'we'll simply never know for sure', tức là không thể giải quyết hết,
+        trái với sự tự tin này.
+    - trap: not_stated
+      index: 3
+      option: Indifferent to the topic
+      quotes:
+      - Understanding these changes and the long-ago origins of our species has required careful research
+      why_vi: Bài viết thể hiện sự quan tâm rõ ràng qua việc mô tả chi tiết công trình nghiên cứu; không hề có ý
+        thờ ơ.
+  tags_proposed:
+  - main_idea
+  - inference
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-early-human-evolution-and-migration-tfng-1
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item_sha256: 0afa53d52c81d5208e096b0e808b1661f2a4eca7e63f0322bc2c87db1c7938cc
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Their evolution was influenced by many variables, including changes in climate, diet, and survival strategies.
+      why_vi: Bạn thấy câu hỏi nói 'evolution... shaped by factors such as climate, diet and survival strategies',
+        và bài đọc nói rõ 'evolution was influenced by many variables, including changes in climate, diet, and survival
+        strategies'. Hai câu khớp ý nhau nên đáp án là TRUE.
+    wrong: []
+  tags_proposed:
+  - paraphrase
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-early-human-evolution-and-migration-tfng-2
+  passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item_sha256: 032bc59cb9db55bac8f462716484e055227d55fb5ff8e62c3bd07eec18f1a4fd
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - careful research by archaeologists, anthropologists, genetic scientists, historians, sociologists, and many
+        others
+      why_vi: Bài đọc chỉ nói các nhà khảo cổ, nhà nhân chủng học, nhà khoa học di truyền... cùng nghiên cứu về
+        nguồn gốc loài người, nhưng không hề so sánh hay nói ai nhận được nhiều tiền tài trợ từ chính phủ hơn ai.
+        Vì thông tin này không có trong bài nên đáp án là NOT GIVEN.
+    wrong: []
+  tags_proposed:
+  - fng_logic
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

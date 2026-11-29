@@ -1,0 +1,114 @@
+text_slug: os-world-history-volume-developing-a-global-perspective
+explanations:
+- item_id: os-world-history-volume-developing-a-global-perspective-completion-1
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item_sha256: a163cfa83537ec9235564dc09ed9a111f7bb9ef81bbb3fca7388c2ea27688e2d
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - we can discern patterns of human behavior by careful study of the past
+      why_vi: Bạn chỉ cần tìm đúng câu trong bài nói rằng việc nghiên cứu kỹ quá khứ giúp ta nhận ra các kiểu hành
+        vi của con người. Từ cần điền còn thiếu chính là 'behavior'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-developing-a-global-perspective-mcq-1
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item_sha256: 999527822b96b04a10b156b9efea0ece10bed3f2a998bc48a659c0f86f206a61
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - It is this knowledge of possibilities that allows the student of history to see the present with more clarity
+        and prescience.
+      why_vi: Bạn thấy câu trong bài nói rằng kiến thức về những khả năng giúp người học lịch sử nhìn hiện tại rõ
+        ràng hơn và có khả năng tiên liệu (prescience). Điều này khớp với ý 'hiểu hiện tại rõ hơn và những gì có
+        thể xảy ra'.
+    wrong:
+    - trap: extreme
+      index: 0
+      option: The ability to predict future events with complete accuracy
+      quotes:
+      - see the present with more clarity and prescience
+      why_vi: Bài chỉ nói đến 'prescience' (khả năng tiên liệu, linh cảm trước) chứ không hề nói dự đoán tương lai
+        chính xác hoàn toàn. Từ 'complete accuracy' là quá mức nên sai.
+    - trap: partly_true
+      index: 2
+      option: The skill to avoid all mistakes made by previous generations
+      quotes:
+      - Those who do not learn from history are doomed to repeat it.
+      why_vi: Câu Santayana nhắc đến việc không học từ lịch sử thì phải lặp lại sai lầm, nghe có vẻ liên quan. Nhưng
+        bài không nói học lịch sử giúp tránh được tất cả mọi sai lầm, chữ 'all' làm ý này sai.
+    - trap: opposite
+      index: 3
+      option: A guarantee of repeating the successes of past civilizations
+      quotes:
+      - it never truly repeats at all
+      why_vi: Bài nói lịch sử không thực sự lặp lại, và việc lặp lại điều xảy ra là điều nguy hiểm chứ không phải
+        thành công được bảo đảm. Ý này ngược lại và không có trong bài.
+  tags_proposed:
+  - paraphrase
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-developing-a-global-perspective-tfng-1
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item_sha256: 68bf8eaa8a7db30033fe8c5ee5c42ffedd365efed107fb0f0143ba90c29f8cb8
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Those who do not learn from history are doomed to repeat it.
+      why_vi: 'Bạn thấy câu hỏi nói Santayana tin rằng người không học từ lịch sử sẽ lặp lại nó, và bài đọc dẫn
+        đúng lời của ông: ''Those who do not learn from history are doomed to repeat it.'' ''Doomed to repeat''
+        nghĩa là chắc chắn sẽ lặp lại, nên câu này đúng.'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-world-history-volume-developing-a-global-perspective-tfng-2
+  passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item_sha256: 17dee470f07c30b96a06397dd982b13bd02f10ed25b9d28333469c7819190208
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - the philosopher George Santayana’s observation
+      why_vi: Đoạn văn chỉ gọi Santayana là "the philosopher" và không hề nói ông là giáo sư hay giảng dạy ở đại
+        học Harvard. Vì thông tin này hoàn toàn không xuất hiện trong bài, đáp án là NOT GIVEN.
+    wrong: []
+  tags_proposed:
+  - fng_logic
+  - scan_detail
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null

@@ -1,0 +1,346 @@
+text_slug: os-astronomy-2e-telescopes
+explanations:
+- item_id: os-astronomy-2e-telescopes-completion-1
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: d3bc1fa432af62a073547ffe0825753d318f1f1c48a8bb2fe4a764068522de05
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - First, there is a telescope, which serves as a “bucket” for collecting visible light
+      why_vi: 'Bạn chỉ cần tìm câu nói ví dụ kính thiên văn dùng để làm gì khi thu ánh sáng. Đoạn văn viết đúng
+        ý này: kính thiên văn "serves as a bucket" để thu ánh sáng, nên từ cần điền là "bucket".'
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-completion-2
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: 121b4a4c67393c5f9b622a7c41bb5a208899e277ab42e4c730a4f06747dafdff
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - the distance from the lens to the location where the light rays focus, or image, behind the lens is called
+        the focal length of the lens
+      why_vi: Bạn chỉ cần tìm câu nói về khoảng cách từ thấu kính đến điểm hội tụ của các tia sáng song song. Câu
+        đó cho biết khoảng cách này được gọi là "focal length" của thấu kính.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-completion-3
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: c569c515895feab385830f3034221d8a27aa8addb5f5ef7e4ff3a4d5a8cd213b
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - This design, which uses a lens as its main optical element to form an image, as we have been discussing,
+        is known as a refractor
+      why_vi: Bạn chỉ cần tìm câu trong bài nói về thiết kế dùng thấu kính làm bộ phận quang học chính để tạo ảnh;
+        câu đó nói rõ thiết kế này được gọi là 'refractor'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-headings-1
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: ad945d9047465b7aaed211777b2139b5b589260b96e1f0c9846b18f5bab5406b
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Many ancient cultures built special sites for observing the sky.
+      - The eye was the only device available to gather light
+      why_vi: Đoạn 2 nói về các đài thiên văn cổ và cách người xưa quan sát bầu trời bằng mắt thường, trước khi
+        có kính thiên văn. Tiêu đề 'Ancient sky-watching before telescopes' khớp với ý chính này.
+    wrong:
+    - trap: detail_not_main
+      index: 8
+      option: The religious rituals of ancient observatories
+      quotes:
+      - Many of these ancient observatories had religious and ritual functions as well.
+      why_vi: Đoạn 2 chỉ nhắc rằng các đài này cũng có chức năng tôn giáo và nghi lễ, nhưng đó chỉ là chi tiết phụ,
+        không phải ý chính của cả đoạn.
+    - trap: detail_not_main
+      index: 9
+      option: How detectors record observations permanently
+      quotes:
+      - the only permanent record of the observations was made by human beings writing down or sketching what they
+        saw
+      why_vi: Ý về máy dò ghi lại quan sát nằm ở đoạn 0, không phải đoạn 2; đoạn 2 nói con người tự ghi chép hoặc
+        vẽ lại.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-mcq-1
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: 5fcee1ce0653b9fabda7f58f53391e62628c68711ecb0f5004957cca9006bb51
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - There are three basic components of a modern system for measuring radiation from astronomical sources.
+      - 'The history of the development of astronomical telescopes is about how new technologies have been applied
+        to improve the efficiency of these three basic components: the telescopes, the wavelength-sorting device,
+        and the detectors.'
+      why_vi: Đoạn văn mở đầu bằng câu nêu ba thành phần cơ bản của một hệ thống hiện đại để đo bức xạ từ các nguồn
+        thiên văn, sau đó đi vào lịch sử phát triển kính thiên văn. Vì vậy, ý chính bao gồm cả ba phần của hệ thống
+        đo và sự phát triển ban đầu của kính thiên văn.
+    wrong:
+    - trap: partly_true
+      index: 0
+      option: The religious purposes of ancient sky-watching sites
+      quotes:
+      - Many of these ancient observatories had religious and ritual functions as well.
+      why_vi: Đoạn văn có nhắc đến các đài quan sát cổ đại có chức năng tôn giáo và nghi lễ, nhưng đó chỉ là một
+        chi tiết nhỏ, không phải ý chính của toàn bài.
+    - trap: not_stated
+      index: 2
+      option: How eyepieces are manufactured for modern observatories
+      quotes:
+      - To view the image formed by the lens in a telescope, we use an additional lens called an eyepiece.
+      why_vi: Bài viết chỉ giải thích chức năng của thị kính (eyepiece) là để xem ảnh và thay đổi độ phóng đại,
+        không hề nói về cách sản xuất thị kính cho đài thiên văn hiện đại.
+    - trap: partly_true
+      index: 3
+      option: The competition among inventors to patent the first telescope
+      quotes:
+      - While Hans Lippershey, Zaccharias Janssen, and Jacob Metius are all credited with the invention of the telescope
+        around 1608—applying for patents within weeks of each other
+      why_vi: Đoạn văn có nhắc đến việc Hans Lippershey, Zaccharias Janssen và Jacob Metius đăng ký bằng sáng chế
+        trong vòng vài tuần, nhưng đây chỉ là một chi tiết nhỏ, không phải chủ đề chính của cả bài.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-mcq-2
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: 1a03bf1feac8c6fc1af2609ec6dcb1cb92d0ea6577caacd6e58b291f8f1d08b0
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - But remember that the stars (and other astronomical objects) are all extremely far away.
+      - By the time the few rays of light pointed toward us actually arrive at Earth, they are, for all practical
+        purposes, parallel to each other.
+      why_vi: Bạn thấy đáp án đúng vì bài nói các ngôi sao ở rất xa, nên khi những tia sáng đến Trái Đất thì chúng
+        được coi là song song với nhau. Đây chính là lý do trong câu B.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: Because lenses bend all starlight into a single line
+      quotes:
+      - If the light rays are parallel as they enter, the lens brings them together in one place to form an image.
+      why_vi: Bài nói thấu kính bẻ cong các tia sáng song song để hội tụ tại tiêu điểm, chứ không phải thấu kính
+        làm ánh sao thành một đường thẳng. Chi tiết về thấu kính dễ khiến bạn nhầm.
+    - trap: not_stated
+      index: 2
+      option: Because Earth's atmosphere straightens the incoming rays
+      quotes: []
+      why_vi: Bài không hề nói khí quyển Trái Đất làm thẳng các tia sáng. Đây là ý bịa ra nên không thể là lý do
+        đúng.
+    - trap: partly_true
+      index: 3
+      option: Because only a few rays are produced by the star
+      quotes:
+      - By the time the few rays of light pointed toward us actually arrive at Earth, they are, for all practical
+        purposes, parallel to each other.
+      why_vi: Bài có nhắc đến 'the few rays of light pointed toward us', nhưng số tia ít không phải lý do khiến
+        chúng song song; lý do là khoảng cách xa. Con số ít tia dễ đánh lừa bạn.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - vocab_context
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-mcq-3
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: 14bbe4bf180679a4b33b1c7133524a1651e69009550977698b83a0a9d6111edc
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - we use an additional lens called an eyepiece
+      - The eyepiece focuses the image at a distance that is either directly viewable by a human or at a convenient
+        place for a detector.
+      why_vi: Bạn thấy đúng vì đoạn văn nói thị kính (eyepiece) hội tụ ảnh ở khoảng cách mà con người có thể nhìn
+        trực tiếp hoặc thuận tiện cho một thiết bị dò đặt vào. Điều này khớp với ý 'hội tụ ảnh để người xem hoặc
+        thiết bị dò nhận được'.
+    wrong:
+    - trap: wrong_part
+      index: 0
+      option: It collects more light than the human eye can.
+      quotes:
+      - large telescopes gather much more light than your eye can
+      why_vi: Thu thập nhiều ánh sáng hơn mắt người là chức năng của kính thiên văn (telescope), không phải thị
+        kính. Chi tiết này có trong bài nên dễ gây nhầm.
+    - trap: wrong_part
+      index: 1
+      option: It sorts the incoming radiation by wavelength.
+      quotes:
+      - there is an instrument attached to the telescope that sorts the incoming radiation by wavelength
+      why_vi: Sắp xếp bức xạ theo bước sóng là việc của thiết bị gắn với kính thiên văn, không phải thị kính. Đây
+        là một trong ba bộ phận nên dễ bị chọn nhầm.
+    - trap: wrong_part
+      index: 3
+      option: It permanently records the observations.
+      quotes:
+      - a device that senses the radiation in the wavelength regions we have chosen and permanently records the
+        observations
+      why_vi: Ghi lại lâu dài các quan sát là chức năng của thiết bị dò (detector), không phải thị kính. Bài nêu
+        rõ vai trò này ở bộ phận thứ ba.
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-tfng-1
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: fb54911cf5efdb2d02b49e06d84c62f35671d1cd580f20a560e1235aeff467f3
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Many of these ancient observatories had religious and ritual functions as well.
+      - At these ancient observatories, they could measure the positions of celestial objects, mostly to keep track
+        of time and date.
+      why_vi: Bạn thấy sai vì bài nói các đài thiên văn cổ còn có chức năng tôn giáo và nghi lễ, nên không phải
+        chỉ dùng để đo vị trí các thiên thể. Ngoài ra việc đo vị trí cũng chỉ là 'mostly' để theo dõi thời gian,
+        không phải mục đích duy nhất.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-tfng-3
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: d24db73c5937ff023d1331748a9fc63f7137f8e16f0248fa385ca711ed8e624f
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - The largest one ever built was a 49-inch refractor built for the Paris 1900 Exposition, and it was dismantled
+        after the Exposition.
+      why_vi: Bạn thấy câu trong bài nói rằng kính viễn vọng khúc xạ lớn nhất từng được chế tạo là loại 49 inch
+        làm cho Triển lãm Paris 1900, và nó đã bị tháo dỡ sau triển lãm. Điều này khớp hoàn toàn với câu hỏi, nên
+        đáp án là TRUE.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-tfng-4
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: bf2da063945d560fa81a2138774c3a23fd5bb604753bed72524fc0949dcd93fa
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - The largest one ever built was a 49-inch refractor built for the Paris 1900 Exposition
+      - Currently, the largest refracting telescope is the 40-inch refractor at Yerkes Observatory in Wisconsin.
+      why_vi: Bạn thấy kính thiên văn khúc xạ Paris 1900 có đường kính 49 inch, còn kính Yerkes hiện nay chỉ 40
+        inch. Vì 40 nhỏ hơn 49, nên câu nói Yerkes lớn hơn là sai.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
+- item_id: os-astronomy-2e-telescopes-tfng-5
+  passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item_sha256: f5e7a11e028fce4370c2e30a0bfa3ca02d2601709368b0d487ea3960c67a290e
+  status: generated
+  explanation:
+    key:
+      quotes:
+      - Even his small telescope—used over many nights—revolutionized ideas about the nature of the planets and
+        the position of Earth.
+      why_vi: Bạn thấy câu nói rằng kính thiên văn của Galileo được dùng qua nhiều đêm, tức là không chỉ một đêm.
+        Vì vậy câu phát biểu 'chỉ một đêm' là sai.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - fng_logic
+  tags_picked: null
+  tags: []
+  problems: []
+  claims: null
+  model: deepseek-chat
+  checker_model: null
+  generated_at: '2026-11-29T05:42:38.133341+00:00'
+  checked_at: null
