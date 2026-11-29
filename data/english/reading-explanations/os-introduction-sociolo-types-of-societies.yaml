@@ -1,0 +1,79 @@
+text_slug: os-introduction-sociolo-types-of-societies
+explanations:
+- item_id: os-introduction-sociolo-types-of-societies-completion-1
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: da1189bd62da68c100f9bdb2d043689cdfe566640e1e26d8b8ea283aa0773d6b
+  status: verified
+  explanation:
+    key:
+      quotes:
+      - but are newly created urban centers inhabited by recent transplants from other locations
+      why_vi: Bạn chỉ cần tìm đúng câu trong đoạn nói về các đô thị mới của Trung Quốc; câu đó ghi rõ chúng được
+        'inhabited by recent transplants from other locations', nên từ cần điền là 'transplants'.
+    wrong: []
+  tags_proposed:
+  - scan_detail
+  - paraphrase
+  tags_picked:
+  - scan_detail
+  - vocab_context
+  tags:
+  - scan_detail
+  problems: []
+  claims:
+  - n: 1
+    supported: true
+  model: deepseek-chat
+  checker_model: baidu/ernie-5.5-flash-preview:free
+  generated_at: '2026-11-29T04:56:08.618839+00:00'
+  checked_at: '2026-11-29T04:57:24.534477+00:00'
+- item_id: os-introduction-sociolo-types-of-societies-headings-1
+  passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item_sha256: c5e7a2f2aa98578055fb9a085cf49fb7ba64845670c5435c4cda203b549c012e
+  status: verified
+  explanation:
+    key:
+      quotes:
+      - society refers to a group of people who live in a definable community and share the same cultural components
+      - But what is different?
+      - defined societies in terms of their technological sophistication
+      why_vi: 'Bạn khớp đúng ý chính: đoạn 0 định nghĩa xã hội và các thành phần của nó; đoạn 1 nêu những điểm chung
+        của Trung Quốc và Mỹ; đoạn 2 nêu sự khác biệt giữa hai nước; đoạn 3 nói Lenski phân loại xã hội theo mức
+        độ công nghệ.'
+    wrong:
+    - trap: detail_not_main
+      index: 4
+      option: The history of American ports and transit centers
+      quotes:
+      - Many of China’s cities didn’t evolve from ports, transit centers, or river confluences hundreds of years
+        ago
+      why_vi: Đoạn 2 chỉ nhắc tới cảng và trung tâm trung chuyển như một chi tiết nhỏ về đô thị Trung Quốc, không
+        bàn về lịch sử của chúng ở Mỹ.
+    - trap: word_match
+      index: 5
+      option: Why manufacturing is declining worldwide
+      quotes:
+      - In China, a far greater percentage of people may be involved in manufacturing than America.
+      why_vi: Đoạn 2 chỉ so sánh tỉ lệ người làm sản xuất ở Trung Quốc và Mỹ, không nói sản xuất đang giảm trên
+        toàn cầu; từ 'manufacturing' dễ khiến bạn chọn nhầm.
+  tags_proposed:
+  - main_idea
+  - paraphrase
+  tags_picked:
+  - main_idea
+  - paraphrase
+  tags:
+  - main_idea
+  - paraphrase
+  problems: []
+  claims:
+  - n: 1
+    supported: true
+  - n: 2
+    supported: true
+  - n: 3
+    supported: true
+  model: deepseek-chat
+  checker_model: baidu/ernie-5.5-flash-preview:free
+  generated_at: '2026-11-29T04:57:21.064011+00:00'
+  checked_at: '2026-11-29T04:57:24.534477+00:00'

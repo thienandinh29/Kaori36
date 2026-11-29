@@ -17,6 +17,9 @@ tiers:
     speaking_feedback: *free
     # Step 5.11: the trial band range for three Speaking criteria, ranges and quotes checked by code, owner only.
     speaking_estimate: *free
+    # Step 4.3f (CP4b): explanations, traps and skill tags for the bank's questions (their check by another
+    # family uses `reading_check` below, the task the owner approved free models for).
+    reading_explain: *free
     # The vocabulary import (specs/vocabulary-import): entries checked by code, marked draft.
     vocab_import: *free
     # Reading questions from open texts (specs/listening-reading/step-4.2b.md), checked by code and blind.
@@ -45,6 +48,7 @@ tiers:
     lesson_check: *lesson_check
     reading_check: *lesson_check
     reading_items: *graph
+    reading_explain: *graph
     tutor: &pro
       - {provider: deepseek, model: '${DEEPSEEK_PRO_MODEL}', family: deepseek}
     ask: *pro
