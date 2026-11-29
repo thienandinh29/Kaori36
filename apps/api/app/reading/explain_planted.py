@@ -38,6 +38,7 @@ from app.reading.explain import (
     _digest,
     check_prompt,
     claims,
+    trap_picks,
 )
 from app.reading.items import Item, Mcq, _norm
 from app.writing.analysis import paragraphs
@@ -55,6 +56,7 @@ TRAP_SWAP = {
     "partly_true": "not_stated",
 }
 BAR_CAUGHT, BAR_ALARMS = 18, 2
+BAR_TRAP_KEEP = 0.5  # an assumption: fewer kept trap names are too rare to be worth showing
 _SENTENCE = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -275,26 +277,46 @@ def plant(sources: Sequence[Source], seed: int, faulty: int = 20, good: int = 20
 
 
 def judge(case: Case, reply: CheckReply | None) -> dict[str, Any] | None:
-    """The case's result from the checker's reply; None when the reply did not mark every claim."""
+    """The case's result from the checker's reply; None when it did not mark every claim or did not
+    pick a trap for every wrong option (an unusable reply is asked again).
+
+    A planted fault is caught when its claim is marked not supported or, for a swapped trap, when
+    the checker's blind pick differs from the swapped trap (the name would be removed). On an
+    unplanted case, a claim marked not supported is an alarm (the explanation would be hidden); a
+    trap the checker's pick differs from only removes the name, so it is counted apart.
+    """
     if reply is None:
         return None
     total = len(claims(case.explanation))
     marks = {c.n: c.supported for c in reply.claims if 1 <= c.n <= total}
-    if set(marks) != set(range(1, total + 1)):
+    picks = trap_picks(reply, total)
+    if set(marks) != set(range(1, total + 1)) or set(picks) != set(range(2, total + 1)):
         return None
     unsupported = sorted(n for n, ok in marks.items() if not ok)
+    removed = sorted(n for n in picks if picks[n] != case.explanation["wrong"][n - 2]["trap"])
     if case.fault is None:
-        return {"unsupported": unsupported, "alarm": bool(unsupported)}
-    return {"unsupported": unsupported, "caught": case.claim in unsupported}
+        return {
+            "unsupported": unsupported,
+            "alarm": bool(unsupported),
+            "traps_removed": removed,
+            "traps_kept": (total - 1) - len(removed),
+            "traps_total": total - 1,
+        }
+    caught = case.claim in unsupported or (case.fault == "wrong_trap" and case.claim in removed)
+    return {"unsupported": unsupported, "traps_removed": removed, "caught": caught}
 
 
-def report(cases: Sequence[Case], model: str | None, today: date) -> dict[str, Any]:
+def report(
+    cases: Sequence[Case], model: str | None, today: date, set_path: Path = SET
+) -> dict[str, Any]:
     planted = [c for c in cases if c.fault]
     good = [c for c in cases if not c.fault]
     p_done = [c for c in planted if c.result is not None]
     g_done = [c for c in good if c.result is not None]
     caught = sum(1 for c in p_done if c.result and c.result["caught"])
     alarms = sum(1 for c in g_done if c.result and c.result["alarm"])
+    kept = sum(c.result.get("traps_kept", 0) for c in g_done if c.result)
+    total_traps = sum(c.result.get("traps_total", 0) for c in g_done if c.result)
     by_kind = {}
     for kind in FAULTS:
         done = [c for c in p_done if c.fault == kind]
@@ -305,13 +327,16 @@ def report(cases: Sequence[Case], model: str | None, today: date) -> dict[str, A
         }
     complete = len(p_done) == len(planted) and len(g_done) == len(good)
     return {
-        "set": str(SET.relative_to(REPO_ROOT)),
+        "set": str(set_path.resolve().relative_to(REPO_ROOT)),
         "date": today.isoformat(),
         "model": model,
         "cases": len(cases),
         "answered": len(p_done) + len(g_done),
         "caught": str(rate(caught, len(p_done))),
         "false_alarms": str(rate(alarms, len(g_done))),
+        "trap_keep": str(rate(kept, total_traps)),
+        "trap_keep_k": kept,
+        "trap_total": total_traps,
         "caught_k": caught,
         "planted": len(planted),
         "alarms_k": alarms,
@@ -327,10 +352,19 @@ def report(cases: Sequence[Case], model: str | None, today: date) -> dict[str, A
             for c in g_done
             if c.result and c.result["alarm"]
         ],
-        "bar": f"caught >= {BAR_CAUGHT}/20 and false alarms <= {BAR_ALARMS}/20",
+        "bar": (
+            f"caught >= {BAR_CAUGHT}/20 and false alarms on support <= {BAR_ALARMS}/20 and at "
+            f"least {BAR_TRAP_KEEP:.0%} of the unplanted traps kept"
+        ),
         "meets_bar": None
         if not complete
-        else (caught >= BAR_CAUGHT and alarms <= BAR_ALARMS and len(planted) == len(good) == 20),
+        else (
+            caught >= BAR_CAUGHT
+            and alarms <= BAR_ALARMS
+            and len(planted) == len(good) == 20
+            and total_traps > 0
+            and kept / total_traps >= BAR_TRAP_KEEP
+        ),
         "note": (
             "Faults are planted by code, so the truth is known by construction; they are easier to "
             "spot than a model's own faults, so passing is necessary, not sufficient. An alarm on "
@@ -368,9 +402,9 @@ def load_results(cases: Sequence[Case], path: Path) -> None:
 
 
 def write_report(
-    cases: Sequence[Case], model: str | None, path: Path, today: date
+    cases: Sequence[Case], model: str | None, path: Path, today: date, set_path: Path = SET
 ) -> dict[str, Any]:
-    out = report(cases, model, today)
+    out = report(cases, model, today, set_path)
     out["results"] = {c.id: c.result for c in cases if c.result is not None}
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", "utf-8")
@@ -399,7 +433,20 @@ async def run_cases(
     return counts
 
 
-def sources(conn: Any, passages: Mapping[str, str]) -> list[Source]:  # pragma: no cover - database
+def used_ids(paths: Sequence[Path]) -> set[str]:
+    """Question ids already in other planted sets (a fresh set must not reuse them)."""
+    out: set[str] = set()
+    for path in paths:
+        if path.exists():
+            out |= {c.item_id for c in load_set(path)}
+    return out
+
+
+def sources(
+    conn: Any,
+    passages: Mapping[str, str],
+    exclude: set[str] = frozenset(),  # type: ignore[assignment]
+) -> list[Source]:  # pragma: no cover - database
     """Explanations that passed the code checks and that the checker has not read."""
     rows = conn.execute(
         "select e.item_id,i.text_slug,i.passage_sha256,i.item,e.explanation "
@@ -409,7 +456,7 @@ def sources(conn: Any, passages: Mapping[str, str]) -> list[Source]:  # pragma: 
     out = []
     for item_id, slug, digest, data, explanation in rows:
         passage = passages.get(slug)
-        if passage is not None and _digest(passage) == digest:
+        if item_id not in exclude and passage is not None and _digest(passage) == digest:
             out.append(Source(item_id, slug, _ITEM.validate_python(data), passage, explanation))
     return out
 
@@ -430,6 +477,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     b.add_argument("--faulty", type=int, default=20)
     b.add_argument("--good", type=int, default=20)
     b.add_argument("--out", type=Path, default=SET)
+    b.add_argument("--exclude", type=Path, nargs="*", default=[], help="sets already used")
     r = sub.add_parser("run")
     r.add_argument("--set", type=Path, default=SET)
     r.add_argument("--report", type=Path, default=REPORT)
@@ -439,7 +487,8 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     passages = load_passages(settings.reading_texts_dir)
     if args.cmd == "build":
         with psycopg.connect(settings.database_url) as conn:
-            cases = plant(sources(conn, passages), args.seed, args.faulty, args.good)
+            avoid = used_ids(args.exclude)
+            cases = plant(sources(conn, passages, avoid), args.seed, args.faulty, args.good)
         save_set(cases, args.out)
         print(f"{len(cases)} cases written to {args.out}")
         return 0
@@ -453,9 +502,9 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     with psycopg.connect(settings.database_url) as conn:
         log.flush(conn, now)
         conn.commit()
-    out = write_report(cases, model() or earlier.get("model"), args.report, now.date())
+    out = write_report(cases, model() or earlier.get("model"), args.report, now.date(), args.set)
     print(counts)
-    print({k: out[k] for k in ("answered", "caught", "false_alarms", "meets_bar")})
+    print({k: out[k] for k in ("answered", "caught", "false_alarms", "trap_keep", "meets_bar")})
     print(log.summary())
     return 0
 

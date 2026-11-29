@@ -58,6 +58,17 @@ TRAP_VI = {
     "extreme": "Quá tuyệt đối (all, never, only…)",
     "detail_not_main": "Chỉ là một chi tiết, không phải ý chính",
 }
+TRAP_HELP = {
+    "word_match": "uses words from the passage but with a different meaning",
+    "partly_true": "true in part, but incomplete or adding something the passage does not say",
+    "wrong_part": "true somewhere else in the passage, but does not answer this question",
+    "opposite": "the passage says the opposite",
+    "not_stated": "the passage does not say this at all",
+    "outside_knowledge": "true in the real world, but not stated in the passage",
+    "extreme": "too absolute (all, never, only...) compared with what the passage says",
+    "detail_not_main": "a detail of the paragraph, not its main idea",
+}
+ALL_TRAPS = frozenset(MCQ_TRAPS) | frozenset(HEADING_TRAPS)
 TAGS = ("scan_detail", "paraphrase", "inference", "vocab_context", "fng_logic", "main_idea")
 TAG_HELP = {
     "scan_detail": "finding the sentence that holds a name, number or fact",
@@ -110,12 +121,20 @@ class ClaimMark(BaseModel):
     supported: bool
 
 
+class TrapPick(BaseModel):
+    model_config = ConfigDict(extra="ignore")
+    n: int
+    trap: str = Field(max_length=40)
+
+
 class CheckReply(BaseModel):
-    """What the checker returns: a mark on every numbered claim, and the tags it thinks apply."""
+    """What the checker returns: a mark on every numbered claim, the tags it thinks apply and, for
+    each claim about a wrong option, the trap it thinks fits (picked blind, not shown ours)."""
 
     model_config = ConfigDict(extra="ignore")
     claims: list[ClaimMark] = Field(default_factory=list, max_length=12)
     tags: list[str] = Field(default_factory=list, max_length=6)
+    traps: list[TrapPick] = Field(default_factory=list, max_length=12)
 
 
 def item_sha256(item: ReadingItem) -> str:
@@ -328,10 +347,7 @@ def claims(explanation: dict[str, Any]) -> list[str]:
 
     out = [explanation["key"]["why_vi"] + quoted(explanation["key"]["quotes"])]
     for w in explanation["wrong"]:
-        trap = TRAP_VI.get(w["trap"], w["trap"])
-        out.append(
-            f"Lựa chọn «{w['option']}» (kiểu bẫy: {trap}): {w['why_vi']}{quoted(w['quotes'])}"
-        )
+        out.append(f"Lựa chọn «{w['option']}»: {w['why_vi']}{quoted(w['quotes'])}")
     return out
 
 
@@ -353,17 +369,20 @@ def question_text(item: ReadingItem) -> str:
 
 CHECK_SYSTEM = (
     "You check explanations of IELTS Reading answers against the passage only. Do not use outside "
-    "knowledge. "
-    'Return JSON only: {"claims": [{"n": 1, "supported": true}, ...], "tags": [...]}. '
-    "Mark every numbered "
-    "claim supported (true) only if the passage supports what the claim says about it, including "
-    "that a quoted phrase is really about what the claim says, and false if the passage "
-    "contradicts it, does not support it, or the quote is about something else. Then pick 1 to 3 "
-    "names from the skill list that the question needs."
+    "knowledge. Return JSON only: "
+    '{"claims": [{"n": 1, "supported": true}, ...], "tags": [...], '
+    '"traps": [{"n": 2, "trap": "..."}, ...]}. '
+    "Mark every numbered claim supported (true) only if the passage supports what the claim says "
+    "about it, including that a quoted phrase is really about what the claim says, and false if "
+    "the passage contradicts it, does not support it, or the quote is about something else. Then "
+    "pick 1 to 3 names from the skill list that the question needs. Finally, for every claim "
+    "numbered 2 or more (each is about one wrong option) pick the one trap name from the trap "
+    "list that best describes why that option is wrong, judging from the passage and the option."
 )
 
 
 def check_prompt(item: ReadingItem, passage: str, numbered: Sequence[str]) -> str:
+    """The checker's message: passage, question (no key), numbered claims, skill list, trap list."""
     body = (
         "\n\n".join(f"Paragraph {i}: {p}" for i, p in enumerate(paragraphs(passage)))
         if isinstance(item, Headings)
@@ -371,10 +390,15 @@ def check_prompt(item: ReadingItem, passage: str, numbered: Sequence[str]) -> st
     )
     tags = "\n".join(f"- {t}: {TAG_HELP[t]}" for t in TAGS)
     listed = "\n".join(f"[{i}] {c}" for i, c in enumerate(numbered, start=1))
+    allowed = (
+        MCQ_TRAPS if isinstance(item, Mcq) else HEADING_TRAPS if isinstance(item, Headings) else ()
+    )
+    trap_list = "\n".join(f"- {t}: {TRAP_HELP[t]}" for t in allowed)
+    traps = f"\n\nTrap names (for claims 2 and up):\n{trap_list}" if allowed else ""
     return (
         f"Passage:\n<<<\n{body}\n>>>\n\nQuestion:\n{question_text(item)}\n\n"
         f"Claims to check:\n{listed}\n\n"
-        f"Skill names:\n{tags}"
+        f"Skill names:\n{tags}{traps}"
     )
 
 
@@ -386,22 +410,53 @@ class Decision:
     marks: list[dict[str, Any]]
 
 
+def shown_trap(part: dict[str, Any]) -> str | None:
+    """The trap name a learner may see for a wrong option: set and checked blind."""
+    trap = part.get("trap")
+    return trap if trap and part.get("trap_checked") else None
+
+
+def trap_picks(reply: CheckReply, total: int) -> dict[int, str]:
+    """The checker's trap pick for each claim numbered 2 to `total` (an unknown name is no pick)."""
+    return {t.n: t.trap for t in reply.traps if 2 <= t.n <= total and t.trap in ALL_TRAPS}
+
+
 def decide(
     explanation: dict[str, Any], proposed: Sequence[str], reply: CheckReply
 ) -> Decision | None:
-    """The outcome of a check, or None when the reply is not usable (a claim unmarked).
+    """The outcome of a check, or None when the reply is not usable.
 
-    The key's claim not supported: nothing is kept. A wrong option's claim not supported: only that
-    explanation is removed. A tag is kept where the generator and the checker both chose it.
+    Unusable: a claim unmarked, or a wrong option's claim with no trap pick. The key's claim not
+    supported: nothing is kept. A wrong option's claim not supported: only that explanation is
+    removed. A tag is kept where the generator and the checker both chose it, and a trap name where
+    both chose it: otherwise the explanation stays without a trap name (`trap` null, the generator's
+    guess kept as `trap_proposed`).
     """
     total = 1 + len(explanation["wrong"])
     marked = {c.n: c.supported for c in reply.claims if 1 <= c.n <= total}
     if set(marked) != set(range(1, total + 1)):
         return None
-    marks = [{"n": n, "supported": marked[n]} for n in sorted(marked)]
+    picks = trap_picks(reply, total)
+    if set(picks) != set(range(2, total + 1)):
+        return None
+    marks = [
+        {"n": n, "supported": marked[n]} | ({"trap_picked": picks[n]} if n >= 2 else {})
+        for n in sorted(marked)
+    ]
     if not marked[1]:
         return Decision("unsupported", explanation, [], marks)
-    kept = [w for i, w in enumerate(explanation["wrong"], start=2) if marked[i]]
+    kept = []
+    for n, w in enumerate(explanation["wrong"], start=2):
+        if marked[n]:
+            agreed = picks[n] == w["trap"]
+            kept.append(
+                {
+                    **w,
+                    "trap": w["trap"] if agreed else None,
+                    "trap_proposed": w["trap"],
+                    "trap_checked": True,
+                }
+            )
     picked = {t for t in reply.tags if t in TAGS}
     return Decision(
         "verified",
@@ -427,6 +482,7 @@ def pending_generation(
     passages: dict[str, str],
     statuses: Sequence[str],
     retry_dropped: bool = False,
+    kinds: Sequence[str] = (),
 ) -> list[tuple[str, str, ReadingItem]]:
     """Questions of the given statuses, passage current, with no current explanation row.
 
@@ -445,6 +501,8 @@ def pending_generation(
         if passage is None or _digest(passage) != digest:
             continue  # the text is gone or edited: its questions wait for new ones
         item = _ITEM.validate_python(data)
+        if kinds and item.kind not in kinds:
+            continue
         current = e_pass == digest and e_item == item_sha256(item)
         if current and not (retry_dropped and e_status == "dropped"):
             continue  # an explanation for exactly this passage and question exists
@@ -463,10 +521,11 @@ async def generate_batch(
     now: datetime,
     limit: int = 0,
     retry_dropped: bool = False,
+    kinds: Sequence[str] = (),
 ) -> dict[str, int]:
     """Write explanations for questions with none (at most `limit`; 0 is all), within the cap."""
     counts = {"generated": 0, "dropped": 0, "no_reply": 0, "stopped_by_cost": 0}
-    todo = pending_generation(conn, passages, statuses, retry_dropped)
+    todo = pending_generation(conn, passages, statuses, retry_dropped, kinds)
     for item_id, passage, item in todo[:limit] if limit else todo:
         if spent() >= max_cost:
             counts["stopped_by_cost"] = 1
@@ -557,6 +616,18 @@ async def check_batch(
         conn.commit()
         counts[decision.status] += 1
     return counts
+
+
+def reset_unchecked_traps(conn: psycopg.Connection[Any]) -> int:
+    """Verified explanations with a wrong part whose trap was never checked blind (made before step
+    4.3f part 3) go back to `generated`, so the next check picks their traps; returns how many."""
+    n = conn.execute(
+        "update reading_explanations set status='generated' where status='verified' and exists ("
+        "select 1 from jsonb_array_elements(explanation->'wrong') w "
+        "where not coalesce((w->>'trap_checked')::boolean, false))"
+    ).rowcount
+    conn.commit()
+    return n
 
 
 # --- Travelling between machines (as the questions do: models run elsewhere) ---
@@ -738,8 +809,12 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     g.add_argument("--statuses", nargs="+", default=list(DEFAULT_STATUSES))
     g.add_argument("--limit", type=int, default=0, help="at most this many questions (0 = all)")
     g.add_argument("--retry-dropped", action="store_true", help="ask again where code dropped it")
+    g.add_argument("--kinds", nargs="+", default=[], help="only these question kinds")
     c = sub.add_parser("check", help="have another family read the explanations")
     c.add_argument("--max-checks", type=int, default=40, help="the free checker allows 50 a day")
+    c.add_argument(
+        "--redo-traps", action="store_true", help="check again where traps were unchecked"
+    )
     sub.add_parser("status")
     ex_ = sub.add_parser("export", help="write every explanation to the committed files")
     ex_.add_argument("--out", type=Path, default=DEFAULT_DIR)
@@ -776,10 +851,13 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
                         now,
                         args.limit,
                         args.retry_dropped,
+                        args.kinds,
                     )
                 )
             else:
                 ask, model = gateway_ask(log.observe)
+                if args.redo_traps:
+                    print(f"queued again for their traps: {reset_unchecked_traps(conn)}")
                 counts = asyncio.run(check_batch(conn, passages, ask, args.max_checks, model, now))
         finally:
             log.flush(conn, now)

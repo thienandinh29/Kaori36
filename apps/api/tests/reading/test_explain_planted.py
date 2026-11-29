@@ -9,7 +9,7 @@ import pytest
 
 from app.reading import explain as ex
 from app.reading import explain_planted as pl
-from app.reading.explain import CheckReply, ClaimMark
+from app.reading.explain import CheckReply, ClaimMark, TrapPick
 from app.reading.items import Mcq, _norm
 from app.writing.analysis import paragraphs
 from tests.reading.test_explain import good_mcq, items
@@ -108,10 +108,14 @@ def test_plant_makes_distinct_cases_deterministically_and_spreads_the_kinds() ->
         pl.plant(src, seed=7, faulty=10, good=10)
 
 
-def marks(case: pl.Case, unsupported: set[int]) -> CheckReply:
+def marks(case: pl.Case, unsupported: set[int], picks: dict[int, str] | None = None) -> CheckReply:
+    """A reply marking every claim; by default the checker picks the trap the explanation names."""
     n = len(ex.claims(case.explanation))
+    named = {i: case.explanation["wrong"][i - 2]["trap"] for i in range(2, n + 1)}
+    chosen = named if picks is None else picks
     return CheckReply(
-        claims=[ClaimMark(n=i, supported=i not in unsupported) for i in range(1, n + 1)]
+        claims=[ClaimMark(n=i, supported=i not in unsupported) for i in range(1, n + 1)],
+        traps=[TrapPick(n=i, trap=t) for i, t in chosen.items()],
     )
 
 
@@ -122,14 +126,38 @@ def test_a_fault_is_caught_only_when_its_own_claim_is_marked_not_supported() -> 
     other = next(n for n in range(1, len(ex.claims(planted.explanation)) + 1) if n != planted.claim)
     assert pl.judge(planted, marks(planted, {planted.claim}))["caught"] is True  # type: ignore[index]
     assert pl.judge(planted, marks(planted, {other}))["caught"] is False  # type: ignore[index]
-    good = next(c for c in cases if not c.fault)
-    assert pl.judge(good, marks(good, set())) == {"unsupported": [], "alarm": False}
-    assert pl.judge(good, marks(good, {1})) == {"unsupported": [1], "alarm": True}
+    mcq = next(s for s in sources(1) if isinstance(s.item, Mcq))
+    good = pl.Case("g", mcq.item_id, mcq.text_slug, "d", {}, mcq.explanation)  # an unplanted MCQ
+    kept = {"traps_removed": [], "traps_kept": 3, "traps_total": 3}
+    assert pl.judge(good, marks(good, set())) == {"unsupported": [], "alarm": False, **kept}
+    assert pl.judge(good, marks(good, {1})) == {"unsupported": [1], "alarm": True, **kept}
     assert pl.judge(good, CheckReply(claims=[])) is None  # every claim must be marked
+    no_picks = marks(good, set(), picks={})
+    assert pl.judge(good, no_picks) is None  # every wrong option needs a trap pick
+    swapped = {2: "opposite", 3: "not_stated", 4: "outside_knowledge"}
+    differs = pl.judge(good, marks(good, set(), picks=swapped))
+    assert differs is not None and differs["alarm"] is False  # a different pick is no alarm
+    assert differs["traps_removed"] == [2] and differs["traps_kept"] == 2
     assert pl.judge(good, None) is None
 
 
-def synthetic(caught: int, alarms: int) -> list[pl.Case]:
+def test_a_swapped_trap_is_caught_when_the_blind_pick_differs_from_it() -> None:
+    import random
+
+    mcq = next(s for s in sources(1) if isinstance(s.item, Mcq))
+    case = pl._wrong_trap(mcq, random.Random(2))
+    assert case is not None and case.claim is not None
+    real = mcq.explanation["wrong"][case.claim - 2]["trap"]  # what the checker would pick blind
+    picks = {i: w["trap"] for i, w in enumerate(mcq.explanation["wrong"], 2)}
+    result = pl.judge(case, marks(case, set(), picks=picks))
+    assert result is not None and result["caught"] is True and result["unsupported"] == []
+    assert result["traps_removed"] == [case.claim] and picks[case.claim] == real
+    agrees = {**picks, case.claim: case.explanation["wrong"][case.claim - 2]["trap"]}
+    result = pl.judge(case, marks(case, set(), picks=agrees))
+    assert result is not None and result["caught"] is False  # the swap would go unseen
+
+
+def synthetic(caught: int, alarms: int, removed: int = 0) -> list[pl.Case]:
     out = []
     for i in range(20):
         out.append(
@@ -142,7 +170,11 @@ def synthetic(caught: int, alarms: int) -> list[pl.Case]:
                 {"key": {}, "wrong": []},
                 "other_text",
                 1,
-                result={"unsupported": [1] if i < caught else [], "caught": i < caught},
+                result={
+                    "unsupported": [1] if i < caught else [],
+                    "caught": i < caught,
+                    "traps_removed": [],
+                },
             )
         )
     for i in range(20):
@@ -154,7 +186,13 @@ def synthetic(caught: int, alarms: int) -> list[pl.Case]:
                 "d",
                 {},
                 {"key": {}, "wrong": []},
-                result={"unsupported": [1] if i < alarms else [], "alarm": i < alarms},
+                result={
+                    "unsupported": [1] if i < alarms else [],
+                    "alarm": i < alarms,
+                    "traps_removed": [2, 3, 4] if i < removed else [],
+                    "traps_kept": 0 if i < removed else 3,
+                    "traps_total": 3,
+                },
             )
         )
     return out
@@ -170,6 +208,10 @@ def test_the_report_has_exact_intervals_and_says_the_bar_only_when_complete() ->
     assert (
         pl.report(synthetic(20, 3), "e", date(2026, 11, 29))["meets_bar"] is False
     )  # too many alarms
+    # the trap keep rate is the third bar: exactly half kept passes, less does not
+    assert pl.report(synthetic(20, 0, removed=10), "e", date(2026, 11, 29))["meets_bar"] is True
+    fewer = pl.report(synthetic(20, 0, removed=11), "e", date(2026, 11, 29))
+    assert fewer["meets_bar"] is False and fewer["trap_keep_k"] == 27 and fewer["trap_total"] == 60
     half = synthetic(20, 0)
     half[0].result = None
     out = pl.report(half, "e", date(2026, 11, 29))
@@ -189,7 +231,8 @@ def test_runs_resume_skip_stale_passages_and_respect_the_daily_limit(tmp_path: P
         asked.append(text)
         # the first reply is unusable; then every claim is marked (extra numbers are ignored)
         everything = [ClaimMark(n=i, supported=True) for i in range(1, 13)]
-        return None if len(asked) == 1 else CheckReply(claims=everything)
+        picks = [TrapPick(n=i, trap="word_match") for i in range(2, 13)]
+        return None if len(asked) == 1 else CheckReply(claims=everything, traps=picks)
 
     passages = {f"bees{t}": PASSAGE for t in range(4)}
     first = asyncio.run(pl.run_cases(cases, passages, ask, limit=5))
