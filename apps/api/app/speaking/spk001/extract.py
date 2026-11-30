@@ -102,10 +102,15 @@ def run(
     log: Callable[[str], None] = lambda _: None,
     clock: Callable[[], float] = time.monotonic,
     every: int = 10,
+    limit: int = 0,
+    stop_at: float | None = None,
 ) -> dict[str, int]:
     """Extract every item not yet done, appending one JSON line each; returns the counts.
     `Unavailable` (the service is down) propagates after what was done is kept. Every `every`
-    recordings it logs counts, elapsed minutes and a rough time left (counts only, never an id)."""
+    recordings it logs counts, elapsed minutes and a rough time left (counts only, never an id).
+    `limit` (> 0) stops after that many recordings this call and `stop_at` (a `clock()` value)
+    stops once it has passed, both between recordings and both leaving `"stopped": 1` in the
+    counts; the next run resumes."""
     out.parent.mkdir(parents=True, exist_ok=True)
     finished = done_ids(out)
     todo = list(items)
@@ -117,6 +122,11 @@ def run(
             if item.id in finished:
                 counts["skipped"] += 1
                 continue
+            if (limit and counts["done"] + counts["failed"] >= limit) or (
+                stop_at is not None and clock() >= stop_at
+            ):
+                counts["stopped"] = 1
+                break
             try:
                 result = one(item, transcribe, nlp, language)
             except Unavailable:

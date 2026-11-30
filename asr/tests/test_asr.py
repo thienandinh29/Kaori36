@@ -127,3 +127,18 @@ def test_a_model_that_fails_to_load_is_reported() -> None:
             time.sleep(0.02)
         assert r.status_code == 503 and "model.bin differs" in r.json()["detail"]
         assert client.post("/transcribe", content=wav([0])).status_code == 503
+
+
+def test_health_reports_the_models_settings_when_it_has_them() -> None:
+    settings = {"model": "m", "revision": "r", "threads": 8}
+
+    class WithInfo(Fake):
+        def __init__(self) -> None:
+            self.info = settings
+
+    with TestClient(create_app(WithInfo)) as client:
+        ready(client)
+        assert client.get("/health").json() == {"ready": True, "info": settings}
+    with TestClient(create_app(Fake)) as client:  # a model without settings: unchanged answer
+        ready(client)
+        assert client.get("/health").json() == {"ready": True}
