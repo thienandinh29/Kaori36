@@ -6,7 +6,7 @@ A rule whose input is missing (no grammar check, no chart, no number in a Task 1
 observation: nothing is guessed.
 """
 
-from collections.abc import Collection, Mapping
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -15,7 +15,8 @@ import yaml  # type: ignore[import-untyped]
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.engine.bkt import BKTParams
-from app.writing.analysis import words
+from app.lessons.graded import WordIndex
+from app.writing.descriptor_features import word_levels
 
 TASK_ONLY = {"writing-task1": 1, "writing-task2-response": 2}
 
@@ -57,7 +58,11 @@ def _share(k: int, n: int) -> float | None:
 
 
 def _check(
-    rule: str, cfg: Mapping[str, Any], result: Mapping[str, Any], text: str, known: Collection[str]
+    rule: str,
+    cfg: Mapping[str, Any],
+    result: Mapping[str, Any],
+    text: str,
+    word_index: WordIndex,
 ) -> tuple[bool, float | None, str] | None:
     """(passed, measured value, Vietnamese explanation), or None when the input is missing."""
     if rule == "long_enough":
@@ -94,14 +99,14 @@ def _check(
             f"Trung bình {avg:g} từ một câu (nên từ {cfg['min_avg']} đến {cfg['max_avg']})",
         )
     if rule == "beyond_b1":
-        ws = [w.lower().replace("\u2019", "'").strip("'-") for w in words(text)]
-        share = _share(sum(1 for w in ws if w not in known), len(ws))
+        share = word_levels(text, word_index).beyond_basic_share
         if share is None:
             return None
         return (
             share >= cfg["min_share"],
             share,
-            f"{share:.0%} số từ ngoài nhóm A1-B1 (cần ít nhất {cfg['min_share']:.0%})",
+            f"{share:.0%} số từ trên mức B1 trong danh sách NGSL/NAWL "
+            f"(cần ít nhất {cfg['min_share']:.0%})",
         )
     if rule == "error_rate":
         grammar = result.get("grammar")
@@ -155,14 +160,14 @@ def _check(
 
 
 def observations(
-    rules: Rules, result: Mapping[str, Any], text: str, task: int, known: Collection[str]
+    rules: Rules, result: Mapping[str, Any], text: str, task: int, word_index: WordIndex
 ) -> list[Observation]:
     out = []
     for competency, checks in rules.rules.items():
         if TASK_ONLY.get(competency, task) != task:
             continue
         for rule, cfg in checks.items():
-            got = _check(rule, cfg or {}, result, text, known)
+            got = _check(rule, cfg or {}, result, text, word_index)
             if got is not None:
                 out.append(Observation(competency, rule, *got))
     return out

@@ -24,9 +24,9 @@ rules:
     paragraphs: {min: 3}
     sentence_length: {min_avg: 10, max_avg: 30}  # average words per sentence
   writing-lexical:
-    beyond_b1: {min_share: 0.10}  # share of words outside the A1-B1 forms of NGSL/NAWL (names, numbers and
-      # misspellings also count, so this is rough). A first real essay (an agent-written Task 2 answer, 18 Nov) had
-      # 5.3%: the bar may be too high; a teacher should calibrate it on rated essays, not the owner or the agent.
+    beyond_b1: {min_share: 0.10}  # share of known NGSL/NAWL tokens above B1 (unknown words such as names, numbers
+      # and misspellings are excluded, matching `descriptor_features.word_levels`). A teacher should still calibrate
+      # the bar on rated essays, not the owner or the agent.
     long_enough: {}
   writing-grammar:  # needs the grammar check (LanguageTool)
     error_rate: {max_per_100_words: 3.0}

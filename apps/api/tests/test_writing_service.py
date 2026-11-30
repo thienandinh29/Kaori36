@@ -1044,3 +1044,56 @@ def test_own_question_parts_are_proposed_kept_and_sent(setup: Setup) -> None:
     later = svc.submit(learner, "own", STRUCTURED, CONSENT, test_id=test["id"],
                        now=NOW + timedelta(days=1))  # fmt: skip
     assert [p["text"] for p in svc.get(learner, later)["prompt"]["parts"]] == proposed[:1]
+
+
+class PraiseErrorDeepSeek(FakeDeepSeek):
+    """Praises an ungrammatical sentence under GRA while keeping TR/CC/LR issues."""
+
+    async def generate(self, route: Any, system: str, messages: Any, schema: Any) -> Any:
+        from app.llm.gateway import ProviderReply
+
+        if "giving feedback" not in system:
+            return await super().generate(route, system, messages, schema)
+        self.calls.append("feedback")
+        self.seen.append(system + "\n" + str(messages))
+        praise = {
+            "kind": "strength",
+            "point_vi": "Câu này dùng ngữ pháp chính xác.",
+            "quotes": ["She go to school every day"],
+        }
+        issue = {
+            "kind": "issue",
+            "point_vi": "Bài dùng cụm khuôn mẫu sáo rỗng.",
+            "quotes": ["In this day and age"],
+        }
+        body = {
+            "tr": {"band": 6.0, "points": [issue]},
+            "cc": {"band": 6.0, "points": [issue]},
+            "lr": {"band": 6.0, "points": [issue]},
+            "gra": {"band": 6.0, "points": [praise]},
+        }
+        return ProviderReply(json.dumps(body), 1000, 200)
+
+
+def test_single_newline_essay_runs_structure_and_routes_feedback_signals(setup: Setup) -> None:
+    svc, learner, db = setup
+    fake = PraiseErrorDeepSeek()
+    single_enter = STRUCTURED.replace("\n\n", "\n")
+    step = replace(step_for(learner), client=None, model=writing_model(db, fake))
+    r = own_essay(svc, learner, db, step, single_enter)["result"]
+    assert r["paragraphs"] == 4 and r["structure"] is not None
+    assert fake.calls.count("structure") == 1
+
+    # With LanguageTool: tool errors split into lr/gra, templates & prompt_type passed,
+    # and a GRA strength praising a sentence with an LT grammar error is dropped.
+    essay_text = "In this day and age, She go to school every day."
+    fake2 = PraiseErrorDeepSeek()
+    step2 = replace(step_for(learner), client=SentenceChecker(), model=writing_model(db, fake2))
+    r2 = own_essay(svc, learner, db, step2, essay_text, now=NOW + timedelta(days=1))["result"]
+    sent = next(m for m, c in zip(fake2.seen, fake2.calls, strict=True) if c == "feedback")
+    assert '"prompt_type": "opinion"' in sent
+    assert '"matched_templates": ["in this day and age"]' in sent
+    assert '"gra_tool_errors"' in sent and '"lr_tool_errors"' in sent
+    assert '"languagetool_errors"' not in sent
+    assert r2["feedback"]["criteria"]["gra"] == []
+    assert r2["feedback"]["flawed_strengths"] == 1 and r2["feedback"]["dropped"] == 0

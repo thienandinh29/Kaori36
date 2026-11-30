@@ -78,6 +78,12 @@ def test_one_long_block_is_unparagraphed_but_a_short_one_is_not() -> None:
     assert code_findings(ONE_BLOCK) == {"no_paragraphing": ("1 paragraph, 144 words",)}
     assert code_findings(PARAGRAPHED) == {}
     assert code_findings("Too short to judge. " * 10) == {}
+    single_enter = "\n".join(
+        ["Students learn better when they study with a teacher in a classroom."] * 12
+    )
+    assert code_findings(single_enter) == {}
+    wrapped = "\n".join(["students learn better when they study with a teacher"] * 15) + "."
+    assert "no_paragraphing" in code_findings(wrapped)
 
 
 def test_only_measured_code_caps_lower_a_band() -> None:

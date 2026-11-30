@@ -13,25 +13,22 @@ from typing import Any
 from uuid import UUID
 
 import psycopg
-import yaml  # type: ignore[import-untyped]
 
 from app.competencies.model import CompetencyMap, load_map
 from app.engine import bkt
 from app.engine.trace import fmt_p
+from app.lessons.graded import WordIndex, build_index
 from app.services.backend import save_trace
 from app.services.learning import save_mastery
-from app.texts.levels import FORMS, known_up_to
+from app.texts.levels import FORMS
 from app.writing.competency import Observation, Rules, load_rules
 
 SUBJECT = "ielts-competencies"
 
 
 @cache
-def known_b1() -> frozenset[str]:
-    forms = yaml.load(
-        FORMS.read_text(encoding="utf-8"), Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)
-    )
-    return frozenset(known_up_to(forms))
+def word_index() -> WordIndex:
+    return build_index(FORMS)
 
 
 @cache

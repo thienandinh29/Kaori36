@@ -39,6 +39,33 @@ def test_sentences_and_paragraphs() -> None:
     assert paragraphs("") == [] and sentences("") == []
 
 
+def test_single_newline_paragraphs_and_wrapped_lines() -> None:
+    from app.writing.rewrite import split_paragraphs
+
+    single_enter = (
+        "Plastic bags pollute rivers. I agree with a ban.\n"
+        "First, wildlife is harmed by waste.\n"
+        "Second, cloth bags are affordable.\n"
+        "In conclusion, a ban is sensible"
+    )
+    assert len(paragraphs(single_enter)) == 4
+    assert split_paragraphs(single_enter) == paragraphs(single_enter)
+
+    # Blank lines take precedence over single newlines inside a paragraph.
+    mixed = "Line one.\nLine two.\n\nParagraph two."
+    assert paragraphs(mixed) == ["Line one.\nLine two.", "Paragraph two."]
+
+    # Hard-wrapped mid-sentence lines (e.g. pasted from PDF) stay one exact-substring paragraph.
+    wrapped = "Many people believe that\npublic transport is better\nthan private cars."
+    assert paragraphs(wrapped) == [wrapped]
+
+    # CRLF and an unpunctuated title line before a paragraph stay well-behaved.
+    crlf = "First paragraph.\r\nSecond paragraph.\r\nThird paragraph."
+    assert paragraphs(crlf) == ["First paragraph.", "Second paragraph.", "Third paragraph."]
+    titled = "Plastic bag ban\nFirst, plastic bags pollute rivers.\nSecond, cloth bags last longer."
+    assert len(paragraphs(titled)) == 2
+
+
 def test_linking_words_are_whole_words_or_phrases() -> None:
     text = (
         "However, this is true. On the other hand, however small, thus... Howevering is not a word."

@@ -1812,6 +1812,8 @@ export const vi = {
       } as Record<string, string>,
       editor: "Bài viết của bạn (bằng tiếng Anh)",
       placeholder: "Viết bài của bạn ở đây…",
+      paragraphHint:
+        "Xuống dòng sau dấu chấm câu (hoặc để một dòng trống) để tách các đoạn văn.",
       words: "từ",
       atLeast: "cần ít nhất",
       wordCount: "Số từ",

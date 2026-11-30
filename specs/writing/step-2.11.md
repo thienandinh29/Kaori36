@@ -96,6 +96,21 @@ item gets its own short build note here when it starts.
   what `propose_parts` proposes *now*. If those rules change later, an older essay's stored parts may no longer match, and
   its structure check is then skipped without a message when it is shown again. Storing each part with its `position` flag
   would remove the dependency; worth doing before `propose_parts` is changed.
+- **Fix (30 Nov 2026, owner's go, signal quality fixes inside existing specs):**
+  - *Paragraph splitting* (`analysis.py`, `rewrite.py`, web `lib/english/writing.ts`): blank lines still take precedence;
+    when an essay has no blank lines, a single newline after sentence-ending punctuation now splits paragraphs (while
+    mid-sentence wraps stay in one paragraph), so single-Enter essays no longer collapse to 1 paragraph, skip 2.11b's
+    structure check, or mis-trigger `no_paragraphing`. The editor shows a short Vietnamese hint.
+  - *IELTS criterion routing & guardrails context* (`feedback.py`, `services/writing.py`): moved `spelling` from `gra` to
+    `lr` (and added `punctuation` to `gra`) in both Task 2 and Task 1 feedback prompts to match the official IELTS band
+    descriptors; replaced the mixed `languagetool_errors` list with separate `lr_tool_errors` (`TYPOS`, `CONFUSED_WORDS`,
+    `SPELL`, `LEX`, `MORPH`) and `gra_tool_errors` buckets; passed `prompt_type`, `matched_templates`, `repeated_sentences`,
+    and `off_topic_warning` into `measures` (never any band).
+  - *Strength quote post-check* (`feedback.verify`): a `strength` quote whose every occurrence in the essay overlaps a
+    LanguageTool error for that criterion (`gra` grammar/punctuation/casing, `lr` spelling/word choice, `cc` grammar/confused
+    word in a short quote ≤ 6 words or its opening 3 words; `tr` untouched) is removed, counted under `flawed_strengths`;
+    prompts also tell the model not to force strengths on weak criteria. `SPEC.md` rules unchanged (LLM never touches bands
+    and never sees scorer output).
 
 ## 2.11c: feedback claims checked blind by another model family
 - For each "issue" point, a model of another family sees only the quote and the point and answers whether the quote shows
