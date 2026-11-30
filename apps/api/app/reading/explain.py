@@ -823,6 +823,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     args = parser.parse_args(argv)
 
     settings = get_settings()
+    settings.export_worker_environment()
     passages = load_passages(settings.reading_texts_dir)
     now = datetime.now(UTC)
     log = CallLog(Prices(settings.llm_price_input_per_mtok, settings.llm_price_output_per_mtok))

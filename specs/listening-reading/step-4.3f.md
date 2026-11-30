@@ -56,6 +56,7 @@ That any explanation is correct or that any tag is right. Free models and checke
 - [x] T2 The generation and check batches (CLI), the gateway task, export and import, tests on a real database
 - [x] T3 A real run with a cost cap; docs; all checks
 - [x] Part 2 (29 Nov): the planted-test tooling, run for real; **the bar was not met** (see "Part 2: result")
+- [x] Part 3 (29–30 Nov): blind trap pick + fresh planted set (seed 2); **bar met** (40/40 answered, see "Part 3: result")
 
 ## Built (29 Nov 2026)
 - Migration `0056_reading_explanations.sql`; `app/reading/explain.py` (`generate`, `check`, `status`, `export`, `import` commands); gateway task `reading_explain`
@@ -169,3 +170,17 @@ Fresh set (seed 2, 40 cases, none from the first set: 20 unplanted, 5 each of `o
 so far **caught 5 of 5 (95%: 48% to 100%), false alarms 0 of 7 (0% to 41%), trap keep 3 of 6 (12% to 88%)**. That is 12 cases, which cannot meet or miss a bar: **no verdict yet.** The run resumes where it stopped
 (`python -m app.reading.explain_planted run --set evals/verifier/planted-reading-explanations-2.yaml --report evals/baselines/reading-explain-planted-2.json`) on a day with free quota (about 45 requests a day; 28 cases are left,
 and a case whose reply is unusable is asked again).
+
+### Part 3: result (30 Nov 2026)
+Completed the remaining 28 cases on the fresh set (`evals/verifier/planted-reading-explanations-2.yaml`, committed report `evals/baselines/reading-explain-planted-2.json`; US$0.0000 spent on the free checker, no new explanations generated, total generation spend stays US$0.287 of US$0.30). Small CLI fixes made to run it locally: `settings.export_worker_environment()` in `explain.py` and `explain_planted.py`, POSIX path in `report()["set"]`, and `--delay` to pace requests around Baidu's upstream TPM rate limit.
+
+**The planted-test bar was met (`meets_bar: true`):**
+- **Planted faults caught:** **20 of 20 = 100%** (exact 95%: 83% to 100%; bar ≥ 18/20) — **5/5** `other_text`, **5/5** `other_paragraph`, **5/5** `wrong_trap`, **5/5** `key_for_wrong`.
+- **False alarms on support:** **1 of 20 = 5%** (exact 95%: 0% to 25%; bar ≤ 2/20) — case `p35` (`os-introduction-sociolo-prejudice-discrimination-and-racism-mcq-1`, wrong-option claim 2 marked unsupported).
+- **Trap keep rate (unplanted):** **7 of 12 = 58%** (exact 95%: 28% to 85%; bar ≥ 50%, assumption). Note the wide interval: only 4 unplanted MCQs (12 wrong-option traps) were in the set.
+
+**Operational limits observed:**
+- `baidu/ernie-5.5-flash-preview:free` frequently returned HTTP 429 (`tpm_rate_limit_exceeded` on OpenRouter's shared free pool) and occasionally hit the 4,096-token output cap on longer MCQ cases (`p35` succeeded on retry at 4,061 output tokens); pacing with `--delay 12..25` completed all 40 cases at US$0.
+- The configured backup `dots-studio/dots-3-note-preview:free` now returns HTTP 404 ("no longer available on OpenRouter") and needs replacing in `routing.yaml` if free checking continues.
+
+**Not claimed:** that code-planted faults match real model errors (passing is necessary, not sufficient); that the true trap keep rate exceeds 50% (95% interval starts at 28%); or that explanations/tags are right without a teacher's Gold sample. This unblocks step 2 (learner-facing explanation pages, owner's go).
