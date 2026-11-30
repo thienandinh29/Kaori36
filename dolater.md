@@ -163,6 +163,18 @@ contact, payment or thanks) and tick the jobs you want from that person. Add the
   Corpus 2025 for non-commercial research. Before I sign, please confirm: (a) may a model that I train on the corpus be run inside my own non-commercial
   learning tool, for myself and later free for friends and family; (b) may the audio sit in a private free GPU notebook (Kaggle or Colab) that only I can open;
   (c) may I publish evaluation results (not the data) in a personal portfolio. Thank you."
+- [ ] **Write & Improve Corpus 2024, Writing step 2.13 (new, 30 Nov; downloaded):** measure the grammar checker and the error rate on
+  it (`specs/writing/step-2.13.md`; research only, no model calls, nothing a learner sees changes). (1) Put the corpus in
+  `data/private/wi-2024/` and write `data/private/wi-2024/LICENCE.txt` (signed, the date, and in your words: non-commercial; no model
+  API on it; never shared; nothing derived released without CUP&A's approval). (2) Run `python3 scripts/corpus_layout.py data/private/wi-2024`
+  and paste the output to the agent: names, counts and headers only. **Never paste an essay or a sentence from it into a chat** (that
+  sends it to a model provider). (3) Send CUP&A (researchdatasets@cambridge.org) a question, draft: "Hello, I am an individual student
+  researcher in Vietnam using the Write & Improve Corpus 2024 under its licence for non-commercial research. Before I publish anything,
+  please confirm: (a) may I commit aggregate evaluation results (for example the precision and recall of an open-source grammar
+  checker per error type, and a correlation between an error rate and the CEFR labels) to a public code repository and a personal
+  portfolio, with the citation, or do these count as derived data statistics that need your prior approval; (b) may a small model
+  trained on the corpus run inside my own free, non-commercial study tool for myself and a few friends, or does that need your
+  approval. Thank you." Until they answer, the reports stay in `data/private/`.
 
 - [ ] **Wiktionary for vocabulary (new, 26 Nov):** licence read by the owner (CC BY-SA 4.0, dual with GFDL); decide whether
   an enrichment step follows: British IPA for

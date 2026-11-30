@@ -43,4 +43,5 @@
 - [x] 2.10 the learner's own Task 2 question and a timed 40-minute exam (`step-2.10.md`); Task 1 on own questions not built (needs chart data)
 - [x] 2.9 honest labels on the result page and meaning checks on rewrites (`step-2.9.md`); the blind claim check by another model family is specified, not built
 - [ ] 2.12 a band closer to the examiner's (`step-2.12.md`): descriptor caps (code findings only on the band; 2.11b's as a note) and a model per criterion on descriptor features, compared with the pinned scorer on the same splits; built 27–28 Nov (caps and features; the per-criterion model, the five-way comparison in `writing_score develop`, the served path behind `scorer.yaml`'s `method`; run on synthetic essays only); the measurement waits on examiner-banded essays
+- [ ] 2.13 the grammar checker and the error rate measured on the Write & Improve Corpus 2024 (`step-2.13.md`): research only, no model calls, reports stay in `data/private/` until CUP&A answers; specified 30 Nov, the layout script built; the adapter waits on the corpus layout
 - [ ] Gate report

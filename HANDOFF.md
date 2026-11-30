@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 29 Nov 2026, `main` at `beffc06` (#180 merged: `gap.md` added, `AGENTS.md` updated, G1–G3 closed); branch `docs/close-gap-g4-g8` closes G4–G8.
+**Last updated:** 30 Nov 2026, `main` at `7ebf3ad` (#184); branch `claude/wonderful-clarke-umnvsu` specifies Writing 2.13 (the Write & Improve Corpus 2024).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -137,7 +137,12 @@ wins; fix this page.
   owner's; the level appears on no page before the bar. Run for real on four synthetic clips.
 
 ## In progress
-Nothing on a branch. Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
+**Writing 2.13, specified, not pushed** (`specs/writing/step-2.13.md`, branch `claude/wonderful-clarke-umnvsu`): the owner downloaded the Write & Improve Corpus 2024;
+the step measures LanguageTool + ERRANT against its expert error annotations and whether errors per opportunity fall with its CEFR labels. No model calls on it (licence),
+no learner-visible change, reports in `data/private/` until CUP&A answers (`dolater.md`). **Waiting on the owner:** `LICENCE.txt`, the output of `scripts/corpus_layout.py`
+(names, counts, headers; never corpus text in a chat), the email to CUP&A. Then the agent writes the adapter (T2).
+
+Before that: nothing on a branch. Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
 synthetic essays only, and the measurement waits on the owner's examiner-banded essays (`dolater.md`, Phase 2, has the commands).
 
 ## Open from the code review (28 Nov, none urgent)

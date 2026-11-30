@@ -44,6 +44,7 @@ practice, retrieval, the topic explorer, contest specs and data). Do not build o
 | `.env.example` | Every env var the project uses (copy to `.env`) |
 | `docker-compose.yml` | The whole stack in one command: db, migrate, api, worker, sandbox, runner, web; TEI, LanguageTool (`writing`), the scorer (`scoring`) and the voice (`speech`) as opt-in profiles (`specs/one-command-start/`) |
 | `apps/api/Dockerfile`, `apps/web/Dockerfile` | Images for the API/worker/migrations and the web app |
+| `scripts/corpus_layout.py` | A licensed corpus's files, counts and headers without its text, to paste into a chat (`specs/writing/step-2.13.md`) |
 | `scripts/stack-smoke.sh` | End-to-end checks of a running stack (also the CI `stack` job) |
 | `.github/workflows/ci.yml` | CI: ruff, mypy, pytest against a pgvector service, evaluation gates, sandbox escape tests, grader self-test, the full stack |
 | `evals/` | Evaluation gates and their committed baselines (`app/evalkit/gates.py`); placement accuracy is the first |
