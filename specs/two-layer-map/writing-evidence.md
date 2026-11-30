@@ -42,3 +42,8 @@ essay had 5.3%. The band model's per-criterion outputs stay out until the phase 
 - [x] T4 Tests: rules, the worker (owners only, once), and the loop (three essays with failing grammar: Writing
   grammar falls, the others rise, the list traces Writing grammar to a weak grammar foundation).
 - [x] T5 A real run on the stack with LanguageTool; MAP and spec status.
+
+## Fix (30 Nov 2026)
+- `writing-lexical` (`beyond_b1`): switched from counting every token outside A1–B1 (which counted misspellings, names and
+  numbers as above B1) to `descriptor_features.word_levels` over the full NGSL/NAWL `WordIndex`, so unknown words are
+  excluded from the numerator and denominator. The 10% threshold remains a draft for teacher calibration.

@@ -56,10 +56,10 @@ def env(database_url: str) -> Iterator[tuple[str, ConnectionPool, GrammarService
 def test_three_essays_measure_writing_and_change_the_list(env) -> None:  # type: ignore[no-untyped-def]
     learner, pool, grammar = env
     rules = competency_evidence.rules(ROOT / "writing")
-    known = competency_evidence.known_b1()
+    index = competency_evidence.word_index()
     with psycopg.connect(pool.conninfo) as conn:
         for i in range(3):
-            found = observations(rules, essay_result(errors=15), TEXT, 2, known)
+            found = observations(rules, essay_result(errors=15), TEXT, 2, index)
             competency_evidence.apply(conn, uuid.UUID(learner), uuid.uuid4(), found,
                                       rules.params(), NOW + timedelta(days=i))  # fmt: skip
         p: dict[str, float] = dict(

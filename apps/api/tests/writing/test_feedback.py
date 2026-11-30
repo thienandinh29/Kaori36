@@ -6,7 +6,17 @@ from typing import Any
 import pytest
 
 from app.writing.error_map import load_error_map
-from app.writing.feedback import FeedbackOut, disagreement, overall_band, verify
+from app.writing.feedback import (
+    SYSTEM,
+    SYSTEM_TASK1,
+    FeedbackOut,
+    disagreement,
+    error_criterion,
+    overall_band,
+    tool_measures,
+    verify,
+)
+from app.writing.grammar import Issue
 from app.writing.llm_corrections import CorrectionsOut, Sentence, corrections, unflagged
 from tests.writing.test_grammar import MAP, nlp_and_annotator
 
@@ -129,7 +139,159 @@ def test_a_grammar_error_repeated_under_lexical_resource_is_dropped_once() -> No
 
 
 def test_the_prompt_states_the_rules_the_code_cannot_check() -> None:
-    from app.writing.feedback import SYSTEM
+    for prompt_text in (SYSTEM, SYSTEM_TASK1):
+        for rule in (
+            "show exactly what its point says",
+            "one criterion only",
+            "punctuation belong to gra",
+            "spelling and range of vocabulary belong to lr",
+            "never praise text that contains an error",
+            "lr_tool_errors",
+            "gra_tool_errors",
+        ):
+            assert rule in prompt_text
+        assert "articles and spelling belong to gra" not in prompt_text
+    assert "matched_templates" in SYSTEM and "prompt_type" in SYSTEM
 
-    for rule in ("show exactly what its point says", "one criterion only", "belong to gra"):
-        assert rule in SYSTEM
+
+def _lt_issue(
+    essay: str,
+    target: str,
+    *,
+    category: str = "GRAMMAR",
+    errant_type: str | None = "R:VERB:SVA",
+    source: str = "languagetool",
+    occurrence: int = 0,
+) -> Issue:
+    start = -1
+    for _ in range(occurrence + 1):
+        start = essay.index(target, start + 1)
+    return Issue(
+        id=0,
+        sentence=essay,
+        sentence_start=0,
+        start=start,
+        end=start + len(target),
+        text=target,
+        suggestion="fix",
+        category=category,
+        rule_id="R",
+        message_en="m",
+        errant_type=errant_type,
+        node=None,
+        explain_vi=None,
+        source=source,
+    )
+
+
+def test_tool_errors_route_to_ielts_lr_and_gra_buckets_and_carry_guardrails() -> None:
+    essay = "In the other hand, grovernments affect the effect of bags is big."
+    issues = [
+        _lt_issue(essay, "grovernments", category="TYPOS", errant_type="R:SPELL"),
+        _lt_issue(essay, "affect", category="CONFUSED_WORDS", errant_type="R:LEX"),
+        _lt_issue(essay, "effect", category="GRAMMAR", errant_type="R:MORPH"),
+        _lt_issue(essay, "In", category="GRAMMAR", errant_type="R:PREP"),
+        _lt_issue(essay, "is", category="GRAMMAR", errant_type="R:VERB:SVA"),
+        _lt_issue(essay, ".", category="PUNCTUATION", errant_type="R:PUNCT"),
+        _lt_issue(essay, "bags", category="GRAMMAR", errant_type="R:NOUN:NUM", source="llm"),
+    ]
+    assert [error_criterion(i) for i in issues[:6]] == ["lr", "lr", "lr", "gra", "gra", "gra"]
+    m = tool_measures(
+        {"words": 12, "sentences": 1, "paragraphs": 1, "linking_groups_used": 1, "complexity": {}},
+        issues,
+        prompt_type="opinion",
+        guard={
+            "templates": ["in this day and age"],
+            "repeated_sentences": [],
+            "off_topic": True,
+        },
+    )
+    assert [e["text"] for e in m["lr_tool_errors"]] == ["grovernments", "affect", "effect"]
+    assert [e["text"] for e in m["gra_tool_errors"]] == ["In", "is", "."]
+    assert m["prompt_type"] == "opinion"
+    assert m["matched_templates"] == ["in this day and age"]
+    assert m["off_topic_warning"] is True
+    assert "repeated_sentences" not in m
+    # When LanguageTool did not run, tool error buckets are omitted rather than empty.
+    no_lt = tool_measures({"words": 12}, None)
+    assert "lr_tool_errors" not in no_lt and "gra_tool_errors" not in no_lt
+
+
+def test_strength_quotes_overlapping_criterion_tool_errors_are_dropped() -> None:
+    essay = (
+        "In the other hand, grovernments should ban plastic bags. "
+        "However, plastic bags is cheap and widely used in supermarkets. "
+        "Reusable cloth bags last longer and protect rivers."
+    )
+    issues = [
+        _lt_issue(essay, "In", category="GRAMMAR", errant_type="R:PREP"),
+        _lt_issue(essay, "grovernments", category="TYPOS", errant_type="R:SPELL"),
+        _lt_issue(essay, "is", category="GRAMMAR", errant_type="R:VERB:SVA"),
+    ]
+    fb = verify(
+        essay,
+        out(
+            # CC: praising broken linker "In the other hand" is dropped; clean opener is kept.
+            cc=criterion(
+                point("In the other hand", kind="strength"),
+                point("In the other hand, grovernments should ban plastic bags", kind="strength"),
+                point(
+                    "However, plastic bags is cheap and widely used in supermarkets",
+                    kind="strength",
+                ),
+            ),
+            # LR: praising a sentence with a misspelling is dropped; clean sentence is kept.
+            lr=criterion(
+                point("grovernments should ban plastic bags", kind="strength"),
+                point("Reusable cloth bags last longer and protect rivers", kind="strength"),
+            ),
+            # GRA: praising an SVA error is dropped; an issue on the same quote stays;
+            # a spelling-only slip in an LR category does not drop a GRA strength.
+            gra=criterion(
+                point("plastic bags is cheap and widely used", kind="strength"),
+                point("plastic bags is cheap and widely used", kind="issue"),
+                point("grovernments should ban plastic bags", kind="strength"),
+            ),
+            # TR: relevant ideas stay even when the quoted sentence has surface errors.
+            tr=criterion(
+                point("grovernments should ban plastic bags", kind="strength"),
+            ),
+        ),
+        issues=issues,
+    )
+    assert [p.quotes for p in fb.criteria["cc"]] == [
+        ("However, plastic bags is cheap and widely used in supermarkets",)
+    ]
+    assert [p.quotes for p in fb.criteria["lr"]] == [
+        ("Reusable cloth bags last longer and protect rivers",)
+    ]
+    assert [(p.kind, p.quotes) for p in fb.criteria["gra"]] == [
+        ("issue", ("plastic bags is cheap and widely used",)),
+        ("strength", ("grovernments should ban plastic bags",)),
+    ]
+    assert len(fb.criteria["tr"]) == 1
+    assert fb.flawed_strengths == 4 and fb.dropped == 0
+    assert fb.to_json("m")["flawed_strengths"] == 4
+
+
+def test_strength_keeps_clean_quote_and_ignores_ai_suggestions() -> None:
+    essay = "Plastic bags is cheap. Plastic bags are cheap. Reusable bags help rivers."
+    issues = [
+        _lt_issue(essay, "is", category="GRAMMAR", errant_type="R:VERB:SVA"),
+        _lt_issue(essay, "help", category="GRAMMAR", errant_type="R:VERB", source="llm"),
+    ]
+    fb = verify(
+        essay,
+        out(
+            gra=criterion(
+                point("Plastic bags is cheap", "Plastic bags are cheap", kind="strength"),
+                point("Reusable bags help rivers", kind="strength"),
+            )
+        ),
+        issues=issues,
+    )
+    assert [p.quotes for p in fb.criteria["gra"]] == [
+        ("Plastic bags are cheap",),
+        ("Reusable bags help rivers",),
+    ]
+    assert fb.flawed_strengths == 0

@@ -3,19 +3,13 @@ import { useState } from "react";
 import { DataError } from "@/lib/decode";
 import { englishClient } from "@/lib/english/client";
 import type { CheckState, Essay, Rewrite } from "@/lib/english/types";
+import { paragraphsOf } from "@/lib/english/writing";
 import { vi } from "@/messages/vi";
 import { problemText } from "./problem";
 
-const w = vi.english.writing;
+export { paragraphsOf };
 
-/** Paragraphs as the API splits them: separated by blank lines. */
-export function paragraphsOf(text: string): string[] {
-  return text
-    .trim()
-    .split(/\n\s*\n/)
-    .map((p) => p.trim())
-    .filter((p) => /[A-Za-z0-9]/.test(p));
-}
+const w = vi.english.writing;
 
 export function pendingRewrite(essay: Essay): boolean {
   return essay.rewrites.some(

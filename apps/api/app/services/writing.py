@@ -633,12 +633,12 @@ def model_features(
                     todo, out, step.annotator, step.error_map, first_id=len(grammar.issues)
                 )
                 result["llm_corrections"] = {"kept": len(found), "discarded": discarded}
-        measures = {k: result.get(k) for k in ("words", "sentences", "paragraphs",
-                                               "linking_groups_used", "complexity")}  # fmt: skip
-        if grammar is not None:
-            measures["languagetool_errors"] = [
-                {"text": i.text, "type": i.errant_type} for i in grammar.issues[:30]
-            ]
+        measures = feedback.tool_measures(
+            result,
+            grammar.issues if grammar is not None else None,
+            prompt_type=prompt.type if prompt else None,
+            guard=result.get("guard"),
+        )
         task_prompt = prompt.prompt if prompt else ""
         if prompt is not None and prompt.figure is not None:  # Task 1 (step 2.5)
             system = feedback.SYSTEM_TASK1
@@ -647,7 +647,7 @@ def model_features(
             system, user = feedback.SYSTEM, feedback.prompt(task_prompt, text, measures)
         with timed(result, "feedback"):  # one model call
             out_fb = model.complete(learner, "writing_feedback", system, user, FeedbackOut)
-        fb = feedback.verify(text, out_fb)
+        fb = feedback.verify(text, out_fb, issues=grammar.issues if grammar is not None else ())
         result["feedback"] = fb.to_json(model.last_model)
         result["feedback_unavailable_vi"] = None
         overall = feedback.overall_band(list(fb.bands.values()))
@@ -667,7 +667,7 @@ def model_features(
 
 STRUCTURE_SHORT_VI = (
     f"Chưa kiểm tra cấu trúc: bài cần ít nhất {structure.MIN_PARAGRAPHS} đoạn (mở bài, thân bài, "
-    "kết bài), cách nhau bằng một dòng trống."
+    "kết bài), cách nhau bằng xuống dòng hoặc dòng trống."
 )
 STRUCTURE_BUDGET_VI = "Hôm nay đã dùng hết lượt kiểm tra cấu trúc bằng AI."
 STRUCTURE_FAILED_VI = "Chưa kiểm tra được cấu trúc bài lần này."
@@ -1062,7 +1062,7 @@ def process_next_essay(
                     if step is not None and _competency_allowed(step, learner):
                         rules = competency_evidence.rules(writing_dir)
                         found = competency.observations(
-                            rules, result, text, task, competency_evidence.known_b1()
+                            rules, result, text, task, competency_evidence.word_index()
                         )
                         result["competency_evidence"] = competency_evidence.apply(
                             conn, learner, essay_id, found, rules.params(), now or datetime.now(UTC)

@@ -508,6 +508,29 @@ describe("rewrites and saved phrases (step 2.4b)", () => {
       "One two.",
       "Three four.",
     ]);
+    expect(
+      paragraphsOf(
+        "Intro sentence.\nBody one.\nBody two.\nConclusion without period",
+      ),
+    ).toEqual([
+      "Intro sentence.",
+      "Body one.",
+      "Body two.",
+      "Conclusion without period",
+    ]);
+    expect(paragraphsOf("Line one.\nLine two.\n\nParagraph two.")).toEqual([
+      "Line one.\nLine two.",
+      "Paragraph two.",
+    ]);
+    expect(
+      paragraphsOf("Many people believe that\npublic transport\nis better."),
+    ).toEqual(["Many people believe that\npublic transport\nis better."]);
+    expect(paragraphsOf("First.\r\nSecond.\r\nThird.")).toEqual([
+      "First.",
+      "Second.",
+      "Third.",
+    ]);
+    expect(paragraphsOf("   \n—\n  ")).toEqual([]);
   });
   it("shows a saved phrase only before its first question", () => {
     const s = parsePhraseSession({

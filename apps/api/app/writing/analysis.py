@@ -2,7 +2,8 @@
 
 Counting rules: a word is a run of letters, digits, apostrophes or hyphens that contains a letter
 or a digit (so "don't", "well-known" and "2025" are one word each); sentences end at ., ! or ?
-followed by space or the end; paragraphs are separated by one or more blank lines.
+followed by space or the end; paragraphs are separated by blank lines, or by single newlines after
+sentence-ending punctuation when the essay has no blank lines.
 """
 
 import re
@@ -17,7 +18,9 @@ import yaml  # type: ignore[import-untyped]
 TASK_MIN_WORDS = {1: 150, 2: 250}
 _WORD = re.compile("[A-Za-z0-9][A-Za-z0-9'\u2019-]*")
 _SENTENCE_END = re.compile('(?<=[.!?])["\u201d\u2019)]*\\s+')
-_PARAGRAPH = re.compile(r"\n\s*\n")
+_PARAGRAPH = re.compile(r"\r?\n(?:[ \t]*\r?\n)+")
+_LINE_BREAK = re.compile(r"\r?\n")
+_SENTENCE_CLOSE = re.compile(r'[.!?]["\u201d\u2019\')\]]*$')
 
 
 def words(text: str) -> list[str]:
@@ -30,7 +33,39 @@ def sentences(text: str) -> list[str]:
 
 
 def paragraphs(text: str) -> list[str]:
-    return [p for p in _PARAGRAPH.split(text.strip()) if words(p)]
+    """Split an essay into paragraphs, matching `paragraphsOf` in `apps/web/lib/english/writing.ts`.
+
+    Blank lines always win. Without blank lines, a single newline after sentence-ending punctuation
+    starts a new paragraph while mid-sentence line wraps stay in the same paragraph. Each returned
+    paragraph is a trimmed slice of `text`.
+    """
+    trimmed = text.strip()
+    if not words(trimmed):
+        return []
+    if _PARAGRAPH.search(trimmed):
+        return [p.strip() for p in _PARAGRAPH.split(trimmed) if words(p)]
+    if "\n" not in trimmed and "\r" not in trimmed:
+        return [trimmed]
+    spans: list[tuple[int, int]] = []
+    pos = 0
+    for m in _LINE_BREAK.finditer(trimmed):
+        spans.append((pos, m.start()))
+        pos = m.end()
+    spans.append((pos, len(trimmed)))
+    groups: list[tuple[int, int]] = []
+    for start, end in spans:
+        line = trimmed[start:end].strip()
+        if not words(line):
+            continue
+        if not groups:
+            groups.append((start, end))
+            continue
+        prev_start, prev_end = groups[-1]
+        if _SENTENCE_CLOSE.search(trimmed[prev_start:prev_end].rstrip()):
+            groups.append((start, end))
+        else:
+            groups[-1] = (prev_start, end)
+    return [trimmed[s:e].strip() for s, e in groups]
 
 
 def load_linking_words(path: Path) -> dict[str, tuple[str, ...]]:

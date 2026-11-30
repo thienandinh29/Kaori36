@@ -19,7 +19,7 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from app.writing.analysis import words
+from app.writing.analysis import paragraphs, words
 from app.writing.scoring import BAND_MAX
 
 DEFAULT_TARGET = 6.5  # no band yet (the owner's decision, 14 Nov)
@@ -68,7 +68,7 @@ def target_band(score: dict[str, Any] | None) -> float:
 
 
 def split_paragraphs(text: str) -> list[str]:
-    return [p.strip() for p in re.split(r"\n\s*\n", text.strip()) if words(p)]
+    return paragraphs(text)
 
 
 @dataclass(frozen=True)

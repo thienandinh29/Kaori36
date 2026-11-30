@@ -229,6 +229,7 @@ export function EssayEditor({
         <strong>{words}</strong> {w.words} ·{" "}
         {words >= min ? w.enough : `${w.atLeast} ${min} ${w.words}`}
       </p>
+      <p className="en-muted">{w.paragraphHint}</p>
       {tooLong && <p className="en-problem">{w.tooLong}</p>}
       {askedConsent && (
         <div className="en-consent">
