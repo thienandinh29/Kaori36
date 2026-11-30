@@ -1,46 +1,78 @@
 {
   "set": "evals/verifier/planted-reading-explanations-2.yaml",
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "model": "baidu/ernie-5.5-flash-preview:free",
   "cases": 40,
-  "answered": 12,
-  "caught": "5/5 = 100% (95%: 48% to 100%)",
-  "false_alarms": "0/7 = 0% (95%: 0% to 41%)",
-  "trap_keep": "3/6 = 50% (95%: 12% to 88%)",
-  "trap_keep_k": 3,
-  "trap_total": 6,
-  "caught_k": 5,
+  "answered": 40,
+  "caught": "20/20 = 100% (95%: 83% to 100%)",
+  "false_alarms": "1/20 = 5% (95%: 0% to 25%)",
+  "trap_keep": "7/12 = 58% (95%: 28% to 85%)",
+  "trap_keep_k": 7,
+  "trap_total": 12,
+  "caught_k": 20,
   "planted": 20,
-  "alarms_k": 0,
+  "alarms_k": 1,
   "good": 20,
   "by_kind": {
     "other_text": {
       "planted": 5,
-      "answered": 1,
-      "caught": 1
+      "answered": 5,
+      "caught": 5
     },
     "other_paragraph": {
       "planted": 5,
-      "answered": 1,
-      "caught": 1
+      "answered": 5,
+      "caught": 5
     },
     "wrong_trap": {
       "planted": 5,
-      "answered": 2,
-      "caught": 2
+      "answered": 5,
+      "caught": 5
     },
     "key_for_wrong": {
       "planted": 5,
-      "answered": 1,
-      "caught": 1
+      "answered": 5,
+      "caught": 5
     }
   },
   "misses": [],
-  "alarms": [],
+  "alarms": [
+    {
+      "case": "p35",
+      "item": "os-introduction-sociolo-prejudice-discrimination-and-racism-mcq-1",
+      "unsupported": [
+        2
+      ]
+    }
+  ],
   "bar": "caught >= 18/20 and false alarms on support <= 2/20 and at least 50% of the unplanted traps kept",
-  "meets_bar": null,
+  "meets_bar": true,
   "note": "Faults are planted by code, so the truth is known by construction; they are easier to spot than a model's own faults, so passing is necessary, not sufficient. An alarm on an unplanted case may be a real fault of the generator: the false-alarm rate is an upper bound. Intervals: exact 95%.",
   "results": {
+    "p01": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [
+        2,
+        3
+      ],
+      "caught": true
+    },
+    "p02": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p03": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
     "p04": {
       "unsupported": [],
       "traps_removed": [
@@ -116,11 +148,111 @@
       "traps_kept": 0,
       "traps_total": 0
     },
+    "p14": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p15": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
     "p16": {
       "unsupported": [],
       "traps_removed": [
         4
       ],
+      "caught": true
+    },
+    "p17": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [
+        2
+      ],
+      "traps_kept": 2,
+      "traps_total": 3
+    },
+    "p18": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [
+        2,
+        4
+      ],
+      "caught": true
+    },
+    "p19": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [
+        2
+      ],
+      "caught": true
+    },
+    "p20": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p21": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [
+        2
+      ],
+      "caught": true
+    },
+    "p22": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p23": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p24": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p25": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p26": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p27": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
       "caught": true
     },
     "p28": {
@@ -129,6 +261,95 @@
       ],
       "traps_removed": [],
       "caught": true
+    },
+    "p29": {
+      "unsupported": [],
+      "traps_removed": [
+        3
+      ],
+      "caught": true
+    },
+    "p30": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p31": {
+      "unsupported": [],
+      "traps_removed": [
+        2,
+        4
+      ],
+      "caught": true
+    },
+    "p32": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p33": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p34": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p35": {
+      "unsupported": [
+        2
+      ],
+      "alarm": true,
+      "traps_removed": [
+        2
+      ],
+      "traps_kept": 2,
+      "traps_total": 3
+    },
+    "p36": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p37": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p38": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
+    },
+    "p39": {
+      "unsupported": [
+        1
+      ],
+      "traps_removed": [],
+      "caught": true
+    },
+    "p40": {
+      "unsupported": [],
+      "alarm": false,
+      "traps_removed": [],
+      "traps_kept": 0,
+      "traps_total": 0
     }
   }
 }

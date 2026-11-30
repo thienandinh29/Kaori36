@@ -44,9 +44,8 @@ the owner's request for it; fix them in one small pull request, each to what the
 ## 3. Known gaps in what is measured (never close these by wording)
 - **No phase gate is measured.** Every gate waits on the owner or a reviewer. Do not write "passed", "verified" or "accurate" for
   any gate until its measured number is in `evals/` and the bar is met.
-- **CP4b part 3's fresh planted run is 12 of 40 answered**, no verdict (caught 5/5, false alarms 0/7, trap keep 3/6, intervals
-  too wide). It resumes on a day with free checker quota. No learner page for explanations before it passes; if it fails, the
-  record says so and the owner chooses the next step.
+- **CP4b part 3's fresh planted run finished 40 of 40 on 30 Nov and met the planted-test bar** (`evals/baselines/reading-explain-planted-2.json`: caught 20/20 [83%–100%], false alarms 1/20 [0%–25%], trap keep 7/12 = 58% [28%–85%]). Planted faults are easier than model faults (necessary, not sufficient) and the trap-keep interval is wide on 12 traps; explanation/tag correctness still waits on a teacher's Gold sample. Learner pages (step 2) are unblocked pending the owner's go.
+- **Backup free checker retired:** `dots-studio/dots-3-note-preview:free` returns HTTP 404 on OpenRouter (observed 30 Nov).
 - **Content is draft** until a teacher reviews it; checks are Bronze or Silver, never Gold.
 - **One learner.** N-of-1 data supports no general claim; reports say so.
 - **Not run on real data:** Speaking 5.1–5.11 were run on synthetic speech or a few real answers; no rater has used the rater

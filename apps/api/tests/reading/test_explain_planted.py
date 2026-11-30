@@ -201,6 +201,7 @@ def synthetic(caught: int, alarms: int, removed: int = 0) -> list[pl.Case]:
 def test_the_report_has_exact_intervals_and_says_the_bar_only_when_complete() -> None:
     passing = pl.report(synthetic(19, 1), "ernie", date(2026, 11, 29))
     assert passing["meets_bar"] is True and passing["caught"].startswith("19/20 = 95%")
+    assert "\\" not in passing["set"] and "/" in passing["set"]
     assert "95%:" in passing["false_alarms"] and passing["alarms_k"] == 1
     assert (
         pl.report(synthetic(17, 0), "e", date(2026, 11, 29))["meets_bar"] is False

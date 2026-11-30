@@ -327,7 +327,7 @@ def report(
         }
     complete = len(p_done) == len(planted) and len(g_done) == len(good)
     return {
-        "set": str(set_path.resolve().relative_to(REPO_ROOT)),
+        "set": set_path.resolve().relative_to(REPO_ROOT).as_posix(),
         "date": today.isoformat(),
         "model": model,
         "cases": len(cases),
@@ -412,7 +412,12 @@ def write_report(
 
 
 async def run_cases(
-    cases: Sequence[Case], passages: Mapping[str, str], ask: Ask, limit: int
+    cases: Sequence[Case],
+    passages: Mapping[str, str],
+    ask: Ask,
+    limit: int,
+    *,
+    delay: float = 0.0,
 ) -> dict[str, int]:
     """Ask about cases without a usable result, at most `limit`; a stale passage is skipped."""
     counts = {"asked": 0, "usable": 0, "unusable": 0, "stale": 0}
@@ -425,6 +430,8 @@ async def run_cases(
         if passage is None or _digest(passage) != c.passage_sha256:
             counts["stale"] += 1
             continue
+        if delay > 0 and counts["asked"] > 0:
+            await asyncio.sleep(delay)
         item = _ITEM.validate_python(c.item)
         reply = await ask(CHECK_SYSTEM, check_prompt(item, passage, claims(c.explanation)))
         counts["asked"] += 1
@@ -482,8 +489,10 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     r.add_argument("--set", type=Path, default=SET)
     r.add_argument("--report", type=Path, default=REPORT)
     r.add_argument("--max-checks", type=int, default=40)
+    r.add_argument("--delay", type=float, default=0.0, help="seconds to wait between cases")
     args = parser.parse_args(argv)
     settings = get_settings()
+    settings.export_worker_environment()
     passages = load_passages(settings.reading_texts_dir)
     if args.cmd == "build":
         with psycopg.connect(settings.database_url) as conn:
@@ -498,7 +507,7 @@ def main(argv: list[str] | None = None) -> int:  # pragma: no cover - database a
     now = datetime.now(UTC)
     log = CallLog(Prices(settings.llm_price_input_per_mtok, settings.llm_price_output_per_mtok))
     ask, model = gateway_ask(log.observe)
-    counts = asyncio.run(run_cases(cases, passages, ask, args.max_checks))
+    counts = asyncio.run(run_cases(cases, passages, ask, args.max_checks, delay=args.delay))
     with psycopg.connect(settings.database_url) as conn:
         log.flush(conn, now)
         conn.commit()
