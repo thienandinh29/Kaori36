@@ -150,6 +150,18 @@ class Recogniser:
             str(folder), device="cpu", compute_type="int8", cpu_threads=settings.threads
         )
 
+    @property
+    def info(self) -> dict[str, Any]:
+        """What this recogniser runs with, reported on /health so a run can record it."""
+        return {
+            "model": self.settings.model,
+            "revision": self.settings.revision,
+            "device": "cpu",
+            "compute_type": "int8",
+            "threads": self.settings.threads,
+            "options": {k: v for k, v in TRANSCRIBE_OPTIONS.items() if k != "initial_prompt"},
+        }
+
     def transcribe(self, data: bytes) -> dict[str, Any]:
         audio = samples(data)
         segments, _info = self.model.transcribe(audio, **TRANSCRIBE_OPTIONS)

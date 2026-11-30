@@ -107,3 +107,20 @@ Docker. LanguageTool was off (`--no-language`), so the grammar rates are not in 
 **Fixes from this run:** the `asr` service published no port, so the host could not reach it (`--asr-url http://localhost:8050` was refused);
 it is now published on `127.0.0.1:8050` only. `extract` logs every 10 recordings with the time so far and a rough time left (counts only);
 `check` says "no speaker ids" for corpus rows instead of "speakers 1".
+
+## The one command: `run` (30 Nov 2026)
+`python -m app.speaking.spk001 run ROOT [--splits dev eval] [--submissions N] [--asr-url URL] [--no-language] [--limit N] [--hours H]`
+(`app/speaking/spk001/pipeline.py`) does what `corpus`, `check` and `extract` do, in that order, so the owner starts it once (for example
+before bed) and again after any stop. Each step skips what is done: a WAV that exists is not converted again, a finished id is not
+extracted again. **Before any work it asks the recogniser for its own settings** (`GET /health` now carries `info`: model, revision, device,
+precision, threads, decoding options) and stops with exit code 3 if the service is not ready. `--limit N` stops after N recordings and
+`--hours H` after H hours of wall-clock time, both between recordings; a stopped run says so and the next run resumes. Each run ends by
+appending one line to `data/private/spk-001/runs.jsonl` (git-ignored): the recogniser's settings, the options, the adapter's and the
+extraction's counts, the manifest's SHA-256, the code's commit and the Python version, **no id, score or transcript**, so a result can be
+traced to how it was made (a failed run records `unavailable`). The recogniser's own decoding settings stay fixed (a different precision or beam
+size would make the corpus's features differ from the app's).
+
+**Tests:** 9 in `tests/speaking/test_spk001_run.py` (a full run and its record, a rerun that redoes nothing, `--limit`, the deadline, a service
+that is not ready before any work, a service that drops mid-run, `/health` answers and every way it fails, the command's exit codes, a
+refused setup) and one in `asr/tests`. **Not run on the real corpus yet** (the owner starts it). Features stay in JSONL: a columnar format
+would add a dependency, which waits for the owner's go.

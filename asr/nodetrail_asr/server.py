@@ -43,7 +43,8 @@ def create_app(load: Callable[[], Transcriber]) -> FastAPI:
     def health() -> dict[str, Any]:
         if state["model"] is None:
             raise HTTPException(503, state["error"] or "loading")
-        return {"ready": True}
+        info = getattr(state["model"], "info", None)
+        return {"ready": True, **({"info": info} if isinstance(info, dict) else {})}
 
     @app.post("/transcribe")
     async def transcribe(request: Request) -> dict[str, Any]:

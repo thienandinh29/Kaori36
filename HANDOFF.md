@@ -4,7 +4,7 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 29 Nov 2026, `main` at `beffc06` (#180 merged: `gap.md` added, `AGENTS.md` updated, G1–G3 closed); branch `docs/close-gap-g4-g8` closes G4–G8.
+**Last updated:** 30 Nov 2026, `main` at `7ebf3ad` (#184 merged: SPK-001's asr port, progress log, first laptop timing); the one-command `run` for SPK-001 is PR-ed from `feat/spk001-run` (merge on the owner's word).
 
 ## Just finished
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
@@ -137,7 +137,9 @@ wins; fix this page.
   owner's; the level appears on no page before the bar. Run for real on four synthetic clips.
 
 ## In progress
-Nothing on a branch. Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
+**SPK-001 extraction (owner's laptop, owner-run):** dev and eval audio are installed on D: (junctions at `data/private/spk-001/sandi-corpus-2025` and `.../wav`); 312 of 8,825 recordings are extracted (`features.jsonl`, `--no-language`). Measured at 8 recogniser threads: 62.1 min of audio in 41.1 min (0.66 per minute of audio), so about 2 days for dev plus eval and about 7 for train. Start or resume with `cd apps\api; uv run python -m app.speaking.spk001 run ..\..\data\private\spk-001\sandi-corpus-2025\sandi-corpus-2025 --asr-url http://localhost:8050 --no-language --hours 8` (needs the `asr` container up with `ASR_THREADS=8` in the owner's private override and a pulled `main` with the `run` PR merged). The owner said on 30 Nov that this was heavier than expected: it is optional research, the exam comes first, and pausing it costs nothing. T4 (the model, evaluation and report) is the owner's. A GPU notebook for train was discussed (needs the licence clause on notebooks confirmed, `ASR_DEVICE` and `ASR_COMPUTE` settings and a check that GPU features match the laptop's); nothing built.
+
+Otherwise nothing on a branch. Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
 synthetic essays only, and the measurement waits on the owner's examiner-banded essays (`dolater.md`, Phase 2, has the commands).
 
 ## Open from the code review (28 Nov, none urgent)
