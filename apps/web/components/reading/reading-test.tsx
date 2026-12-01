@@ -20,6 +20,7 @@ import {
 import { vi } from "@/messages/vi";
 import { Problem } from "@/components/english/problem";
 import { useLearner } from "@/components/english/use-learner";
+import { ExplanationBox } from "@/components/reading/explanation-box";
 
 const t = vi.english.readingTest;
 const p = vi.english.readingPractice;
@@ -208,7 +209,8 @@ export function ReadingTest({ slug }: { slug: string }) {
 
   if (learnerError) return <Problem error={learnerError} onRetry={retry} />;
   if (error) return <Problem error={error} />;
-  if (!test) return <p className="en-muted">{vi.english.loading}</p>;
+  if (!test || !learner)
+    return <p className="en-muted">{vi.english.loading}</p>;
   const paragraphs = paragraphsOf(test.passage);
   const done = test.items.filter((q) =>
     answered(q, given[q.id]?.answer),
@@ -279,14 +281,24 @@ export function ReadingTest({ slug }: { slug: string }) {
                   />
                 ) : (
                   r && (
-                    <p
-                      className={`en-feedback ${r.correct ? "is-right" : "is-wrong"}`}
-                    >
-                      {r.correct ? p.right : p.wrong} {t.yours}:{" "}
-                      <span lang="en">{shown(q, r.answer)}</span>
-                      {r.atSeconds !== null && ` (${t.at(clock(r.atSeconds))})`}
-                      . {p.key}: <strong lang="en">{r.key}</strong>
-                    </p>
+                    <>
+                      <p
+                        className={`en-feedback ${r.correct ? "is-right" : "is-wrong"}`}
+                      >
+                        {r.correct ? p.right : p.wrong} {t.yours}:{" "}
+                        <span lang="en">{shown(q, r.answer)}</span>
+                        {r.atSeconds !== null &&
+                          ` (${t.at(clock(r.atSeconds))})`}
+                        . {p.key}: <strong lang="en">{r.key}</strong>
+                      </p>
+                      <ExplanationBox
+                        learnerId={learner}
+                        itemId={q.id}
+                        correct={r.correct}
+                        trap={r.trap}
+                        explanation={r.explanation}
+                      />
+                    </>
                   )
                 )}
               </li>

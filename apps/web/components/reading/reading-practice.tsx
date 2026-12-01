@@ -14,6 +14,7 @@ import { vi } from "@/messages/vi";
 import { Problem } from "@/components/english/problem";
 import { TraceNote } from "@/components/english/trace-note";
 import { useLearner } from "@/components/english/use-learner";
+import { ExplanationBox } from "@/components/reading/explanation-box";
 
 const t = vi.english.readingPractice;
 
@@ -229,6 +230,14 @@ export function ReadingPractice({ slug }: { slug: string }) {
               {result.evidence.length > 0 && (
                 <p className="en-muted">{t.evidence}</p>
               )}
+              <ExplanationBox
+                key={q.id}
+                learnerId={learner}
+                itemId={q.id}
+                correct={result.correct}
+                trap={result.trap}
+                explanation={result.explanation}
+              />
               <TraceNote trace={result.trace} names={{}} />
               <button type="button" className="en-button" onClick={next}>
                 {index + 1 < text.items.length ? t.next : t.finish}

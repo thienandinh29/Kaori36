@@ -67,8 +67,31 @@ test("a learner hears the whole passage, answers, and only then reads it", async
       return json({
         slug: "bees", correct: 1, total: 2, answered: 1,
         items: [
-          { id: "bees-tfng-1", answer: "TRUE", correct: true, key: "TRUE", evidence: ["x"] },
-          { id: "bees-mcq-1", answer: null, correct: false, key: "A. Stored honey", evidence: ["y"] },
+          {
+            id: "bees-tfng-1",
+            answer: "TRUE",
+            correct: true,
+            key: "TRUE",
+            evidence: ["x"],
+            trap: null,
+            explanation: {
+              key: {
+                why_vi: "Bài nghe nói một đàn ong có thể chứa tới 60.000 con.",
+                quotes: ["Honey bees live in large colonies."],
+              },
+              chosen: null,
+              others: [],
+            },
+          },
+          {
+            id: "bees-mcq-1",
+            answer: null,
+            correct: false,
+            key: "A. Stored honey",
+            evidence: ["y"],
+            trap: null,
+            explanation: null,
+          },
         ],
         transcript: "Honey bees live in large colonies.\n\nIn winter the bees stay together.",
       }); // prettier-ignore
@@ -100,6 +123,9 @@ test("a learner hears the whole passage, answers, and only then reads it", async
   await box.getByRole("button", { name: "Nộp bài" }).click();
   await expect(page.getByTestId("passage-score")).toContainText("Đúng 1/2 câu");
   await expect(box).toContainText("A. Stored honey");
+  await expect(box).toContainText(
+    "Bài nghe nói một đàn ong có thể chứa tới 60.000 con.",
+  );
   await expect(box).toContainText("large colonies"); // shown only after answering
   expect(sent).toEqual([
     { learner_id: LEARNER, answers: { "bees-tfng-1": "TRUE" } },

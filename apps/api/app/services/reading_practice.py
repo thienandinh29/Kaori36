@@ -23,6 +23,10 @@ from app.competencies.model import load_map
 from app.engine import bkt
 from app.engine.bkt import DEFAULT_PARAMS
 from app.engine.trace import fmt_p
+from app.reading.feedback import StoredExplanation, build_feedback, load_explanations
+from app.reading.feedback import (
+    flag_explanation as record_explanation_flag,
+)
 from app.reading.items import Item, check, grade, learner_view, presented, to_stored
 from app.reading.pipeline import sha256 as passage_sha256
 from app.services.backend import learner_uuid, save_trace
@@ -159,12 +163,40 @@ class ReadingPractice:
 
     def answer(self, learner_id: str, item_id: str, answer: Any) -> dict[str, Any]:
         now = self.clock()
+        texts = load_texts(self.texts_dir)
         with self.pool().connection() as conn, conn.transaction():
             learner = self._learner(conn, learner_id)
-            found = next((it for its in self.served(conn, item_id).values() for i, it in its), None)
-            if found is None:
+            match = next(
+                ((slug, it) for slug, its in self.served(conn, item_id).items() for _, it in its),
+                None,
+            )
+            if match is None:
                 raise HTTPException(404, "Câu hỏi này chưa được dùng cho người học.")
-            return self._record(conn, learner, item_id, found, to_stored(found, answer), now)
+            slug, found = match
+            passage = texts[slug][1]
+            stored_exp = load_explanations(conn, learner, [item_id]).get(item_id)
+            return self._record(
+                conn,
+                learner,
+                item_id,
+                found,
+                to_stored(found, answer),
+                now,
+                passage=passage,
+                stored_exp=stored_exp,
+            )
+
+    def flag_explanation(
+        self, learner_id: str, item_id: str, reason: str | None = None
+    ) -> dict[str, Any]:
+        """Record a learner's Bronze flag on an explanation and hide it for them (step 4.3g)."""
+        now = self.clock()
+        with self.pool().connection() as conn, conn.transaction():
+            learner = self._learner(conn, learner_id)
+            if not conn.execute("select 1 from reading_items where id=%s", (item_id,)).fetchone():
+                raise HTTPException(404, "Không tìm thấy câu hỏi.")
+            record_explanation_flag(conn, learner, item_id, reason, now)
+        return {"item_id": item_id, "flagged": True}
 
     def _record(
         self,
@@ -174,6 +206,9 @@ class ReadingPractice:
         item: Any,
         answer: Any,
         now: datetime,
+        *,
+        passage: str,
+        stored_exp: StoredExplanation | None,
         test_id: Any = None,
     ) -> dict[str, Any]:
         """Grade from the key, move the item's Reading competency by BKT, log the answer.
@@ -183,6 +218,7 @@ class ReadingPractice:
         """
         score = grade(item, answer)
         correct = score >= 1.0
+        fb = build_feedback(item, passage, answer, correct, stored_exp)
         competency = COMPETENCY[item.skill]
         cmap = self.cmap
         subject, ids = competency_ids(conn, cmap)
@@ -209,9 +245,10 @@ class ReadingPractice:
         save_trace(conn, learner, subject, trace)
         conn.execute(
             "insert into reading_answers(learner_id,item_id,competency,answer,score,correct,"
-            "p_before,p_after,answered_at,test_id) values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
+            "p_before,p_after,answered_at,test_id,trap) "
+            "values (%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s)",
             (learner, item_id, competency, Jsonb(answer), score, correct, before, after, now,
-             test_id),
+             test_id, fb.trap),
         )  # fmt: skip
         return {
             "correct": correct,
@@ -220,6 +257,8 @@ class ReadingPractice:
             "evidence": list(item.evidence),
             "competency": competency,
             "trace": trace.model_dump(mode="json"),
+            "trap": fb.trap,
+            "explanation": fb.explanation,
         }
 
     # --- Timed tests (specs/listening-reading/step-4.3b.md) ---
@@ -261,6 +300,8 @@ class ReadingPractice:
                 raise HTTPException(422, "Có câu trả lời không thuộc bài thi này.")
             seconds = round((now - started).total_seconds())
             over = seconds > limit + GRACE_SECONDS
+            texts = load_texts(self.texts_dir)
+            passage = texts[slug][1] if slug in texts else ""
             served = dict(self.served(conn).get(slug, []))
             stored = {
                 r[0]: _ITEM.validate_python(r[1])
@@ -268,25 +309,41 @@ class ReadingPractice:
                     "select id, item from reading_items where id = any(%s)", (list(item_ids),)
                 ).fetchall()
             }
+            explanations = load_explanations(conn, learner, [i for i in item_ids if i in served])
             out = []
             for item_id in item_ids:
                 item = stored[item_id]
+                stored_exp = explanations.get(item_id)
                 given, at = answers.get(item_id, (None, None))
                 blank = given is None or given == "" or given == {}
                 if blank:
+                    fb = build_feedback(item, passage, None, False, stored_exp)
                     out.append({"id": item_id, "answer": None, "correct": False,
                                 "key": key_text(item), "evidence": list(item.evidence),
-                                "at_seconds": None})  # fmt: skip
+                                "at_seconds": None, "trap": fb.trap,
+                                "explanation": fb.explanation})  # fmt: skip
                     continue
                 kept = to_stored(item, given)  # given against the shown order
                 if item_id in served:  # still served: evidence, as in practice
-                    r = self._record(conn, learner, item_id, item, kept, now, test_id)
-                    correct = r["correct"]
+                    r = self._record(
+                        conn,
+                        learner,
+                        item_id,
+                        item,
+                        kept,
+                        now,
+                        passage=passage,
+                        stored_exp=stored_exp,
+                        test_id=test_id,
+                    )
+                    correct, trap, explanation = r["correct"], r["trap"], r["explanation"]
                 else:  # withdrawn since the test began: graded, but no evidence
                     correct = grade(item, kept) >= 1.0
+                    trap, explanation = None, None
                 out.append({"id": item_id, "answer": given, "correct": correct,
                             "key": key_text(item), "evidence": list(item.evidence),
-                            "at_seconds": at})  # fmt: skip
+                            "at_seconds": at, "trap": trap,
+                            "explanation": explanation})  # fmt: skip
             right = sum(x["correct"] for x in out)
             conn.execute(
                 "update reading_tests set submitted_at=%s, correct=%s, total=%s, over_time=%s "

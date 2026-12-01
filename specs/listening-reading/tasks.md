@@ -31,7 +31,9 @@ word list.
 - [ ] 4.3d (CP4b) why the wrong answer tempted you, three PRs (`spec.md`): (1) migration, generation, code checks, planted test,
       run; (2) learner pages and the flag; (3) "Theo dạng câu hỏi" and the Hôm nay link
 - [x] 4.3f (CP4b PR 1 on the bank, part 1, 29 Nov): migration 0056, generation, code checks, the blind check by another family,
-      skill tags, export and import, a real run on 6 questions (`step-4.3f.md`); [x] part 2 (29 Nov): the planted test, run: **bar not met** (15/20 caught; the trap label is not checked; options in `step-4.3f.md`); [~] part 3 (29 Nov): the blind trap pick built; fresh planted run 12 of 40 answered, resumes on a day with free quota
+      skill tags, export and import, and a real run on 6 questions. Part 2 missed the planted-test bar (15/20 caught). Part 3 completed the fresh planted test on 30 Nov and met the bar (`step-4.3f.md`).
+- [x] 4.3g (CP4b step 2): post-answer explanations, trap names and the learner flag on Reading practice, timed Reading and whole-passage Listening. Migration 0057 records traps and flags (`step-4.3g.md`).
+- [ ] CP4b step 3: question-type summaries on `/doc` and the Hôm nay Reading link.
 - [ ] CP4c exam details (timer warnings, highlighting, side by side, one-play Listening), when the owner chooses
 - [ ] 4.4 Listening audio and items
 - [ ] 4.5 gate report

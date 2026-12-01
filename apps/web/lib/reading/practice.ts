@@ -1,6 +1,11 @@
 // Reading practice (specs/listening-reading/step-4.3.md, plan CP4), decoded strictly.
 import type { DecisionTrace } from "@/lib/contracts";
 import { DataError, parseTrace, record, string } from "@/lib/decode";
+import {
+  parseItemExplanation,
+  parseOptionalTrap,
+  type ItemExplanation,
+} from "./explanation";
 
 export interface TextSummary {
   slug: string;
@@ -38,6 +43,8 @@ export interface AnswerResult {
   evidence: string[];
   competency: string;
   trace: DecisionTrace;
+  trap: string | null;
+  explanation: ItemExplanation | null;
 }
 export type Answer = string | number | Record<string, number>;
 
@@ -116,6 +123,8 @@ export function parseAnswer(value: unknown): AnswerResult {
     evidence: list(r.evidence).map(string),
     competency: string(r.competency),
     trace: parseTrace(r.trace),
+    trap: parseOptionalTrap(r.trap),
+    explanation: parseItemExplanation(r.explanation),
   };
 }
 

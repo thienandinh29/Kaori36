@@ -4,9 +4,10 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 30 Nov 2026, `main` at `c184c68` (#185 SPK-001 `run`, #186 Writing signal quality fixes merged); CP4b part 3 planted run completed 40/40 (`meets_bar: true`) on `data/cp4b-part3-planted-run`.
+**Last updated:** 2 Dec 2026, `main` at `58cee50` (#187, CP4b part 3 planted run completed 40/40). CP4b step 2 is on `feat/reading-cp4b-step2`.
 
 ## Just finished
+- **CP4b step 2** (`step-4.3g.md`, migration 0057): Reading practice, timed Reading and whole-passage Listening return eligible explanations after answering. The flag hides the explanation for that learner. Migration 0057 stores trap codes and flags. The full API suite passed 2,727 tests with 26 skips after a Windows test-ID workaround. The 325 web unit tests, six focused phone-size tests and live proxy check passed. Three wider browser failures and a smoke-script failure are recorded in the step page. Both approved questions in the committed bank have disputed `item_ok` labels, so neither serves on a fresh database.
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
 - **Pronunciation retry cap** (#166, 28 Nov; migration `0052`): a recording the service answered 5xx or 429 to, or hung on, is counted; the
   third failure marks it `failed` (audio cleared unless kept) and one with fewer failures goes first. A refused connection or a
@@ -139,7 +140,7 @@ wins; fix this page.
 ## In progress
 **SPK-001 extraction (owner's laptop, owner-run):** dev and eval audio are installed on D: (junctions at `data/private/spk-001/sandi-corpus-2025` and `.../wav`); 312 of 8,825 recordings are extracted (`features.jsonl`, `--no-language`). Measured at 8 recogniser threads: 62.1 min of audio in 41.1 min (0.66 per minute of audio), so about 2 days for dev plus eval and about 7 for train. Start or resume with `cd apps\api; uv run python -m app.speaking.spk001 run ..\..\data\private\spk-001\sandi-corpus-2025\sandi-corpus-2025 --asr-url http://localhost:8050 --no-language --hours 8` (needs the `asr` container up with `ASR_THREADS=8` in the owner's private override and a pulled `main` with the `run` PR merged). The owner said on 30 Nov that this was heavier than expected: it is optional research, the exam comes first, and pausing it costs nothing. T4 (the model, evaluation and report) is the owner's. A GPU notebook for train was discussed (needs the licence clause on notebooks confirmed, `ASR_DEVICE` and `ASR_COMPUTE` settings and a check that GPU features match the laptop's); nothing built.
 
-Otherwise nothing on a branch. Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
+Writing 2.12 part 2 is merged (#168: five band methods compared, the per-criterion descriptor model, `scorer.yaml` `method` and `descriptors`, the served band); it was run end to end on
 synthetic essays only, and the measurement waits on the owner's examiner-banded essays (`dolater.md`, Phase 2, has the commands).
 
 ## Open from the code review (28 Nov, none urgent)
@@ -153,7 +154,7 @@ synthetic essays only, and the measurement waits on the owner's examiner-banded 
 0. **Owner:** find a trained rater, even one who marks a few recordings asynchronously (`dolater.md`, Speaking 5.10): until then the rater page is untried by a person and the 5.11 range has nothing to be measured against. Take a full three-part test (at least 2 minutes of speech, "giữ bản ghi" ticked) and press "Ước lượng band (thử nghiệm)". Then read and sign the Speak & Improve licence (email draft in `dolater.md`); after that the agent writes the corpus adapter (needs its folder layout) and the owner times `extract` on Dev plus Eval (70 h; the owner's 8 GB laptop, host outside Docker).
 1. The owner edits the five draft tests (`data/speaking/tests/`) and takes two full tests on `/noi/thi`; rated mocks are
    recorded with `--criteria`; about 20 typed references give 5.1's word error rate (`dolater.md`).
-2. Next build: **finish the fresh planted run (part 3, 28 cases left, needs free quota), then the learner pages only if it passes**; or the owner's call (5.6's second half, the corpus adapter, waits on your signed licence and its folder layout; CP4b/CP4c/CP6 per `PLAN.md`). 5.3b is built and waits on the owner's notice wording and judgement of 20 points; 5.5 is merged and shut: it waits on the privacy review. The owner tries guided practice for a week, judges 20 hints and checks 5.2's pause counts (`dolater.md`).
+2. **Next CP4b build is step 3**, question-type summaries and the Hôm nay Reading link, when the owner asks for it. 5.3b waits on the owner's notice wording and feedback on 20 points. 5.5 waits on the privacy review. See `dolater.md` for guided practice, hint and pause checks.
 
 ## Next
 1. **Owner first: try 4.3d on a real test** (`dolater.md`, section 1, ~40 min): one Cambridge Reading passage under exam
@@ -163,7 +164,7 @@ synthetic essays only, and the measurement waits on the owner's examiner-banded 
 2. **Owner:** confirm the build choices of 4.3d part 2 (`step-4.3d.md`: the first-paste row rule, kept words as saved phrases,
    which words are offered) after a real test or two.
    Spec-sized PR. Better after step 1, so part 2 builds on choices the owner has confirmed.
-3. Then, in `PLAN.md` order: CP4b on the bank's own questions, with skill tags in the same call (`step-4.3e.md` part 1), CP4c exam details, CP2b planted test, the CP6 report, phase 5
+3. Then, in `PLAN.md` order: CP4b step 3, CP4c exam details, CP2b planted test, the CP6 report, phase 5
    Speaking. The owner may reorder.
 
 ## Waiting on the owner (not on a build)

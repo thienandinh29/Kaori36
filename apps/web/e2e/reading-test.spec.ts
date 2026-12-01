@@ -76,6 +76,16 @@ test("a timed test is answered, submitted and marked without feedback before", a
               key: "FALSE",
               evidence: ["Honey bees live in large colonies."],
               at_seconds: 20,
+              trap: "true_for_false",
+              explanation: {
+                key: {
+                  why_vi:
+                    "Bài đọc nêu ong mật sống thành đàn lớn, không sống một mình.",
+                  quotes: ["Honey bees live in large colonies."],
+                },
+                chosen: null,
+                others: [],
+              },
             },
             {
               id: "bees-mcq-1",
@@ -117,6 +127,10 @@ test("a timed test is answered, submitted and marked without feedback before", a
   await expect(result).toContainText("Đúng 1/3 câu");
   await expect(result).toContainText("không phải band IELTS");
   await expect(qs.nth(0)).toContainText("FALSE");
+  await expect(qs.nth(0)).toContainText("Nhầm ĐÚNG với SAI");
+  await expect(qs.nth(0)).toContainText(
+    "Bài đọc nêu ong mật sống thành đàn lớn",
+  );
   await expect(qs.nth(2)).toContainText("bỏ trống");
   await expect(page.locator("mark").first()).toHaveText(
     "Honey bees live in large colonies.",

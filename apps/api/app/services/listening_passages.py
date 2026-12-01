@@ -19,6 +19,7 @@ from fastapi import HTTPException
 from app.engine import bkt
 from app.engine.trace import fmt_p
 from app.listening.passages import LISTENED_KINDS, competency, parts
+from app.reading.feedback import build_feedback, load_explanations
 from app.reading.items import grade, learner_view, presented, to_stored
 from app.services.backend import save_trace
 from app.services.competency_evidence import competency_ids
@@ -137,16 +138,29 @@ class ListeningPassages:
                 raise HTTPException(422, "Có câu trả lời không thuộc bài nghe này.")
             subject, ids = competency_ids(conn, self.reading.cmap)
             names = {c.slug: c.name_vi for c in self.reading.cmap.competencies}
+            passage = titles[slug][1]
+            explanations = load_explanations(conn, learner, [i for i, _ in items])
             out = []
             for item_id, item in items:
                 given = answers.get(item_id)
+                stored_exp = explanations.get(item_id)
                 base = {"id": item_id, "key": key_text(item), "evidence": list(item.evidence)}
                 if given is None or given == "" or given == {}:
-                    out.append(base | {"answer": None, "correct": False})
+                    fb = build_feedback(item, passage, None, False, stored_exp)
+                    out.append(
+                        base
+                        | {
+                            "answer": None,
+                            "correct": False,
+                            "trap": fb.trap,
+                            "explanation": fb.explanation,
+                        }
+                    )
                     continue
                 kept = to_stored(item, given)
                 score = grade(item, kept)
                 correct = score >= 1.0
+                fb = build_feedback(item, passage, kept, correct, stored_exp)
                 slug_c = competency(item.skill)
                 row = conn.execute(
                     "select p_known from mastery where learner_id=%s and concept_id=%s",
@@ -170,12 +184,21 @@ class ListeningPassages:
                 save_trace(conn, learner, subject, trace)
                 conn.execute(
                     "insert into listening_answers(learner_id,item_id,kind,competency,answer,"
-                    "score,correct,p_before,p_after,answered_at) "
-                    "values (%s,%s,'passage',%s,%s,%s,%s,%s,%s,%s)",
+                    "score,correct,p_before,p_after,answered_at,trap) "
+                    "values (%s,%s,'passage',%s,%s,%s,%s,%s,%s,%s,%s)",
                     (learner, item_id, slug_c, json.dumps(kept), score, correct, before, after,
-                     now),
+                     now, fb.trap),
                 )  # fmt: skip
-                out.append(base | {"answer": given, "correct": correct, "competency": slug_c})
+                out.append(
+                    base
+                    | {
+                        "answer": given,
+                        "correct": correct,
+                        "competency": slug_c,
+                        "trap": fb.trap,
+                        "explanation": fb.explanation,
+                    }
+                )
         return {
             "slug": slug,
             "correct": sum(x["correct"] for x in out),
