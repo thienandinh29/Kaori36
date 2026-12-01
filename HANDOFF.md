@@ -7,6 +7,8 @@ wins; fix this page.
 **Last updated:** 30 Nov 2026, `main` at `c184c68` (#185 SPK-001 `run`, #186 Writing signal quality fixes merged); CP4b part 3 planted run completed 40/40 (`meets_bar: true`) on `data/cp4b-part3-planted-run`.
 
 ## Just finished
+- **CP2b runner and 100-case draft** (1 Dec, `specs/listening-reading/step-4.2g.md`): the draft is ready
+  for expert review before the live blind check. Each usable reply is saved for resume. The evaluation is unmeasured.
 - **Speaking 5.3b, the model's feedback** (#169, 28 Nov; migration `0053`): on a result page, "Nhận xét bằng AI" under an answer with a transcript and 15 s of speech (owner only): a notice first (**a draft, labelled "Bản nháp": set its wording**, `dolater.md`), then the worker writes 2–5 points through the gateway (task `speaking_feedback`), each quoting the transcript; code drops a point whose quote is not an exact substring, a missing-ending point and any talk of a band. Never a score, never evidence. Run for real on a synthetic transcript (4 points, US$0.002); whether the points are right is the owner's judgement of 20 (`dolater.md`).
 - **Pronunciation retry cap** (#166, 28 Nov; migration `0052`): a recording the service answered 5xx or 429 to, or hung on, is counted; the
   third failure marks it `failed` (audio cleared unless kept) and one with fewer failures goes first. A refused connection or a
