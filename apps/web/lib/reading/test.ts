@@ -1,6 +1,11 @@
 // Timed Reading tests (specs/listening-reading/step-4.3b.md), decoded strictly; time helpers are pure.
 import { DataError, record, string } from "@/lib/decode";
 import {
+  parseItemExplanation,
+  parseOptionalTrap,
+  type ItemExplanation,
+} from "./explanation";
+import {
   parseText,
   type Answer,
   type Question,
@@ -18,6 +23,8 @@ export interface TestResultItem {
   key: string;
   evidence: string[];
   atSeconds: number | null;
+  trap: string | null;
+  explanation: ItemExplanation | null;
 }
 export interface TestResult {
   correct: number;
@@ -66,6 +73,8 @@ export function parseTestResult(value: unknown): TestResult {
         key: string(i.key),
         evidence: i.evidence.map(string),
         atSeconds: i.at_seconds === null ? null : count(i.at_seconds),
+        trap: parseOptionalTrap(i.trap),
+        explanation: parseItemExplanation(i.explanation),
       };
     }),
   };

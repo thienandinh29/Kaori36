@@ -15,7 +15,7 @@ const allowedEnglish = new RegExp(
     `lessons|lessons/${SLUG}|lessons/${SLUG}/checkpoints|` +
     `pronunciation/prompts|recordings|recordings/${UUID}|recordings/${UUID}/audio|recordings/${UUID}/labels|reading/review|reading/review/${SLUG}|reading/review/texts/${SLUG}|` +
     `rechecks/next|rechecks/${UUID}/answer|today|today/week|maps|vocab/search|` +
-    `reading/texts|reading/texts/${SLUG}|reading/texts/${SLUG}/tests|reading/tests/${UUID}/submit|reading/items/${SLUG}/answer|` +
+    `reading/texts|reading/texts/${SLUG}|reading/texts/${SLUG}/tests|reading/tests/${UUID}/submit|reading/items/${SLUG}/answer|reading/items/${SLUG}/explanation-flag|` +
     `reading/own-tests|reading/own-tests/summary|reading/own-tests/${UUID}|reading/own-tests/${UUID}/confirm|reading/own-tests/${UUID}/words|` +
     `listening/texts|listening/texts/${SLUG}|listening/passages|listening/passages/${SLUG}|listening/passages/${SLUG}/audio/[0-9]{1,3}|listening/passages/${SLUG}/submit|listening/items/${SLUG}/audio|listening/items/${SLUG}/answer|` +
     `shadowing/texts|shadowing/texts/${SLUG}|vocab/say|vocab/say/status|vocab/say/focus|` +

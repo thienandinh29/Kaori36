@@ -1,7 +1,7 @@
 # Spec: Listening and Reading (phase 4 of `docs/v2/plan-english-pack.md`)
 
-Document only: nothing here is built. IELTS-style Reading and Listening practice from **open-licensed texts**, with questions
-generated ahead, **answered blind by a model of a different family**, and **reviewed by the owner** before any learner sees them.
+IELTS-style Reading and Listening practice from **open-licensed texts**, with questions generated ahead, **answered blind by
+a model of a different family**, and **reviewed by the owner** before any learner sees them. See `tasks.md` for implementation status.
 The pack's principle holds: the LLM writes and explains, code and a second model check, the engine decides what comes next.
 
 ## What the learner sees
@@ -11,7 +11,9 @@ highlighted, and a Vietnamese explanation drawn from that sentence (CP4b below: 
 answer was tempting). Everything generated is labelled "Bản nháp tự động" until the
 owner has reviewed it.
 
-## Why the wrong answer tempted you (CP4b; specified 20 Nov 2026, not built)
+## Why the wrong answer tempted you (CP4b)
+
+The planted test and blind trap check are recorded in `step-4.3f.md`. The learner pages and flag are implemented in `step-4.3g.md`. The question-type summaries and Hôm nay link are step 3.
 From the owner's research on IELTS platforms (20 Nov 2026, Bronze: a report with citations to check). Learners rate a bare key
 ("Correct: C") as the weakest feedback and ask for the trap to be named: NOT GIVEN against FALSE, a word copied from the passage, a
 paraphrase missed. Whether naming the trap raises *later* accuracy, rather than satisfaction, is not shown by any trial the report
@@ -23,7 +25,7 @@ cites, so it is a hypothesis we record, never a promise.
 - **Right:** why the key is right, in a sentence; the other options' explanations one tap away ("Vì sao các lựa chọn khác sai?").
 - Labelled "Giải thích tự động, đã kiểm tra chéo bằng máy; chưa được giáo viên duyệt". "Giải thích này sai?" hides it for the
   learner and records a flag (Bronze feedback; a flag can hide an explanation, never promote one).
-- **No explanation passed its checks:** the question is still served, with the deciding sentence only (as today).
+- **No explanation passed its checks:** the question is still served with the deciding sentence, plus any applicable trap the code can classify.
 
 **The traps** (a closed list; code refuses any other):
 
@@ -65,8 +67,8 @@ good ones. Bar: the checker catches ≥ 18/20 with ≤ 2/20 false alarms (the ba
 teacher's sample of 30 shown explanations (Gold, the portal) gives the escape rate with its upper bound (`validation/gate.py`).
 
 **Question types and traps over time:**
-- `reading_answers` and `listening_answers` gain a nullable `trap` (the trap of the chosen wrong answer, by code from the stored
-  explanation or the rules above). Additive migration with the new `reading_explanations` table.
+- `reading_answers` and `listening_answers` gain a nullable `trap` (the trap of the chosen wrong answer, from a blind-checked
+  explanation or the code rules above). Migration `0057` adds these columns and the learner flags.
 - "Theo dạng câu hỏi" on `/doc`: per type (T/F/NG, multiple choice, completion, headings), last 30 days: answers, right, the share
   with an exact 95% interval, and the most frequent trap ("Bạn hay nhầm SAI với KHÔNG CÓ THÔNG TIN: 5 trong 8 lần sai"). From 5
   answers per type; fewer is "chưa đủ dữ liệu".

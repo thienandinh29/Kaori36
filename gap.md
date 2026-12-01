@@ -47,7 +47,7 @@ the owner's request for it; fix them in one small pull request, each to what the
   The live run has no results yet.
 - **No phase gate is measured.** Every gate waits on the owner or a reviewer. Do not write "passed", "verified" or "accurate" for
   any gate until its measured number is in `evals/` and the bar is met.
-- **CP4b part 3's fresh planted run finished 40 of 40 on 30 Nov and met the planted-test bar** (`evals/baselines/reading-explain-planted-2.json`: caught 20/20 [83%–100%], false alarms 1/20 [0%–25%], trap keep 7/12 = 58% [28%–85%]). Planted faults are easier than model faults (necessary, not sufficient) and the trap-keep interval is wide on 12 traps; explanation/tag correctness still waits on a teacher's Gold sample. Learner pages (step 2) are unblocked pending the owner's go.
+- **CP4b part 3's fresh planted run finished 40 of 40 on 30 Nov and met the planted-test bar** (`evals/baselines/reading-explain-planted-2.json`: caught 20/20 [83%–100%], false alarms 1/20 [0%–25%], trap keep 7/12 = 58% [28%–85%]). Planted faults are easier than model faults and the trap-keep interval is wide on 12 traps. Step 2 has learner pages and flags (`step-4.3g.md`). In a fresh database, both approved questions from the committed bank have disputed `item_ok` labels, so the serving rule excludes both. Explanation and tag correctness still waits on a teacher's Gold sample.
 - **Backup free checker retired:** `dots-studio/dots-3-note-preview:free` returns HTTP 404 on OpenRouter (observed 30 Nov).
 - **Content is draft** until a teacher reviews it; checks are Bronze or Silver, never Gold.
 - **One learner.** N-of-1 data supports no general claim; reports say so.

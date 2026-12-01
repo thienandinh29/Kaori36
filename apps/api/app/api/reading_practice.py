@@ -24,6 +24,12 @@ class Learner(BaseModel):
     learner_id: str = Field(min_length=1, max_length=200)
 
 
+class ExplanationFlag(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    learner_id: str = Field(min_length=1, max_length=200)
+    reason: str | None = Field(default=None, max_length=300)
+
+
 class TestAnswer(BaseModel):
     model_config = ConfigDict(extra="forbid")
     answer: Answer
@@ -64,6 +70,12 @@ def create_router(practice: ReadingPractice) -> APIRouter:
         body: ReadingAnswer, item_id: Annotated[str, Path(max_length=120)]
     ) -> dict[str, Any]:
         return practice.answer(body.learner_id, item_id, normalise(body.answer))
+
+    @router.post("/reading/items/{item_id}/explanation-flag")
+    def flag_explanation(
+        body: ExplanationFlag, item_id: Annotated[str, Path(max_length=120)]
+    ) -> dict[str, Any]:
+        return practice.flag_explanation(body.learner_id, item_id, body.reason)
 
     # Timed tests (specs/listening-reading/step-4.3b.md)
     @router.post("/reading/texts/{slug}/tests")

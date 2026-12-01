@@ -2581,6 +2581,50 @@ details[data-testid="all-issues"] > summary {
   border-left: 3px solid var(--forest);
   background: #f5f2e8;
 }
+.en-explain-box {
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #faf9f4;
+}
+.en-explain-trap {
+  margin: 0 0 8px;
+}
+.en-explain-badge {
+  font-size: 12px;
+  margin: 0 0 8px;
+}
+.en-explain-section {
+  margin: 8px 0;
+}
+.en-explain-quote {
+  margin: 4px 0 8px;
+  padding: 6px 10px;
+  border-left: 3px solid var(--forest);
+  background: #f5f2e8;
+}
+.en-explain-others {
+  margin: 8px 0;
+}
+.en-explain-others summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.en-explain-others ul {
+  margin: 8px 0 0;
+  padding-left: 18px;
+}
+.en-explain-others li {
+  margin-bottom: 8px;
+}
+.en-explain-actions {
+  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
 
 /* The Speaking examiner test (specs/speaking/step-5.4a.md): calm, nothing judged while speaking. */
 .nt-exam-head {

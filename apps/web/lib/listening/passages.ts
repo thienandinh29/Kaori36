@@ -1,5 +1,10 @@
 // Listening to a Reading passage, then its approved questions (specs/listening-reading/step-4.4c.md).
 import { DataError, record, string } from "@/lib/decode";
+import {
+  parseItemExplanation,
+  parseOptionalTrap,
+  type ItemExplanation,
+} from "@/lib/reading/explanation";
 import { question, type Answer, type Question } from "@/lib/reading/practice";
 
 /** How many times the whole passage may be played: IELTS plays once, practice allows twice. */
@@ -30,6 +35,8 @@ export interface PassageResultItem {
   correct: boolean;
   key: string;
   evidence: string[];
+  trap: string | null;
+  explanation: ItemExplanation | null;
 }
 export interface PassageResult {
   correct: number;
@@ -93,6 +100,8 @@ export function parsePassageResult(value: unknown): PassageResult {
       correct: bool(i.correct),
       key: string(i.key),
       evidence: list(i.evidence).map(string),
+      trap: parseOptionalTrap(i.trap),
+      explanation: parseItemExplanation(i.explanation),
     };
   });
   const out = {

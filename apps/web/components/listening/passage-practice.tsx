@@ -12,6 +12,7 @@ import { paragraphsOf, type Answer } from "@/lib/reading/practice";
 import { vi } from "@/messages/vi";
 import { Problem } from "@/components/english/problem";
 import { useLearner } from "@/components/english/use-learner";
+import { ExplanationBox } from "@/components/reading/explanation-box";
 import { Input, Prompt, shown } from "@/components/reading/reading-test";
 
 const t = vi.english.listeningPassage;
@@ -139,12 +140,21 @@ export function PassagePractice({ slug }: { slug: string }) {
                 onChange={(a) => setGiven((g) => ({ ...g, [q.id]: a }))}
               />
               {r && (
-                <p
-                  className={`en-feedback ${r.correct ? "is-right" : "is-wrong"}`}
-                >
-                  {r.correct ? t.right : t.wrong} {t.yours}:{" "}
-                  {shown(q, r.answer)} · {t.key}: <strong>{r.key}</strong>
-                </p>
+                <>
+                  <p
+                    className={`en-feedback ${r.correct ? "is-right" : "is-wrong"}`}
+                  >
+                    {r.correct ? t.right : t.wrong} {t.yours}:{" "}
+                    {shown(q, r.answer)} · {t.key}: <strong>{r.key}</strong>
+                  </p>
+                  <ExplanationBox
+                    learnerId={learner}
+                    itemId={q.id}
+                    correct={r.correct}
+                    trap={r.trap}
+                    explanation={r.explanation}
+                  />
+                </>
               )}
             </li>
           );

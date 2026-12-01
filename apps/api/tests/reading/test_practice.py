@@ -236,6 +236,7 @@ def test_a_timed_test_grades_once_counts_blanks_wrong_without_evidence(
     assert by_id["bees-headings-1"] == {
         "id": "bees-headings-1", "answer": None, "correct": False,
         "key": by_id["bees-headings-1"]["key"], "evidence": [], "at_seconds": None,
+        "trap": None, "explanation": None,
     }  # fmt: skip
     with pool.connection() as conn:
         rows = conn.execute(

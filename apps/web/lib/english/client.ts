@@ -26,6 +26,10 @@ import {
 } from "@/lib/english/dictionary";
 import { parseMaps, type Maps } from "@/lib/english/maps";
 import {
+  parseFlagResult,
+  type ExplanationFlagResult,
+} from "@/lib/reading/explanation";
+import {
   parseAnswer,
   parseText,
   parseTexts,
@@ -721,6 +725,21 @@ export function englishClient(fetcher: Fetch = (...a) => fetch(...a)) {
           learner_id: learnerId,
           answer,
         }),
+      );
+    },
+    async flagReadingExplanation(
+      learnerId: string,
+      itemId: string,
+      reason?: string,
+    ): Promise<ExplanationFlagResult> {
+      return parseFlagResult(
+        await post(
+          `reading/items/${encodeURIComponent(itemId)}/explanation-flag`,
+          {
+            learner_id: learnerId,
+            ...(reason ? { reason } : {}),
+          },
+        ),
       );
     },
     async maps(learnerId: string): Promise<Maps> {
