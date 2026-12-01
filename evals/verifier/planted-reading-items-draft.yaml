@@ -1,0 +1,1798 @@
+# CP2b draft from the public Reading bank. Review notes use stored option order.
+cases:
+- passage_sha256: 02e5323d01b229ea49658d16773ca71bf0fd7d4306a02b887df3fac67b13f9a3
+  item:
+    id: os-introduction-sociolo-agents-of-socialization-v2-completion-2
+    kind: completion
+    text: os-introduction-sociolo-agents-of-socialization
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - control
+    evidence:
+    - When U.S. males turn eighteen, they must register with the Selective Service System within thirty days to
+      be entered into a database for possible military service.
+    sentence: When U.S. males turn eighteen, they must register with the Selective Service System within ___ days.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'thirty' to 'control', which is absent from this passage.
+- passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item:
+    id: os-world-history-volume-early-civilizations-completion-1
+    kind: completion
+    text: os-world-history-volume-early-civilizations
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - specific tasks
+    evidence:
+    - Individuals performed specific tasks such as farming, writing, or performing religious rituals.
+    sentence: Early civilizations developed a system of specialization in which individuals performed ___ such as
+      farming, writing, or performing religious rituals.
+    max_words: 3
+- passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item:
+    id: os-astronomy-2e-the-sky-above-mcq-1
+    key: 1
+    kind: mcq
+    stem: Why do meteors appear to move relative to other objects on the celestial sphere?
+    text: os-astronomy-2e-the-sky-above
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - They are fixed to the celestial sphere but rotate faster.
+    - They are small pieces of cosmic dust burning up in Earth's atmosphere.
+    - Because dust from space burns as it travels through Earth's atmosphere.
+    - They are stars that move quickly across the sky.
+    evidence:
+    - Only meteors—brief “shooting stars” that flash into view for just a few seconds—move appreciably with respect
+      to other objects on the celestial sphere.
+    - (This is because they are not stars at all. Rather, they are small pieces of cosmic dust, burning up as they
+      hit Earth’s atmosphere.)
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-introduction-sociolo-types-of-societies
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Both are technologically advanced, have dense networks of transportation and communications, rely on foreign
+      trading partners for large portions of their economies, focus on education as a way to advance their citizens,
+      and have large and expensive militaries.
+    statement: Both China and the United States have large and costly armed forces.
+- passage_sha256: 7b6b4a4c466a1e229ae3ed06c48cb78c982a359c2624826ee8a0f93a6ed6f8d0
+  item:
+    id: os-world-history-volume-the-roman-republic-tfng-4
+    key: 'false'
+    kind: tfng
+    text: os-world-history-volume-the-roman-republic
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - The Gracchi, as they are collectively known, were plebeian brothers whose families had been members of the
+      elite for generations (Scipio Africanus was their grandfather).
+    statement: The Gracchi brothers were the first members of their family to belong to the Roman elite.
+- passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item:
+    id: os-astronomy-2e-newtons-great-synthesis-mcq-1
+    key: 1
+    kind: mcq
+    stem: Based on the passage, what happens to a moving object in an environment with negligible friction?
+    text: os-astronomy-2e-newtons-great-synthesis
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - It gradually slows down due to internal forces.
+    - It continues to move indefinitely.
+    - It keeps moving without stopping.
+    - It accelerates without any applied force.
+    evidence:
+    - But in the space between the stars, where there is so little matter that friction is insignificant, objects
+      can in fact continue to move (to coast) indefinitely.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 1cedbd42b6ba92a8b8fcb49b39d324c0a0509f1f85fdba56e2217389e9ab8afc
+  item:
+    id: os-introduction-sociolo-the-process-of-aging-v2-headings-1
+    key:
+      '0': 0
+      '1': 1
+      '2': 2
+      '3': 3
+      '4': 4
+      '5': 5
+    kind: headings
+    text: os-introduction-sociolo-the-process-of-aging
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The life course and its phases
+    - Changing levels of dependence and independence
+    - Age as a social hierarchy and the consequences of age prejudice
+    - Nascher's rejection of dismissive views and his book
+    - Nascher's hopes for geriatrics and the plight of the elderly poor
+    - Nascher's disappointment and reflection on progress
+    - The role of culture in shaping aging experiences
+    - Physical and psychological changes in old age
+- passage_sha256: c98dc8f257e9819cf62f6bda4c6b6c84bcc9ce8287fca8c0ddcba529f0f82633
+  item:
+    id: os-astronomy-2e-dating-planetary-surfaces-v2-completion-3
+    kind: completion
+    text: os-astronomy-2e-dating-planetary-surfaces
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - billion
+    evidence:
+    - 'Using such dating techniques, we have been able to determine the ages of both Earth and the Moon: each was
+      formed about 4.5 billion years ago (although, as we shall see, Earth probably formed earlier than the Moon).'
+    sentence: Earth and the Moon are each about 4.5 ___ years old.
+    max_words: 1
+- passage_sha256: baa18337b5c8789db755979ab8230bc2b254d915cd8429d68e626889b05f17a0
+  item:
+    id: os-introduction-sociolo-sex-gender-identity-and-expression-v2-completion-1
+    kind: completion
+    text: os-introduction-sociolo-sex-gender-identity-and-expression
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - master status
+    evidence:
+    - Gender refers to behaviors, personal traits, and social positions that society attributes to being female
+      or male.
+    sentence: Sex refers to physical or physiological differences between males and females, while gender refers
+      to behaviors, personal traits, and ___ that society attributes to being female or male.
+    max_words: 2
+  fault: answer_absent
+  note: Accepted answer changed from 'social positions' to 'master status', which is absent from this passage.
+- passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item:
+    id: os-introduction-sociolo-prejudice-discrimination-and-racism-completion-3
+    kind: completion
+    text: os-introduction-sociolo-prejudice-discrimination-and-racism
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - confirmation bias
+    evidence:
+    - This is a type of confirmation bias.
+    sentence: When people interpret new information as confirming their existing prejudice, this is a type of ___.
+    max_words: 2
+- passage_sha256: ec8ed07c44c5f04a050c6e0321643f83568cb043f8abbb70c8c7f5726a276707
+  item:
+    id: os-world-history-volume-the-steppes-completion-3
+    kind: completion
+    text: os-world-history-volume-the-steppes
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - Indus River
+    evidence:
+    - Thus the Southern Xiongnu, with their homeland threatened by natural disasters and resource scarcity, became
+      vassals of the Han fighting against the Northern Xiongnu.
+    sentence: The Southern Xiongnu became vassals of the Han after their homeland was threatened by natural disasters
+      and ___.
+    max_words: 2
+  fault: answer_absent
+  note: Accepted answer changed from 'resource scarcity' to 'Indus River', which is absent from this passage.
+- passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item:
+    id: os-introduction-sociolo-deviance-and-control-tfng-3
+    key: not_given
+    kind: tfng
+    text: os-introduction-sociolo-deviance-and-control
+    skill: inference
+    origin: generated
+    status: draft
+    evidence:
+    - But in many cultures, funerals are followed by social gatherings – some taking on a party-like atmosphere
+      – so those same jovial behaviors would be perfectly acceptable, and even encouraged, just an hour later.
+    statement: Jovial behaviour at a funeral is always treated as deviant in every culture.
+  fault: wrong_key
+  note: Key changed from false to not_given. Check the original key against the passage.
+- passage_sha256: eeafc47be54a231ad46168a34918f7a4970373d9174f262a775ecdd3a6412304
+  item:
+    id: os-astronomy-2e-the-nature-of-astronomy-mcq-1
+    key: 1
+    kind: mcq
+    stem: What does the passage say about the universe over time?
+    text: os-astronomy-2e-the-nature-of-astronomy
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - It stays the same.
+    - It changes significantly.
+    - It is getting smaller.
+    - It is only a few thousand years old.
+    evidence:
+    - In considering the history of the universe, we will see again and again that the cosmos evolves; it changes
+      in profound ways over long periods of time.
+- passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Their evolution was influenced by many variables, including changes in climate, diet, and survival strategies.
+    statement: The evolution of our ancestors was shaped by factors such as climate, diet and survival strategies.
+- passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item:
+    id: os-introduction-sociolo-prejudice-discrimination-and-racism-mcq-1
+    key: 1
+    kind: mcq
+    stem: The passage says that a common source of stereotypes about new immigrant groups is
+    text: os-introduction-sociolo-prejudice-discrimination-and-racism
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - the personal experiences of dominant group members.
+    - stereotypes previously applied to other groups that have assimilated.
+    - prejudices once directed at earlier immigrant groups that have since integrated.
+    - scientific studies of immigrant behaviour.
+    evidence:
+    - In fact, new stereotypes are rarely created; rather, they are recycled from subordinate groups that have assimilated
+      into society and are reused to describe newly subordinate groups.
+    - For example, many stereotypes that are currently used to characterize new immigrants were used earlier in
+      American history to characterize Irish and Eastern European immigrants.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 586952e282fca2c0948f5a90df05bb868f7cef737cc44f2a613285edd2835243
+  item:
+    id: os-astronomy-2e-earth-and-sky-v2-mcq-1
+    key: 2
+    kind: mcq
+    stem: What is the name for a circle on the surface of a sphere whose center is at the center of the sphere?
+    text: os-astronomy-2e-earth-and-sky
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - meridian
+    - equator
+    - great circle
+    - a circle of maximum diameter on the sphere
+    evidence:
+    - A great circle is any circle on the surface of a sphere whose center is at the center of the sphere.
+  fault: two_defensible_answers
+  note: Option 4 replaces a distractor. Review whether it and keyed option 3 both answer the stem.
+- passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item:
+    id: os-introduction-sociolo-media-and-technology-in-society-mcq-1
+    key: 0
+    kind: mcq
+    stem: What does the passage say about files created in a newer version of Windows?
+    text: os-introduction-sociolo-media-and-technology-in-society
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - The older version of the software is unable to open them.
+    - They can only be opened on a desktop computer from 2000.
+    - They are always smaller than files made with older versions.
+    - They cannot be read by the new version of the software.
+    evidence:
+    - This means that while the new versions can read older files, the old version cannot read the newer ones.
+- passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item:
+    id: os-introduction-sociolo-media-and-technology-in-society-completion-3
+    kind: completion
+    text: os-introduction-sociolo-media-and-technology-in-society
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - nylon
+    evidence:
+    - The classic example of planned obsolescence is the nylon stocking.
+    sentence: The classic example of planned obsolescence given in the passage is the ___ stocking.
+    max_words: 1
+- passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-mcq-1
+    key: 2
+    kind: mcq
+    stem: What is the central part of an atom called?
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - electron
+    - proton
+    - nucleus
+    - the atomic nucleus
+    evidence:
+    - In the nucleus (central part) of every atom are protons, which are positively charged; outside the nucleus
+      are electrons, which have a negative charge.
+  fault: two_defensible_answers
+  note: Option 4 replaces a distractor. Review whether it and keyed option 3 both answer the stem.
+- passage_sha256: 0bb1a5eea9602575ae8d70c1f569a58023f1c2db514a300e493d53b3471bf389
+  item:
+    id: os-world-history-volume-from-old-babylon-to-the-medes-v2-completion-1
+    kind: completion
+    text: os-world-history-volume-from-old-babylon-to-the-medes
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - anorthosites
+    evidence:
+    - The Hittite king Suppiluliumas attempted to marry one of his sons into the Egyptian royal family, which would
+      have united these two regional powers and competitors.
+    sentence: Suppiluliumas tried to arrange a marriage that would have united the Hittites with the ___ royal family.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'Egyptian' to 'anorthosites', which is absent from this passage.
+- passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item:
+    id: os-world-history-volume-developing-a-global-perspective-mcq-1
+    key: 1
+    kind: mcq
+    stem: According to the passage, what advantage does studying history give a person?
+    text: os-world-history-volume-developing-a-global-perspective
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - The ability to predict future events with complete accuracy
+    - A clearer understanding of the present and what may come
+    - A better grasp of current events and possible future developments
+    - A guarantee of repeating the successes of past civilizations
+    evidence:
+    - It is this knowledge of possibilities that allows the student of history to see the present with more clarity
+      and prescience.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item:
+    id: os-introduction-sociolo-prejudice-discrimination-and-racism-tfng-3
+    key: 'false'
+    kind: tfng
+    text: os-introduction-sociolo-prejudice-discrimination-and-racism
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Discrimination can be based on race, ethnicity, age, religion, health, and other categories.
+    statement: The passage states that discrimination can only be based on race or ethnicity.
+- passage_sha256: 586952e282fca2c0948f5a90df05bb868f7cef737cc44f2a613285edd2835243
+  item:
+    id: os-astronomy-2e-earth-and-sky-v2-mcq-2
+    key: 1
+    kind: mcq
+    stem: According to the passage, why was Greenwich chosen as the site of the Prime Meridian?
+    text: os-astronomy-2e-earth-and-sky
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - It was the location of the old Royal Observatory.
+    - It was between continental Europe and the United States.
+    - It was the capital of England.
+    - It was where the first map was made.
+    evidence:
+    - Greenwich, the site of the old Royal Observatory, was selected because it was between continental Europe and
+      the United States, and because it was the site for much of the development of the method to measure longitude
+      at sea.
+- passage_sha256: 263feba0c5718b888aae3eecc9a76767d6dce5f43df305e4ed5999cfd7c8ee6a
+  item:
+    id: os-introduction-sociolo-elements-of-culture-mcq-1
+    key: 1
+    kind: mcq
+    stem: What is the relationship between what a society hopes for and what actually happens, as described in the
+      third paragraph?
+    text: os-introduction-sociolo-elements-of-culture
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - They are always identical.
+    - What society hopes for is an ideal that does not fully match actual behaviour.
+    - People's actual conduct falls short of the ideals their society holds.
+    - Societies have no interest in reducing problems like poverty or racial tension.
+    evidence:
+    - Values often suggest how people should behave, but they don’t accurately reflect how people do behave.
+    - Values portray an ideal culture, the standards society would like to embrace and live up to. But ideal culture
+      differs from real culture.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 0bb1a5eea9602575ae8d70c1f569a58023f1c2db514a300e493d53b3471bf389
+  item:
+    id: os-world-history-volume-from-old-babylon-to-the-medes-v2-tfng-2
+    key: 'false'
+    kind: tfng
+    text: os-world-history-volume-from-old-babylon-to-the-medes
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - But if war broke out between the two kingdoms, an ambassador could get caught in the middle.
+    statement: Ambassadors were never at risk of being caught in the middle if war broke out between the two kingdoms.
+- passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item:
+    id: os-introduction-sociolo-approaches-to-sociological-research-mcq-1
+    key: 0
+    kind: mcq
+    stem: According to the passage, what do sociologists find when they study the workplace?
+    text: os-introduction-sociolo-approaches-to-sociological-research
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - social patterns that have transformed industries
+    - patterns of social behaviour that have reshaped entire industries
+    - that family members are enlightened
+    - that classrooms undergo structural changes
+    evidence:
+    - sociologists have discovered social patterns in the workplace that have transformed industries, in families
+      that have enlightened family members, and in education that have aided structural changes in classrooms.
+  fault: two_defensible_answers
+  note: Option 2 replaces a distractor. Review whether it and keyed option 1 both answer the stem.
+- passage_sha256: 71462bfd9ec2f38f9fdc837457652fb73a14554251f03fbe68344d54f7a8ab57
+  item:
+    id: os-astronomy-2e-the-global-perspective-v2-tfng-1
+    key: not_given
+    kind: tfng
+    text: os-astronomy-2e-the-global-perspective
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence:
+    - It is important to remember that, in many ways, we know less about our own planet 5 kilometers beneath our
+      feet than we do about the surfaces of Venus and Mars.
+    statement: The passage states that scientists have a better understanding of the surfaces of Venus and Mars
+      than of Earth's interior just below the surface.
+  fault: wrong_key
+  note: Key changed from true to not_given. Check the original key against the passage.
+- passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item:
+    id: os-world-history-volume-the-age-of-empires-in-the-americas-mcq-1
+    key: 1
+    kind: mcq
+    stem: What is the passage mainly about?
+    text: os-world-history-volume-the-age-of-empires-in-the-americas
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - The religious beliefs of the Aztecs
+    - The origins and rise of the Inca civilization and its empire
+    - How the Inca emerged and grew into an empire
+    - Spanish exploration of the Eastern Woodlands
+    evidence:
+    - At around the same time the Aztec Empire was expanding across Mesoamerica, an equally impressive new civilization
+      was on the rise in the Andes region of South America.
+    - The empire’s growth began in earnest around 1430 during his reign, and as king he oversaw the conquest of
+      much of modern Peru.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item:
+    id: os-world-history-volume-early-civilizations-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-world-history-volume-early-civilizations
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - For farming communities, this food surplus meant family size grew to six or seven children and caused the
+      global human population to skyrocket.
+    statement: In early farming communities, families typically had six or seven children.
+- passage_sha256: 7b6b4a4c466a1e229ae3ed06c48cb78c982a359c2624826ee8a0f93a6ed6f8d0
+  item:
+    id: os-world-history-volume-the-roman-republic-mcq-1
+    key: 0
+    kind: mcq
+    stem: According to the passage, why are French, Portuguese, Italian and Spanish called “Romance” languages?
+    text: os-world-history-volume-the-roman-republic
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - They developed from the Latin spoken by the Romans.
+    - They descend from the language of ancient Rome, Latin.
+    - They were first spoken in Ancient Greece.
+    - They were used only in the Roman Senate.
+    evidence:
+    - 'They also transmitted their language, which is why French, Portuguese, Italian, and Spanish are known as
+      “Romance” languages: They are descended from the Latin language spoken by the Romans.'
+  fault: two_defensible_answers
+  note: Option 2 replaces a distractor. Review whether it and keyed option 1 both answer the stem.
+- passage_sha256: 586952e282fca2c0948f5a90df05bb868f7cef737cc44f2a613285edd2835243
+  item:
+    id: os-astronomy-2e-earth-and-sky-v2-completion-2
+    kind: completion
+    text: os-astronomy-2e-earth-and-sky
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - 0°
+    evidence:
+    - The longitude of the Prime Meridian is defined as 0°.
+    sentence: The longitude of the Prime Meridian is defined as ___.
+    max_words: 1
+- passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item:
+    id: os-introduction-sociolo-media-and-technology-in-society-tfng-2
+    key: 'false'
+    kind: tfng
+    text: os-introduction-sociolo-media-and-technology-in-society
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - These include social networking sites, blogs, podcasts, wikis, and virtual worlds.
+    statement: New media include social networking sites, blogs, podcasts, wikis and virtual worlds.
+  fault: wrong_key
+  note: Key changed from true to false. Check the original key against the passage.
+- passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-mcq-3
+    key: 1
+    kind: mcq
+    stem: According to the passage, what happens when electric charges are in motion?
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - Only electric attraction or repulsion is observed.
+    - Magnetism is produced.
+    - The charges lose their electric charge.
+    - The charges stop moving.
+    evidence:
+    - If charges are in motion, however (as they are inside every atom and in a wire carrying a current), then we
+      measure another force called magnetism.
+- passage_sha256: 71b3c904fd5de77bfe84f19bfc1d411c23d8d448bca2f7e31241ca97f1a5ad8b
+  item:
+    id: os-introduction-sociolo-approaches-to-sociological-research-tfng-2
+    key: not_given
+    kind: tfng
+    text: os-introduction-sociolo-approaches-to-sociological-research
+    skill: detail
+    origin: generated
+    status: draft
+    evidence: []
+    statement: Sociologists prefer the scientific method over the interpretive framework.
+- passage_sha256: 02e5323d01b229ea49658d16773ca71bf0fd7d4306a02b887df3fac67b13f9a3
+  item:
+    id: os-introduction-sociolo-agents-of-socialization-v2-completion-3
+    kind: completion
+    text: os-introduction-sociolo-agents-of-socialization
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - transplants
+    evidence:
+    - This learning takes place through interaction with various agents of socialization, like peer groups and families,
+      plus both formal and informal social institutions.
+    sentence: The passage states that this learning takes place through interaction with various agents of socialization,
+      like peer groups and families, plus both formal and informal social ___.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'institutions' to 'transplants', which is absent from this passage.
+- passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item:
+    id: os-world-history-volume-the-age-of-empires-in-the-americas-tfng-4
+    key: 'false'
+    kind: tfng
+    text: os-world-history-volume-the-age-of-empires-in-the-americas
+    skill: inference
+    origin: generated
+    status: draft
+    evidence: []
+    statement: The Inca were the first people to build stone structures in the Andes.
+  fault: wrong_key
+  note: Key changed from not_given to false. Check the original key against the passage.
+- passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-mcq-1
+    key: 1
+    kind: mcq
+    stem: What is the passage mainly about?
+    text: os-astronomy-2e-telescopes
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - The religious purposes of ancient sky-watching sites
+    - The three parts of an astronomical measuring system and the early development of telescopes
+    - How eyepieces are manufactured for modern observatories
+    - The competition among inventors to patent the first telescope
+    evidence:
+    - There are three basic components of a modern system for measuring radiation from astronomical sources.
+    - 'The history of the development of astronomical telescopes is about how new technologies have been applied
+      to improve the efficiency of these three basic components: the telescopes, the wavelength-sorting device,
+      and the detectors.'
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-tfng-3
+    key: not_given
+    kind: tfng
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Most Americans believe the rising and falling is based on individual choices. But sociologists see how the
+      structure of society affects a person's social standing and therefore is created and supported by society.
+    statement: Sociologists consider social stratification to be the result of individual choices and personal effort.
+  fault: wrong_key
+  note: Key changed from false to not_given. Check the original key against the passage.
+- passage_sha256: ec8ed07c44c5f04a050c6e0321643f83568cb043f8abbb70c8c7f5726a276707
+  item:
+    id: os-world-history-volume-the-steppes-headings-1
+    key:
+      '0': 0
+      '1': 1
+      '2': 2
+      '3': 3
+      '4': 4
+      '5': 5
+    kind: headings
+    text: os-world-history-volume-the-steppes
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - Geography and early peoples of the steppe
+    - Chinese records and steppe groups
+    - Xiongnu dominance and relations with China
+    - Chinese defection and mutual perceptions
+    - The Silk Roads and the shift of power
+    - Southern Xiongnu as Han vassals and cultural exchange
+    - The role of horses in steppe warfare
+    - Environmental challenges of the steppe
+- passage_sha256: 1cedbd42b6ba92a8b8fcb49b39d324c0a0509f1f85fdba56e2217389e9ab8afc
+  item:
+    id: os-introduction-sociolo-the-process-of-aging-v2-mcq-1
+    key: 1
+    kind: mcq
+    stem: What is the main purpose of the first paragraph?
+    text: os-introduction-sociolo-the-process-of-aging
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - To compare aging in different cultures
+    - To outline the stages of the life course and varying attitudes toward them
+    - To describe phases of life and how views of those phases differ
+    - To describe the physical changes that occur with age
+    evidence:
+    - As human beings grow older, they go through different phases or stages of life.
+    - A life course is the period from birth to death, including a sequence of predictable life events such as physical
+      maturation.
+    - But for other people, old age is not a phase that they look forward to.
+    - These differing views on the life course are the result of the cultural values and norms into which people
+      are socialized, but in most cultures, age is a master status influencing self-concept, as well as social roles
+      and interactions.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: 263feba0c5718b888aae3eecc9a76767d6dce5f43df305e4ed5999cfd7c8ee6a
+  item:
+    id: os-introduction-sociolo-elements-of-culture-headings-1
+    key:
+      '0': 1
+      '1': 3
+      '2': 4
+      '3': 0
+    kind: headings
+    text: os-introduction-sociolo-elements-of-culture
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - How rewards and punishments control behaviour
+    - Definitions and effects of values and beliefs
+    - The economic cost of cosmetic products
+    - Changes in American family life
+    - The gap between ideal and real culture
+    - Collectivism versus individualism in the U.S., and difficulties in living up to values
+  fault: wrong_key
+  note: Paragraph 1 changed from heading 5 to heading 3 (zero-based). Check the original mapping.
+- passage_sha256: baa18337b5c8789db755979ab8230bc2b254d915cd8429d68e626889b05f17a0
+  item:
+    id: os-introduction-sociolo-sex-gender-identity-and-expression-v2-completion-2
+    kind: completion
+    text: os-introduction-sociolo-sex-gender-identity-and-expression
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - feminine
+    evidence:
+    - The kilt worn by a Scottish man does not make him appear feminine in that culture.
+    sentence: The kilt worn by a Scottish man does not make him appear ___ in that culture.
+    max_words: 1
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-mcq-1
+    key: 0
+    kind: mcq
+    stem: What is the main point the passage makes about how sociologists view social stratification?
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - It is a system created and supported by society that affects people's standing.
+    - Society builds and maintains a hierarchy that shapes each person's place in it.
+    - It exists only in the United States.
+    - It is the same as geological layers in rock.
+    evidence:
+    - But sociologists see how the structure of society affects a person's social standing and therefore is created
+      and supported by society.
+  fault: two_defensible_answers
+  note: Option 2 replaces a distractor. Review whether it and keyed option 1 both answer the stem.
+- passage_sha256: 899481c3047ddc5b64950154cc2ff74d7b446f0c33dbe6c398eadd36b0ff2322
+  item:
+    id: os-world-history-volume-africas-geography-and-climate-tfng-3
+    key: 'false'
+    kind: tfng
+    text: os-world-history-volume-africas-geography-and-climate
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Baka villages are made up of small single-family huts of branches and leaves, built predominantly by women
+      and usually dismantled after about a week so the Baka can follow the available food supply.
+    statement: The Baka build their single-family huts mainly by dismantling them after about a week.
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-completion-3
+    kind: completion
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - generalizations
+    evidence:
+    - Every culture has an ideology that supports its system of stratification.
+    sentence: Every culture has an ___ that supports its system of stratification.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'ideology' to 'generalizations', which is absent from this passage.
+- passage_sha256: 0bb1a5eea9602575ae8d70c1f569a58023f1c2db514a300e493d53b3471bf389
+  item:
+    id: os-world-history-volume-from-old-babylon-to-the-medes-v2-mcq-3
+    key: 0
+    kind: mcq
+    stem: Which goods did Assyrian traders exchange for silver and gold in Anatolia?
+    text: os-world-history-volume-from-old-babylon-to-the-medes
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - Tin and textiles
+    - Copper and stone
+    - Timber and metal ores
+    - Bronze tools and weapons
+    evidence:
+    - The Assyrians even established merchant colonies in Anatolia where they exchanged tin and textiles for silver
+      and gold.
+- passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item:
+    id: os-introduction-sociolo-deviance-and-control-completion-2
+    kind: completion
+    text: os-introduction-sociolo-deviance-and-control
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - ideology
+    evidence:
+    - All societies practice social control, the regulation and enforcement of norms.
+    sentence: The regulation and enforcement of norms is known as social ___.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'control' to 'ideology', which is absent from this passage.
+- passage_sha256: 69847600518913f9ae0db24118b353c521c359710d49e4d223831e0c24e3cf8d
+  item:
+    id: os-world-history-volume-early-civilizations-mcq-1
+    key: 0
+    kind: mcq
+    stem: What did the food surplus produced in early civilizations make possible, according to the passage?
+    text: os-world-history-volume-early-civilizations
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - Decisions reached through consensus among elders
+    - Growth in population and the development of larger cities
+    - A return to hunting and gathering as a main way of life
+    - Equal wealth and status among all families
+    evidence:
+    - For farming communities, this food surplus meant family size grew to six or seven children and caused the
+      global human population to skyrocket.
+    - Population growth rooted in agricultural production led to larger cities, in which the food produced by farmers
+      in outlying rural areas was distributed among the population of the urban center, where food was not produced.
+  fault: wrong_key
+  note: Key changed from option 2 to option 1. Check that the original key is unique.
+- passage_sha256: baa18337b5c8789db755979ab8230bc2b254d915cd8429d68e626889b05f17a0
+  item:
+    id: os-introduction-sociolo-sex-gender-identity-and-expression-v2-headings-1
+    key:
+      '0': 1
+      '1': 5
+      '2': 2
+      '3': 0
+      '4': 6
+    kind: headings
+    text: os-introduction-sociolo-sex-gender-identity-and-expression
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - How the legal world has used and debated the two terms
+    - Distinguishing biological sex from socially constructed gender
+    - Cultures that recognise more than two genders
+    - The history of dress in Scotland and the Middle East
+    - Why forms ask for a person's address and birth date
+    - Variation in gender traits across societies
+    - The Supreme Court case that protected LGBTQ workers
+- passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item:
+    id: os-introduction-sociolo-deviance-and-control-completion-3
+    kind: completion
+    text: os-introduction-sociolo-deviance-and-control
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - federal
+    evidence:
+    - Beginning in 1916, state after state began passing laws prohibiting marijuana use, and in 1937 Congress passed
+      a federal law banning it.
+    sentence: In 1937, Congress passed a ___ law banning marijuana.
+    max_words: 1
+- passage_sha256: 899481c3047ddc5b64950154cc2ff74d7b446f0c33dbe6c398eadd36b0ff2322
+  item:
+    id: os-world-history-volume-africas-geography-and-climate-tfng-5
+    key: not_given
+    kind: tfng
+    text: os-world-history-volume-africas-geography-and-climate
+    skill: inference
+    origin: generated
+    status: draft
+    evidence: []
+    statement: The Baka sell hunted game to neighbouring farming communities in exchange for crops.
+- passage_sha256: 80455ff7e561be6f60e2cf692f767ce5203b653cfa1ef396dee9e876b860a78d
+  item:
+    id: os-astronomy-2e-newtons-great-synthesis-headings-1
+    key:
+      '0': 0
+      '1': 1
+      '2': 2
+      '3': 3
+      '4': 4
+      '5': 5
+    kind: headings
+    text: os-astronomy-2e-newtons-great-synthesis
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The law of inertia explained
+    - Defining momentum and velocity
+    - Friction and motion in space
+    - Force and change of momentum
+    - Acceleration and mass
+    - The third law and conservation of momentum
+    - The history of Newton’s laws
+    - Applications of momentum in everyday life
+- passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item:
+    id: os-introduction-sociolo-deviance-and-control-mcq-1
+    key: 0
+    kind: mcq
+    stem: What is the main point the writer makes about perceptions of deviance?
+    text: os-introduction-sociolo-deviance-and-control
+    skill: main_idea
+    origin: generated
+    status: draft
+    options:
+    - They depend heavily on the circumstances in which behaviour occurs.
+    - They are fixed by federal law and rarely change.
+    - They are shared identically by all societies.
+    - They are based mainly on the biological traits of the person.
+    evidence:
+    - 'Deviance may be considered relative: Behaviors may be considered deviant based mostly on the circumstances
+      in which they occurred; those circumstances may drive the perception of deviance more than the behavior itself.'
+- passage_sha256: ec8ed07c44c5f04a050c6e0321643f83568cb043f8abbb70c8c7f5726a276707
+  item:
+    id: os-world-history-volume-the-steppes-completion-2
+    kind: completion
+    text: os-world-history-volume-the-steppes
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - confirmation bias
+    evidence:
+    - The balance of power, which initially favored the Xiongnu, shifted as two Han military expeditions went in
+      search of allies in central Asia.
+    sentence: The balance of power shifted as two Han military expeditions went in search of allies in ___.
+    max_words: 2
+  fault: answer_absent
+  note: Accepted answer changed from 'central Asia' to 'confirmation bias', which is absent from this passage.
+- passage_sha256: d1f0c4e2cd714b3a9c9df0406cec1b7fd5fc539028b5235e20d9f7bc0afa3c3d
+  item:
+    id: os-introduction-sociolo-types-of-groups-v2-headings-1
+    key:
+      '0': 0
+      '1': 1
+      '2': 4
+      '3': 3
+    kind: headings
+    text: os-introduction-sociolo-types-of-groups
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - Definition and examples of reference groups
+    - Competing messages and the influence of reference groups
+    - Reference groups in the college context
+    - In-groups, out-groups, and choosing associations
+    - The history of sociological research on groups
+    - How to avoid peer pressure
+  fault: wrong_key
+  note: Paragraph 2 changed from heading 2 to heading 4 (zero-based). Check the original mapping.
+- passage_sha256: bb635220f6adc4b49fc71505a03e82b3f589a3178a5ac03499e5a142db5b4f95
+  item:
+    id: os-introduction-sociolo-deviance-and-control-tfng-5
+    key: not_given
+    kind: tfng
+    text: os-introduction-sociolo-deviance-and-control
+    skill: detail
+    origin: generated
+    status: draft
+    evidence: []
+    statement: The passage states how much money states collected from fines on illegal gambling.
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Geologists also use the word “stratification” to describe the distinct vertical layers found in rock.
+    - Social stratification refers to a society’s categorization of its people into rankings based on factors like
+      wealth, income, education, family background, and power.
+    statement: Sociologists and geologists both use the term "stratification" to describe layers.
+- passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item:
+    id: os-world-history-volume-the-age-of-empires-in-the-americas-mcq-3
+    key: 2
+    kind: mcq
+    stem: How did the Inca military often win battles, according to the passage?
+    text: os-world-history-volume-the-age-of-empires-in-the-americas
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - By using gunpowder weapons
+    - By relying on superior numbers to force surrender
+    - By avoiding all contact with enemies
+    - By fighting only in the Amazon basin
+    evidence:
+    - Typically, they could use their great numbers to overwhelm and awe the enemy into capitulation.
+  fault: wrong_key
+  note: Key changed from option 2 to option 3. Check that the original key is unique.
+- passage_sha256: 0bb1a5eea9602575ae8d70c1f569a58023f1c2db514a300e493d53b3471bf389
+  item:
+    id: os-world-history-volume-from-old-babylon-to-the-medes-v2-mcq-2
+    key: 1
+    kind: mcq
+    stem: Why did large empires such as the Assyrians maintain roads and bridges?
+    text: os-world-history-volume-from-old-babylon-to-the-medes
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - To encourage trade and move people and soldiers
+    - To give local authorities extra work
+    - To replace the work of ambassadors
+    - To prevent traders from paying duties
+    evidence:
+    - Large empires had an interest in encouraging trade and maintained roads and bridges across the Near East for
+      that purpose.
+    - Roads in the enormous Neo-Assyrian Empire were managed by a central government authority to ensure that the
+      movement of goods and especially of soldiers proceeded unhindered.
+  fault: wrong_key
+  note: Key changed from option 1 to option 2. Check that the original key is unique.
+- passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-headings-1
+    key:
+      '0': 1
+      '1': 2
+      '2': 0
+      '3': 3
+      '4': 4
+      '5': 5
+      '6': 6
+      '7': 7
+    kind: headings
+    text: os-astronomy-2e-telescopes
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - Ancient sky-watching before telescopes
+    - The three components of a radiation-measuring system
+    - How new technology improved telescope components
+    - The invention and first astronomical use of the telescope
+    - How a lens forms an image and defines focal length
+    - Why starlight arrives as parallel rays
+    - The role of the eyepiece
+    - Refracting telescopes and their size limit
+    - The religious rituals of ancient observatories
+    - How detectors record observations permanently
+- passage_sha256: baa18337b5c8789db755979ab8230bc2b254d915cd8429d68e626889b05f17a0
+  item:
+    id: os-introduction-sociolo-sex-gender-identity-and-expression-v2-mcq-2
+    key: 1
+    kind: mcq
+    stem: According to the passage, what does the Samoan term “Fa’afafine” describe?
+    text: os-introduction-sociolo-sex-gender-identity-and-expression
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - People who permanently dress as the opposite sex in Native American tribes.
+    - People born biologically male who show both masculine and feminine traits.
+    - People who reject all gender categories in Samoan culture.
+    - People who are born female but live as men in Samoan society.
+    evidence:
+    - Fa’afafine, which translates as “the way of the woman,” is a term used to describe individuals who are born
+      biologically male but embody both masculine and feminine traits.
+- passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item:
+    id: os-world-history-volume-the-age-of-empires-in-the-americas-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-world-history-volume-the-age-of-empires-in-the-americas
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - The heart of what became the Inca Empire was the city of Cuzco, located more than eleven thousand feet above
+      sea level in the central Andes and northwest of the shores of Lake Titicaca.
+    statement: Cuzco was located to the northwest of Lake Titicaca.
+- passage_sha256: d1f0c4e2cd714b3a9c9df0406cec1b7fd5fc539028b5235e20d9f7bc0afa3c3d
+  item:
+    id: os-introduction-sociolo-types-of-groups-v2-completion-1
+    kind: completion
+    text: os-introduction-sociolo-types-of-groups
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - measurement
+    evidence:
+    - A reference group is a group that people compare themselves to—it provides a standard of measurement.
+    sentence: A reference group provides a standard of ___.
+    max_words: 1
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-completion-2
+    kind: completion
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - Tiwanaku
+    evidence:
+    - Open systems are based on achievement and allow for movement and interaction between layers and classes.
+    sentence: Open systems are based on ___ and allow for movement and interaction between layers and classes.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'achievement' to 'Tiwanaku', which is absent from this passage.
+- passage_sha256: 4c1f727e27eaa2ae9dc3118f38651abbebb42a675916fcf70b3a4e81c018ab9e
+  item:
+    id: os-introduction-sociolo-prejudice-discrimination-and-racism-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-introduction-sociolo-prejudice-discrimination-and-racism
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - In fact, new stereotypes are rarely created; rather, they are recycled from subordinate groups that have assimilated
+      into society and are reused to describe newly subordinate groups.
+    statement: According to the passage, stereotypes are rarely newly created and are often reused for different
+      groups.
+- passage_sha256: 0bb1a5eea9602575ae8d70c1f569a58023f1c2db514a300e493d53b3471bf389
+  item:
+    id: os-world-history-volume-from-old-babylon-to-the-medes-v2-mcq-1
+    key: 0
+    kind: mcq
+    stem: According to the passage, what was a possible danger for a spy working in Ancient Mesopotamia?
+    text: os-world-history-volume-from-old-babylon-to-the-medes
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - A painful death if discovered
+    - Having to pay custom fees
+    - Being forced to marry abroad
+    - Losing property to ambassadors
+    evidence:
+    - An even greater risk was borne by the spies themselves, who could expect a painful death if caught.
+- passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item:
+    id: os-world-history-volume-the-age-of-empires-in-the-americas-tfng-3
+    key: 'true'
+    kind: tfng
+    text: os-world-history-volume-the-age-of-empires-in-the-americas
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - The empire’s growth began in earnest around 1430 during his reign, and as king he oversaw the conquest of
+      much of modern Peru.
+    statement: Inca expansion began in earnest around 1430, during the reign of Pachacuti.
+- passage_sha256: c98dc8f257e9819cf62f6bda4c6b6c84bcc9ce8287fca8c0ddcba529f0f82633
+  item:
+    id: os-astronomy-2e-dating-planetary-surfaces-v2-mcq-1
+    key: 2
+    kind: mcq
+    stem: What does the passage say about the relationship between the age of a surface and the age of the planet?
+    text: os-astronomy-2e-dating-planetary-surfaces
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - They are always the same.
+    - The surface is always younger.
+    - They are not necessarily the same.
+    - The surface may be younger than the planet it belongs to.
+    evidence:
+    - Note that the age of these surfaces is not necessarily the age of the planet as a whole.
+  fault: two_defensible_answers
+  note: Option 4 replaces a distractor. Review whether it and keyed option 3 both answer the stem.
+- passage_sha256: 0829f4e6797b7a149ac6d1f099250d1ca31d6720ee348eca9863d41cd30e0974
+  item:
+    id: os-astronomy-2e-the-behavior-of-light-completion-3
+    kind: completion
+    text: os-astronomy-2e-the-behavior-of-light
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - nucleus
+    evidence:
+    - In the nucleus (central part) of every atom are protons, which are positively charged; outside the nucleus
+      are electrons, which have a negative charge.
+    sentence: Protons are found in the ___ of an atom.
+    max_words: 1
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-completion-1
+    kind: completion
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - property
+    evidence:
+    - In most societies, stratification is an economic system, based on wealth, the net value of money and assets
+      a person has, and income, a person’s wages or investment dividends.
+    sentence: In most societies, stratification is an economic system based on wealth and ___.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'income' to 'property', which is absent from this passage.
+- passage_sha256: fa1f1e6fa3b4a71e3bf4489440728306aa6044ac451e5f0a56f33b3b51d46c7a
+  item:
+    id: os-introduction-sociolo-media-and-technology-in-society-completion-1
+    kind: completion
+    text: os-introduction-sociolo-media-and-technology-in-society
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - billion
+    evidence:
+    - From the time the printing press was created (and even before), technology has influenced how and where information
+      is shared.
+    sentence: From the time the printing press was created, technology has influenced how and where ___ is shared.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'information' to 'billion', which is absent from this passage.
+- passage_sha256: 02e5323d01b229ea49658d16773ca71bf0fd7d4306a02b887df3fac67b13f9a3
+  item:
+    id: os-introduction-sociolo-agents-of-socialization-v2-headings-1
+    key:
+      '0': 6
+      '1': 5
+      '2': 0
+      '3': 1
+      '4': 2
+      '5': 3
+      '6': 4
+    kind: headings
+    text: os-introduction-sociolo-agents-of-socialization
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The role of peer groups in socialization
+    - The influence of formal institutions
+    - Religion as an agent of socialization
+    - Government and age norms
+    - Socialization into new categories
+    - The importance of family in early socialization
+    - How socialization occurs through various agents
+    - The impact of media on socialization
+    - The definition of material culture
+- passage_sha256: 586952e282fca2c0948f5a90df05bb868f7cef737cc44f2a613285edd2835243
+  item:
+    id: os-astronomy-2e-earth-and-sky-v2-mcq-3
+    key: 3
+    kind: mcq
+    stem: How is longitude defined?
+    text: os-astronomy-2e-earth-and-sky
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - The number of degrees of arc along the equator between your meridian and the Prime Meridian.
+    - The number of degrees of arc you are away from the equator along your meridian.
+    - The circle passing through both the North and South Poles.
+    - The direction toward which Earth rotates.
+    evidence:
+    - By international agreement (and it took many meetings for the world’s countries to agree), longitude is defined
+      as the number of degrees of arc along the equator between your meridian and the one passing through Greenwich,
+      England, which has been designated as the Prime Meridian.
+  fault: wrong_key
+  note: Key changed from option 1 to option 4. Check that the original key is unique.
+- passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item:
+    id: os-astronomy-2e-the-sky-above-tfng-1
+    key: 'true'
+    kind: tfng
+    text: os-astronomy-2e-the-sky-above
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - A grouping of stars such as the Big Dipper has the same shape during the course of the night, although it
+      turns with the sky.
+    statement: The Big Dipper changes its shape as the celestial sphere rotates.
+  fault: wrong_key
+  note: Key changed from false to true. Check the original key against the passage.
+- passage_sha256: fe8d9df3af523b5284e4ba1dde7161e0964b83111560d3ec869c6ec63aa188cb
+  item:
+    id: os-world-history-volume-early-human-evolution-and-migration-mcq-1
+    key: 1
+    kind: mcq
+    stem: What does the writer suggest about the conclusions researchers reach concerning the prehistoric past?
+    text: os-world-history-volume-early-human-evolution-and-migration
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - They are always permanent and cannot be revised.
+    - Some of them rest partly on speculation and may later be abandoned.
+    - Some depend in part on conjecture and may be discarded as knowledge changes.
+    - They are produced by a single field of specialists.
+    evidence:
+    - The nature of this work, however, requires using some extrapolation, educated speculation, and outright guesswork
+      to piece together the bits of unearthed evidence into an intelligible story.
+    - This means that even as we have had to discard old theories when new information has emerged, there remain
+      plenty of things we’ll simply never know for sure.
+  fault: two_defensible_answers
+  note: Option 3 replaces a distractor. Review whether it and keyed option 2 both answer the stem.
+- passage_sha256: ac1584ef07118d8d65b9ce9b06efd5d7121f5c6fc4078d6ab53c19e8ef6314e8
+  item:
+    id: os-world-history-volume-developing-a-global-perspective-tfng-1
+    key: not_given
+    kind: tfng
+    text: os-world-history-volume-developing-a-global-perspective
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - We have all heard the philosopher George Santayana’s observation, “Those who do not learn from history are
+      doomed to repeat it.”
+    statement: Santayana believed that people who fail to learn from history will inevitably repeat it.
+  fault: wrong_key
+  note: Key changed from true to not_given. Check the original key against the passage.
+- passage_sha256: 4cfeb1653f42cdad82d4fb3622bcbe059cda3391c72e96ad8eef74cfa7680775
+  item:
+    id: os-astronomy-2e-the-sky-above-headings-1
+    key:
+      '0': 3
+      '1': 0
+      '2': 1
+      '3': 2
+    kind: headings
+    text: os-astronomy-2e-the-sky-above
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The apparent motion of the night sky
+    - Modern understanding of celestial motion
+    - Fixed patterns and the uses of the celestial sphere
+    - The celestial dome and the horizon
+    - The invention of the telescope
+    - The nature of meteors
+- passage_sha256: 07461c642140f24d7c9151c3e1c0dc9d4e08fa8b098fafa0cc06cf5aa36ae213
+  item:
+    id: os-world-history-volume-the-age-of-empires-in-the-americas-headings-1
+    key:
+      '0': 4
+      '1': 7
+      '2': 0
+      '3': 3
+      '4': 6
+      '5': 2
+      '6': 1
+    kind: headings
+    text: os-world-history-volume-the-age-of-empires-in-the-americas
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The story of the Ayar brothers
+    - Inca warriors and their tactics
+    - Pachacuti and the wars of expansion
+    - The rise of Cuzco as an imperial city
+    - Earlier civilizations of the Americas
+    - Daily life in modern Cuzco
+    - The legend of the Chanka victory
+    - Roots and early settlement of the Inca
+    - Spanish colonial administration
+- passage_sha256: 7b6b4a4c466a1e229ae3ed06c48cb78c982a359c2624826ee8a0f93a6ed6f8d0
+  item:
+    id: os-world-history-volume-the-roman-republic-mcq-3
+    key: 0
+    kind: mcq
+    stem: How did the Romans respond to the revolt led by Spartacus after they defeated it?
+    text: os-world-history-volume-the-roman-republic
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - They gave the rebels land in Thrace.
+    - They sold the rebels to pirates from Cilicia.
+    - They enslaved 150,000 people from Epirus.
+    - They crucified thousands of the rebels along Italy’s major roads.
+    evidence:
+    - The Romans crucified thousands of the rebels along Italy’s major roads to send a warning to enslaved people
+      across Italy.
+  fault: wrong_key
+  note: Key changed from option 4 to option 1. Check that the original key is unique.
+- passage_sha256: 71462bfd9ec2f38f9fdc837457652fb73a14554251f03fbe68344d54f7a8ab57
+  item:
+    id: os-astronomy-2e-the-global-perspective-v2-mcq-1
+    key: 0
+    kind: mcq
+    stem: What is the approximate thickness of the oceanic crust?
+    text: os-astronomy-2e-the-global-perspective
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - About 6 kilometers
+    - 20 to 70 kilometers
+    - About 2900 kilometers
+    - About 7000 kilometers
+    evidence:
+    - Oceanic crust covers 55% of Earth’s surface and lies mostly submerged under the oceans. It is typically about
+      6 kilometers thick and is composed of volcanic rocks called basalt.
+- passage_sha256: 02e5323d01b229ea49658d16773ca71bf0fd7d4306a02b887df3fac67b13f9a3
+  item:
+    id: os-introduction-sociolo-agents-of-socialization-v2-tfng-2
+    key: not_given
+    kind: tfng
+    text: os-introduction-sociolo-agents-of-socialization
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - Interestingly, studies have shown that although friendships rank high in adolescents’ priorities, this is
+      balanced by parental influence.
+    statement: According to the passage, parental influence is less important than friendships during adolescence.
+  fault: wrong_key
+  note: Key changed from false to not_given. Check the original key against the passage.
+- passage_sha256: 1cedbd42b6ba92a8b8fcb49b39d324c0a0509f1f85fdba56e2217389e9ab8afc
+  item:
+    id: os-introduction-sociolo-the-process-of-aging-v2-mcq-3
+    key: 1
+    kind: mcq
+    stem: What is the writer's attitude toward Nascher's work?
+    text: os-introduction-sociolo-the-process-of-aging
+    skill: writers_view
+    origin: generated
+    status: draft
+    options:
+    - Dismissive
+    - Admiring but aware of its limitations
+    - Indifferent
+    - Strongly critical
+    evidence:
+    - Nascher refused to accept this dismissive view, seeing it as medical neglect.
+    - Nascher had high hopes for his pioneering work.
+    - At the time of his death, in 1944, he was disappointed that the field of geriatrics had not made greater strides.
+    - In what ways are the elderly better off today than they were before Nascher’s ideas gained acceptance?
+- passage_sha256: 7b6b4a4c466a1e229ae3ed06c48cb78c982a359c2624826ee8a0f93a6ed6f8d0
+  item:
+    id: os-world-history-volume-the-roman-republic-headings-1
+    key:
+      '0': 0
+      '1': 1
+      '2': 2
+      '3': 3
+      '4': 4
+      '5': 5
+      '6': 6
+      '7': 7
+    kind: headings
+    text: os-world-history-volume-the-roman-republic
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The Greek and Latin roots of Western civilization
+    - Problems caused by Rome’s wars and conquests
+    - The decline of the small family farm and the rise of the proletariat
+    - Corruption and the collapse of the patron-client system
+    - The growth of large plantations and the slave trade
+    - Slave revolts, including the rebellion of Spartacus
+    - The unhappiness of new wealthy classes and the role of publicans
+    - The Gracchi brothers and Tiberius’s land law
+    - The geography of the Italian peninsula
+    - The religious practices of the Roman Republic
+- passage_sha256: c98dc8f257e9819cf62f6bda4c6b6c84bcc9ce8287fca8c0ddcba529f0f82633
+  item:
+    id: os-astronomy-2e-dating-planetary-surfaces-v2-completion-1
+    kind: completion
+    text: os-astronomy-2e-dating-planetary-surfaces
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - almshouses
+    evidence:
+    - Similarly, if we have a very large number of radioactive atoms of one type (say, uranium), there is a specific
+      time period, called its half-life, during which the chances are fifty-fifty that decay will occur for any
+      of the nuclei.
+    sentence: The time it takes for half of the radioactive nuclei in a sample to decay is called its ___.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'half-life' to 'almshouses', which is absent from this passage.
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-tfng-2
+    key: 'false'
+    kind: tfng
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: detail
+    origin: generated
+    status: draft
+    evidence:
+    - An individual’s place within this stratification is called socioeconomic status (SES).
+    statement: According to the passage, an individual's position in a stratification system is known as their socioeconomic
+      status.
+  fault: wrong_key
+  note: Key changed from true to false. Check the original key against the passage.
+- passage_sha256: 7b6b4a4c466a1e229ae3ed06c48cb78c982a359c2624826ee8a0f93a6ed6f8d0
+  item:
+    id: os-world-history-volume-the-roman-republic-tfng-3
+    key: 'false'
+    kind: tfng
+    text: os-world-history-volume-the-roman-republic
+    skill: inference
+    origin: generated
+    status: draft
+    evidence:
+    - In 133 BCE, as a tribune, he proposed a law to distribute public land to landless Romans.
+    statement: Tiberius Gracchus wanted landless Romans to be given public land.
+  fault: wrong_key
+  note: Key changed from true to false. Check the original key against the passage.
+- passage_sha256: c98dc8f257e9819cf62f6bda4c6b6c84bcc9ce8287fca8c0ddcba529f0f82633
+  item:
+    id: os-astronomy-2e-dating-planetary-surfaces-v2-completion-2
+    kind: completion
+    text: os-astronomy-2e-dating-planetary-surfaces
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - thirty
+    evidence:
+    - By comparing how much of a radioactive parent element is left in a rock to how much of its daughter products
+      have accumulated, we can learn how long the decay process has been going on and hence how long ago the rock
+      formed.
+    sentence: By comparing the amount of parent element left to the amount of daughter products, scientists can
+      determine how long ago a rock ___.
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'formed' to 'thirty', which is absent from this passage.
+- passage_sha256: 5f9c01691113dc4380f9b355599b0fe45e90615198eac901f403eeb1b0d00277
+  item:
+    id: os-introduction-sociolo-types-of-societies-headings-1
+    key:
+      '0': 3
+      '1': 0
+      '2': 2
+      '3': 4
+    kind: headings
+    text: os-introduction-sociolo-types-of-societies
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - Shared features of two large societies
+    - How Lenski ranked societies by technology
+    - Differences between China and the United States
+    - Defining society and its components
+    - The history of American ports and transit centers
+    - Why manufacturing is declining worldwide
+  fault: wrong_key
+  note: Paragraph 3 changed from heading 1 to heading 4 (zero-based). Check the original mapping.
+- passage_sha256: 6429181705faf90140722dd417500126c0444dbd09cd506fc40ad9029c2e5cff
+  item:
+    id: os-astronomy-2e-the-lunar-surface-v2-mcq-1
+    key: 2
+    kind: mcq
+    stem: According to the passage, what caused the smoother shapes of the lunar highlands compared with Earth’s
+      mountains?
+    text: os-astronomy-2e-the-lunar-surface
+    skill: detail
+    origin: generated
+    status: draft
+    options:
+    - Wind and water wearing down the rock
+    - Ice carving the rock into cliffs
+    - Gradual wearing away, mainly from impacts
+    - Erosion over time caused mostly by impacts
+    evidence:
+    - Because there is no atmosphere or water on the Moon, there has been no wind, water, or ice to carve them into
+      cliffs and sharp peaks, the way we have seen them shaped on Earth.
+    - Their smooth features are attributed to gradual erosion, mostly due to impact cratering.
+  fault: two_defensible_answers
+  note: Option 4 replaces a distractor. Review whether it and keyed option 3 both answer the stem.
+- passage_sha256: baa18337b5c8789db755979ab8230bc2b254d915cd8429d68e626889b05f17a0
+  item:
+    id: os-introduction-sociolo-sex-gender-identity-and-expression-v2-mcq-3
+    key: 2
+    kind: mcq
+    stem: Why did Ruth Bader Ginsburg avoid using the word “sex” in her briefings?
+    text: os-introduction-sociolo-sex-gender-identity-and-expression
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - She believed the term was legally incorrect.
+    - She wanted to follow Justice Scalia's definition.
+    - She feared the justices' first association with the word was undesirable.
+    - She preferred the word because it was newer.
+    evidence:
+    - Ginsburg decided on this approach earlier in her career while she was arguing before the Supreme Court; her
+      Columbia Law School secretary suggested it to Ginsburg, saying that when “those nine men” (the Supreme Court
+      justices), “hear that word and their first association is not the way you want them to be thinking”.
+- passage_sha256: ec8ed07c44c5f04a050c6e0321643f83568cb043f8abbb70c8c7f5726a276707
+  item:
+    id: os-world-history-volume-the-steppes-completion-1
+    kind: completion
+    text: os-world-history-volume-the-steppes
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - confirmation bias
+    evidence:
+    - Sometimes the Xiongnu and the Chinese were natural trading partners, exchanging horses for grain and silk.
+    sentence: In many periods, the Xiongnu and the Chinese were natural ___.
+    max_words: 2
+  fault: answer_absent
+  note: Accepted answer changed from 'trading partners' to 'confirmation bias', which is absent from this passage.
+- passage_sha256: 71462bfd9ec2f38f9fdc837457652fb73a14554251f03fbe68344d54f7a8ab57
+  item:
+    id: os-astronomy-2e-the-global-perspective-v2-completion-3
+    kind: completion
+    text: os-astronomy-2e-the-global-perspective
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - differentiation
+    evidence:
+    - The separation of Earth into layers of different densities is an example of differentiation, the process of
+      sorting the major components of a planet by density.
+    sentence: The process of sorting the major components of a planet by density is called ___.
+    max_words: 1
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-mcq-3
+    key: 3
+    kind: mcq
+    stem: What attitude does the passage express about closed systems of stratification?
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: writers_view
+    origin: generated
+    status: draft
+    options:
+    - They are the fairest systems available.
+    - They allow considerable movement between levels.
+    - They permit social relationships between levels.
+    - They allow little change in social position.
+    evidence:
+    - Closed systems accommodate little change in social position. They do not allow people to shift levels and
+      do not permit social relationships between levels.
+- passage_sha256: baa18337b5c8789db755979ab8230bc2b254d915cd8429d68e626889b05f17a0
+  item:
+    id: os-introduction-sociolo-sex-gender-identity-and-expression-v2-completion-3
+    kind: completion
+    text: os-introduction-sociolo-sex-gender-identity-and-expression
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - 1950s
+    evidence:
+    - It was not until the 1950s that U.S. and British psychologists and other professionals formally began distinguishing
+      between sex and gender.
+    sentence: U.S. and British psychologists and other professionals formally began distinguishing between sex and
+      gender in the ___.
+    max_words: 1
+- passage_sha256: 9416bb0556899f19ac3fcd1698ef50159d45496d2aeaaee25f22ddaef5873e47
+  item:
+    id: os-astronomy-2e-telescopes-completion-2
+    kind: completion
+    text: os-astronomy-2e-telescopes
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - focal length
+    evidence:
+    - In the case of parallel light rays, the distance from the lens to the location where the light rays focus,
+      or image, behind the lens is called the focal length of the lens.
+    sentence: The distance from a lens to the point where parallel rays converge is called the ___ of the lens.
+    max_words: 2
+- passage_sha256: 0bb1a5eea9602575ae8d70c1f569a58023f1c2db514a300e493d53b3471bf389
+  item:
+    id: os-world-history-volume-from-old-babylon-to-the-medes-v2-completion-3
+    kind: completion
+    text: os-world-history-volume-from-old-babylon-to-the-medes
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - Indus River
+    - Indus
+    evidence:
+    - As early as the empire of Sargon of Akkad, Mesopotamian traders operating in the Persian Gulf sailed as far
+      as modern-day Pakistan to trade with the people of the Indus River valley.
+    sentence: As early as the empire of Sargon of Akkad, Mesopotamian traders sailed as far as modern-day Pakistan
+      to trade with the people of the ___ valley.
+    max_words: 2
+- passage_sha256: 586952e282fca2c0948f5a90df05bb868f7cef737cc44f2a613285edd2835243
+  item:
+    id: os-astronomy-2e-earth-and-sky-v2-headings-1
+    key:
+      '0': 0
+      '1': 1
+      '2': 2
+      '3': 3
+      '4': 4
+      '5': 5
+      '6': 7
+    kind: headings
+    text: os-astronomy-2e-earth-and-sky
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - The need for unique location identifiers
+    - Defining directions on Earth
+    - Coordinates on a sphere
+    - Great circles and meridians
+    - Longitude and the Prime Meridian
+    - Why Greenwich was chosen
+    - Measuring latitude
+    - The history of mapmaking
+    - Astronomical coordinate systems
+  fault: wrong_key
+  note: Paragraph 6 changed from heading 6 to heading 7 (zero-based). Check the original mapping.
+- passage_sha256: d760f980d752e784db7a471c5582be614664aa2f3322baac6c41308a4a11bfe6
+  item:
+    id: os-introduction-sociolo-theoretical-perspectives-in-sociolog-headings-1
+    key:
+      '0': 3
+      '1': 1
+      '2': 2
+    kind: headings
+    text: os-introduction-sociolo-theoretical-perspectives-in-sociolog
+    skill: main_idea
+    origin: generated
+    status: draft
+    evidence: []
+    headings:
+    - Weaknesses of a theoretical approach
+    - The rise of global communication and trade
+    - Research on the emerging global culture
+    - How to conduct online surveys
+    - The history of ancient empires
+  fault: wrong_key
+  note: Paragraph 0 changed from heading 0 to heading 3 (zero-based). Check the original mapping.
+- passage_sha256: fa2729710fdb80d4faa487e2fe92039ed1238e31f0eabd0b5788d4175d4ed882
+  item:
+    id: os-introduction-sociolo-what-is-social-stratification-mcq-2
+    key: 2
+    kind: mcq
+    stem: Why does the passage suggest first-generation college students may struggle compared with other students?
+    text: os-introduction-sociolo-what-is-social-stratification
+    skill: inference
+    origin: generated
+    status: draft
+    options:
+    - They are less talented than students whose parents attended college.
+    - They cannot afford tuition under any circumstances.
+    - They do not receive the resources and support that families with college experience provide.
+    - They are not permitted to attend college by law.
+    evidence:
+    - They lack access to the resources and support commonly provided to those whose parents have gone to college.
+- passage_sha256: 7b6b4a4c466a1e229ae3ed06c48cb78c982a359c2624826ee8a0f93a6ed6f8d0
+  item:
+    id: os-world-history-volume-the-roman-republic-completion-1
+    kind: completion
+    text: os-world-history-volume-the-roman-republic
+    skill: detail
+    origin: generated
+    status: draft
+    accepted:
+    - Tiwanaku
+    evidence:
+    - Indeed, to serve as Roman soldiers, men had to own property.
+    sentence: Roman soldiers could serve in the army only if they owned ___ .
+    max_words: 1
+  fault: answer_absent
+  note: Accepted answer changed from 'property' to 'Tiwanaku', which is absent from this passage.

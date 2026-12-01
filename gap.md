@@ -42,6 +42,9 @@ the owner's request for it; fix them in one small pull request, each to what the
 | G8 (closed) | `dolater.md` "Last updated 20 Nov" and old counts; `specs/listening-reading/tasks.md` and `specs/speaking/tasks.md` top checklists lagged the built steps | Updated `dolater.md` date, Reading counts, and `.env.example`/Speaking notes; ticked built items in both `tasks.md` files |
 
 ## 3. Known gaps in what is measured (never close these by wording)
+- **CP2b has a runner and a 100-case draft** (`specs/listening-reading/step-4.2g.md`). The controls, the
+  original keys behind the key swaps and the two-defensible-answer cases await English teacher review.
+  The live run has no results yet.
 - **No phase gate is measured.** Every gate waits on the owner or a reviewer. Do not write "passed", "verified" or "accurate" for
   any gate until its measured number is in `evals/` and the bar is met.
 - **CP4b part 3's fresh planted run finished 40 of 40 on 30 Nov and met the planted-test bar** (`evals/baselines/reading-explain-planted-2.json`: caught 20/20 [83%–100%], false alarms 1/20 [0%–25%], trap keep 7/12 = 58% [28%–85%]). Planted faults are easier than model faults and the trap-keep interval is wide on 12 traps. Step 2 has learner pages and flags (`step-4.3g.md`). In a fresh database, both approved questions from the committed bank have disputed `item_ok` labels, so the serving rule excludes both. Explanation and tag correctness still waits on a teacher's Gold sample.
