@@ -111,6 +111,32 @@ def test_a_finished_tests_result_carries_the_criteria_as_numbers(world: Any) -> 
     assert not {"band", "score", "grade", "level"} & set(out)
 
 
+def test_owner_replay_uses_playable_audio_and_disappears_when_it_expires(world: Any) -> None:
+    client, owner, pool = world
+    sitting, answer = measured(pool, client, owner, "p1-1-1", inside=0, hints=[])
+    url = f"/speaking/tests/{sitting}"
+    params = {"learner_id": owner}
+    assert client.get(url, params=params).json()["pronunciation_replay"] == []
+    with pool.connection() as conn:
+        conn.execute(
+            "update speaking_answers set quality='{\"problems\":[]}', transcript=%s where id=%s",
+            (
+                Jsonb(
+                    {"words": [{"word": "example", "start": 0.2, "end": 0.6, "probability": 0.25}]}
+                ),
+                answer,
+            ),
+        )
+        conn.execute("update speaking_tests set finished_at=null where id=%s", (sitting,))
+    assert client.get(url, params=params).json()["pronunciation_replay"] is None
+    assert client.post(f"{url}/finish", params=params).json()["pronunciation_replay"] == [
+        {"answer_id": answer, "part": 1, "word": "example", "start": 0, "end": 1.1}
+    ]
+    with pool.connection() as conn:
+        conn.execute("update speaking_answers set delete_after=%s where id=%s", (NOW, answer))
+    assert client.get(url, params=params).json()["pronunciation_replay"] == []
+
+
 def test_the_trend_lists_finished_sittings_newest_first_and_the_raters_own_bands(
     world: Any,
 ) -> None:

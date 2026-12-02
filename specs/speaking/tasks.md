@@ -22,6 +22,7 @@
 - [x] 5.4b guided mode (`step-5.4b.md`, 28 Nov; the strict mock is 5.4a): idea building for Part 2/3 (no scripts), the same question up to three times with shrinking time, numbers side by side; was: 5.4 mock test flow (no band); guided mode: idea building for Part 2/3 (no scripts), the same question up to three times with shrinking time
 - [x] 5.5 invite links, limits, tester report (`step-5.5.md`, 28 Nov; shut until the privacy review: `TESTERS_MAY_RECORD`); the cost cap applies from 5.3b
 - [x] 5.11 a trial band range from an LLM for three criteria, owner only, measured against the rater (`step-5.11.md`, 28 Nov; owner's decision to change the rule)
+- [x] 5.12 replay clips where word recognition was uncertain, after a finished mock, owner only (`step-5.12.md`)
 - [x] 5.10 a rater marks a kept test through the portal; the owner reads it and enters it in the progress study (`step-5.10.md`, 28 Nov; needs a trained rater to use)
 - [x] 5.9 báo lỗi, fillers in the sentence, the word that follows the audio (`step-5.9.md`, 28 Nov)
 - [x] 5.8 the four criteria as plain numbers with examples, practice and the trend (`step-5.8.md`, 28 Nov)

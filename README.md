@@ -52,7 +52,7 @@ Cách làm việc với dự án (cho người và AI agent): [`AGENTS.md`](AGEN
 | 3 | Phát âm | Đã làm (3.1–3.7c, cả phát âm từng từ vựng); cổng đo chờ nhãn của người có chuyên môn ngữ âm trên 50–100 bản ghi |
 | 4 | Đọc và Nghe | Đang làm. Có 30 bài đọc OpenStax. Sau khi trả lời câu đủ điều kiện, người học thấy giải thích đã kiểm tra chéo và có thể báo lỗi để ẩn giải thích. Bài kiểm tra lỗi cài sẵn đã đạt ngưỡng (phát hiện 20/20 lỗi, 1/20 báo nhầm). Hai câu đã duyệt trong ngân hàng hiện có nhãn bất đồng và chưa đủ điều kiện phục vụ. Cổng đo vẫn chờ nhãn của giáo viên. |
 | Song song | Hệ thống kiểm chứng (nhãn Vàng/Bạc/Đồng, cổng duyệt cho giáo viên, nghiên cứu tiến bộ cá nhân); hai bản đồ và «Hôm nay» | Đã làm |
-| 5 | Nói, và mở cho người dùng thử | Đang làm: đã dựng 5.1–5.5, 5.7–5.11 và phần 1 của 5.6 (phần ghi âm cho người dùng thử vẫn đóng chờ rà soát quyền riêng tư); cổng đo chờ dữ liệu thật, giám khảo và giấy phép kho dữ liệu |
+| 5 | Nói, và mở cho người dùng thử | Đang làm: đã dựng 5.1–5.5, 5.7–5.12 và phần 1 của 5.6. Chủ dự án có thể nghe lại tối đa ba đoạn máy chép chưa chắc trong mục Phát âm sau bài thi (5.12, thử nghiệm). Phần ghi âm cho người dùng thử vẫn đóng chờ rà soát quyền riêng tư. Cổng đo chờ dữ liệu thật, giám khảo và giấy phép kho dữ liệu |
 
 ## Hiện trạng trung thực
 

@@ -1,7 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { encodeWav, RATE } from "@/lib/pronunciation/wav";
 import type { Criteria, CriteriaExample } from "@/lib/speaking/criteria";
+import type { PronunciationReplay } from "@/lib/speaking/exam";
 import { vi } from "@/messages/vi";
 
 const t = vi.english.speakingTest;
@@ -12,6 +14,82 @@ function value(v: number | null, show: (n: number) => string): string {
   return v === null ? t.notMeasured : show(v);
 }
 
+function ReplayClip({ clip, url }: { clip: PronunciationReplay; url: string }) {
+  const player = useRef<HTMLAudioElement>(null);
+  const recording = useRef<string | null>(null);
+  const request = useRef<AbortController | null>(null);
+  const [failed, setFailed] = useState(false);
+  const time = t.pronunciationReplayTime(clip.start, clip.end);
+  const label = `${t.partQuestion(clip.part)} · ${time}`;
+
+  useEffect(() => {
+    const audio = player.current;
+    return () => {
+      request.current?.abort();
+      audio?.pause();
+      if (recording.current) URL.revokeObjectURL(recording.current);
+    };
+  }, []);
+
+  async function play() {
+    const audio = player.current;
+    if (!audio || request.current) return;
+    const controller = new AbortController();
+    request.current = controller;
+    setFailed(false);
+    try {
+      if (!recording.current) {
+        const response = await fetch(url, { signal: controller.signal });
+        if (!response.ok) throw new Error("Audio unavailable");
+        const decoder = new OfflineAudioContext(1, 1, RATE);
+        const decoded = await decoder.decodeAudioData(
+          await response.arrayBuffer(),
+        );
+        const samples = decoded
+          .getChannelData(0)
+          .subarray(
+            Math.round(clip.start * decoded.sampleRate),
+            Math.round(clip.end * decoded.sampleRate),
+          );
+        if (controller.signal.aborted) return;
+        recording.current = URL.createObjectURL(
+          new Blob([encodeWav(samples, decoded.sampleRate)], {
+            type: "audio/wav",
+          }),
+        );
+        audio.src = recording.current;
+      }
+      audio.currentTime = 0;
+      await audio.play();
+    } catch {
+      if (!controller.signal.aborted) setFailed(true);
+    } finally {
+      request.current = null;
+    }
+  }
+
+  return (
+    <li>
+      <p>
+        {t.pronunciationReplayWord} <span lang="en">“{clip.word}”</span>
+      </p>
+      <button
+        type="button"
+        className="en-button ghost small"
+        onClick={() => void play()}
+      >
+        {t.pronunciationReplayAudio(label)}
+      </button>
+      <audio ref={player} preload="none" />
+      {failed && (
+        <p role="status" className="en-muted small">
+          {t.pronunciationReplayFailed}
+        </p>
+      )}
+    </li>
+  );
+}
+
 /** The four IELTS criteria of a finished test as plain numbers, each with examples and a button to
  *  practise the weakest answer (specs/speaking/step-5.8.md). Never a band; no colour judges a number. */
 export function CriteriaPanel({
@@ -19,6 +97,8 @@ export function CriteriaPanel({
   onGo,
   onPractice,
   busy,
+  pronunciationReplay,
+  audioUrl,
 }: {
   criteria: Criteria;
   /** Scrolls to an answer on the page. */
@@ -26,8 +106,13 @@ export function CriteriaPanel({
   /** Starts guided practice on a question. */
   onPractice: (questionId: string) => void;
   busy: boolean;
+  pronunciationReplay: PronunciationReplay[] | null;
+  audioUrl: (answerId: string) => string;
 }) {
-  const [tab, setTab] = useState<Tab>("fluency");
+  const [tab, setTab] = useState<Tab>(
+    criteria.answers > 0 ? "fluency" : "pronunciation",
+  );
+  const tabs = criteria.answers > 0 ? TABS : (["pronunciation"] as const);
   const f = criteria.fluency;
   const v = criteria.vocabulary;
   const g = criteria.grammar;
@@ -77,7 +162,7 @@ export function CriteriaPanel({
       <h2>{t.criteriaTitle}</h2>
       <p className="en-muted small">{t.criteriaNote}</p>
       <div className="nt-criteria-tabs" role="tablist">
-        {TABS.map((k) => (
+        {tabs.map((k) => (
           <button
             key={k}
             type="button"
@@ -90,10 +175,31 @@ export function CriteriaPanel({
         ))}
       </div>
       {tab === "pronunciation" ? (
-        <p>
-          {t.pronunciationText}{" "}
-          <Link href="/phat-am">{t.pronunciationLink}</Link>
-        </p>
+        <div data-testid="criteria-pronunciation">
+          {pronunciationReplay === null ? (
+            <p>{t.pronunciationText}</p>
+          ) : (
+            <>
+              <p>{t.pronunciationReplayIntro}</p>
+              {pronunciationReplay.length === 0 ? (
+                <p className="en-muted small">{t.pronunciationReplayEmpty}</p>
+              ) : (
+                <ul>
+                  {pronunciationReplay.map((clip) => (
+                    <ReplayClip
+                      key={clip.answerId}
+                      clip={clip}
+                      url={audioUrl(clip.answerId)}
+                    />
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+          <p>
+            <Link href="/phat-am">{t.pronunciationLink}</Link>
+          </p>
+        </div>
       ) : (
         <dl data-testid={`criteria-${tab}`}>
           {rows.map(([label, shown]) => (

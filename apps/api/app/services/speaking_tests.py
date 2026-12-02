@@ -32,6 +32,7 @@ from app.speaking.feedback import CONSENT as FEEDBACK_CONSENT
 from app.speaking.feedback import MAX_TRIES as FEEDBACK_TRIES
 from app.speaking.feedback import part_of
 from app.speaking.measures import pooled
+from app.speaking.pronunciation_replay import MAX_CLIPS, candidate
 from app.speaking.tests import (
     CLOSING_SECONDS,
     GRACE_SECONDS,
@@ -585,8 +586,8 @@ class SpeakingTests:
         with self.pool().connection() as conn:
             purge_expired(conn, self.clock())
             loaded, keep, finished = self._sitting(conn, learner, sitting)
-            started = conn.execute(
-                "select started_at from speaking_tests where id=%s", (sitting,)
+            sitting_meta = conn.execute(
+                "select started_at,mode from speaking_tests where id=%s", (sitting,)
             ).fetchone()
             rows = conn.execute(
                 "select question_id,id,question,seconds,quality,audio is not null,delete_after,"
@@ -595,10 +596,13 @@ class SpeakingTests:
                 (sitting,),
             ).fetchall()
             marked = speaking_rating.reviews(conn, str(sitting))
-        assert started is not None
+        assert sitting_meta is not None
+        started, mode = sitting_meta
         answers = {r[0]: r for r in rows}
         content = self._content(loaded)
         items: list[dict[str, Any]] = []
+        replays: list[tuple[float, dict[str, Any]]] = []
+        trial = mode == "exam" and finished is not None and learner in self.owners
         for q in questions(loaded.test):
             r = answers.get(q.id)
             items.append(
@@ -610,6 +614,21 @@ class SpeakingTests:
                     "answer": None if r is None else self._item(r, q.seconds),
                 }
             )
+            if trial and r and r[5] and not r[4].get("problems") and r[7] == "done" and r[8]:
+                clip = candidate(r[8], r[3])
+                if clip:
+                    replays.append(
+                        (
+                            clip.probability,
+                            {
+                                "answer_id": str(r[1]),
+                                "part": q.part,
+                                "word": clip.word,
+                                "start": clip.start,
+                                "end": clip.end,
+                            },
+                        )
+                    )
         self._attach_feedback(learner, [i["answer"] for i in items if i["answer"]])
         self._attach_reports([i["answer"] for i in items if i["answer"]])
         return {
@@ -617,12 +636,17 @@ class SpeakingTests:
             "test_id": loaded.test.id,
             "title": loaded.test.title,
             "keep": keep,
-            "started_at": started[0].isoformat(),
+            "started_at": started.isoformat(),
             "finished_at": finished.isoformat() if finished else None,
             "cue_card": content["cue_card"],
             "part3_theme": content["part3_theme"],
             "questions": items,
             "criteria": criteria.build(_for_criteria(items)),
+            "pronunciation_replay": (
+                [clip for _, clip in sorted(replays, key=lambda item: item[0])[:MAX_CLIPS]]
+                if trial
+                else None
+            ),
             "rater_reviews": marked,
             "estimate": self._estimate(learner, sitting, finished is not None),
             "summary": pooled(

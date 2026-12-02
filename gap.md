@@ -12,7 +12,7 @@ item in section 1 without the owner's written go is wrong, however green CI is.
 | What | Where | Why |
 |---|---|---|
 | The product's rules | `SPEC.md`, "Contract" | The one list of rules the code keeps; a change to a rule is the owner's decision, made there first |
-| No Speaking band from a model, except the labelled 5.11 trial range; no free-speech pronunciation marks (a trial is only proposed, not decided in `SPEC.md`) | `SPEC.md` "Scores shown to learners"; `specs/speaking/spec.md` "The band", "Pronunciation" | Wrong marks hurt a learner; 5.11 was a deliberate exception |
+| No Speaking band from a model, except the labelled 5.11 trial range; no free-speech pronunciation marks | `SPEC.md` "Scores shown to learners"; `specs/speaking/spec.md` "The band", "Pronunciation" | Wrong marks hurt a learner; 5.11 defines the band exception and 5.12 is an owner-only replay trial |
 | Fixed gate bars and thresholds | `PLAN.md` gates; `step-4.3f.md` ("at least 18 of 20 caught, at most 2 of 20 alarms, trap keep at least 50%"); `evals/baselines/` | Set before a run so a result cannot be tuned to pass; raise a baseline only with the owner |
 | Merged baselines and committed results | `evals/baselines/*.json`, `evals/verifier/*.yaml` | They are the record, including negative results; never overwrite a past result, add a new file; an incomplete report (`meets_bar: null`) may be completed in place; a completed one is never rewritten |
 | Merged migrations | `supabase/migrations/` (0056 is the latest) | Additive only; never edit one that has been merged |
@@ -42,6 +42,8 @@ the owner's request for it; fix them in one small pull request, each to what the
 | G8 (closed) | `dolater.md` "Last updated 20 Nov" and old counts; `specs/listening-reading/tasks.md` and `specs/speaking/tasks.md` top checklists lagged the built steps | Updated `dolater.md` date, Reading counts, and `.env.example`/Speaking notes; ticked built items in both `tasks.md` files |
 
 ## 3. Known gaps in what is measured (never close these by wording)
+- **Speaking 5.12:** low recogniser confidence selects clips for replay. The replay cutoff and the usefulness of the clips
+  on the owner's real recordings have no independent measurement.
 - **CP2b has a runner and a 100-case draft** (`specs/listening-reading/step-4.2g.md`). The controls, the
   original keys behind the key swaps and the two-defensible-answer cases await English teacher review.
   The live run has no results yet.
@@ -56,7 +58,7 @@ the owner's request for it; fix them in one small pull request, each to what the
 - **Money:** US$0.287 of the US$0.30 explanation cap is spent; more generation needs a new cap from the owner.
 
 ## 4. Decisions waiting on the owner (an agent may propose, never decide)
-Speaking pronunciation trial on free speech (step 5.12: a rule change in `SPEC.md` first); the US$10 checker credit; the next
+The US$10 checker credit; the next
 explanation cap; CP4c, CP6 and Speaking order; the notice wordings for 5.3b and 5.11; the privacy review before
 `TESTERS_MAY_RECORD`; the SPK-001 corpus licence (signed on the owner's word, 29 Nov; (c): the owner will publish only method, results and benchmark, never data, and the licence text is not yet checked for it; the licence note is written and the corpus is installed; its text is still unread by an agent); a teacher and a trained rater. Full list: `dolater.md`.
 

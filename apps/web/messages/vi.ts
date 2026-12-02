@@ -1622,6 +1622,16 @@ export const vi = {
       pronunciationText:
         "Phát âm chưa đo trên lời nói tự do: ứng dụng chỉ chấm các âm khi bạn đọc câu mẫu.",
       pronunciationLink: "Đi tới trang Phát âm",
+      pronunciationReplayIntro:
+        "Nghe lại đoạn máy chép chưa chắc (thử nghiệm). Tiếng ồn hoặc máy chép sai cũng có thể ảnh hưởng đến kết quả.",
+      pronunciationReplayEmpty:
+        "Chưa có đoạn để nghe lại. Hãy mở lại bài sau khi máy chép xong, nếu bản ghi vẫn còn.",
+      pronunciationReplayWord: "Máy chép",
+      pronunciationReplayTime: (start: number, end: number) =>
+        `${start.toLocaleString("vi-VN")}–${end.toLocaleString("vi-VN")} giây`,
+      pronunciationReplayAudio: (label: string) => `Nghe lại ${label}`,
+      pronunciationReplayFailed:
+        "Không phát được đoạn ghi âm. Bạn có thể thử lại.",
       seeExamples: "Xem ví dụ",
       noExamples: "Chưa có ví dụ nào cho mục này.",
       practiceWeakest: (what: string) => `Luyện lại câu yếu nhất: ${what}`,

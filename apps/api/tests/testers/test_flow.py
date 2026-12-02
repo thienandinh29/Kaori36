@@ -128,6 +128,9 @@ def test_a_tester_needs_their_own_session_not_just_their_learner_id(world) -> No
     q = {"learner_id": an}
     assert client.get(f"/speaking/tests/{made}", params=q).status_code == 403
     assert client.get(f"/speaking/tests/{made}", params=q, headers=H(an_session)).status_code == 200
+    finished = client.post(f"/speaking/tests/{made}/finish", params=q, headers=H(an_session))
+    assert finished.status_code == 200
+    assert finished.json()["pronunciation_replay"] is None
     assert client.delete(f"/speaking/tests/{made}", params=q).status_code == 403
     assert (
         client.delete(f"/speaking/tests/{made}", params=q, headers=H(mai_session)).status_code

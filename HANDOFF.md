@@ -4,9 +4,12 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 2 Dec 2026, `main` at `b617044` (#188, CP2b runner and draft). CP4b step 2 is in PR #189.
+**Last updated:** 2 Dec 2026, based on `origin/main` at `c93d38a` (#189, CP4b step 2).
 
 ## Just finished
+- **Speaking 5.12** (`step-5.12.md`, local branch `feat/speaking-pronunciation-replay`): after a finished mock, the owner's Phát âm tab
+  offers up to three clips where the local recogniser was uncertain about a word. The 0.50 probability cutoff selects clips for review.
+  Usefulness on real recordings still waits on the owner and a rater.
 - **CP4b step 2** (`step-4.3g.md`, migration 0057): Reading practice, timed Reading and whole-passage Listening return eligible explanations after answering. The flag hides the explanation for that learner. Migration 0057 stores trap codes and flags. The full API suite passed 2,727 tests with 26 skips after a Windows test-ID workaround. The 325 web unit tests, six focused phone-size tests and live proxy check passed. Three wider browser failures and a smoke-script failure are recorded in the step page. Both approved questions in the committed bank have disputed `item_ok` labels, so neither serves on a fresh database.
 - **CP2b runner and 100-case draft** (1 Dec, `specs/listening-reading/step-4.2g.md`): the draft is ready
   for expert review before the live blind check. Each usable reply is saved for resume. The evaluation is unmeasured.

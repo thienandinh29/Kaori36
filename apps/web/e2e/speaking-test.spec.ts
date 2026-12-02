@@ -618,7 +618,27 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
     },
     grammar: { hints_per_100_words: 5, endings_per_100_words: 2.5, words: 40 },
   };
+  const bytes = 2 * 16_000 * 2;
+  const wav = Buffer.alloc(44 + bytes);
+  wav.write("RIFF", 0);
+  wav.writeUInt32LE(wav.length - 8, 4);
+  wav.write("WAVEfmt ", 8);
+  wav.writeUInt32LE(16, 16);
+  wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22);
+  wav.writeUInt32LE(16_000, 24);
+  wav.writeUInt32LE(32_000, 28);
+  wav.writeUInt16LE(2, 32);
+  wav.writeUInt16LE(16, 34);
+  wav.write("data", 36);
+  wav.writeUInt32LE(bytes, 40);
+  for (let frame = 8_000; frame < 17_600; frame += 1) {
+    wav.writeInt16LE(2_000, 44 + frame * 2);
+  }
   await asLearner(page, LEARNER);
+  await page.route(`**/api/backend/speaking/answers/${a1}/audio?*`, (route) =>
+    route.fulfill({ body: wav, contentType: "audio/wav" }),
+  );
   await page.route(`**/api/backend/speaking/tests/${id}?*`, (route) =>
     route.fulfill({
       json: {
@@ -639,7 +659,7 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
             id: "p1-1-1",
             part: 1,
             text: "Do you work or study?",
-            answer: answer(a1, "I study."),
+            answer: { ...answer(a1, "I study."), audio: true },
           },
           {
             id: "p1-1-2",
@@ -649,6 +669,9 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
           },
         ],
         summary: null,
+        pronunciation_replay: [
+          { answer_id: a1, part: 1, word: "study", start: 0.5, end: 1.1 },
+        ],
         criteria: {
           ...numbers,
           pronunciation: null,
@@ -738,9 +761,32 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
   await expect(page.getByTestId("criteria-grammar")).toContainText(
     "Đuôi -s/-ed có thể thiếu",
   );
-  // pronunciation is not measured on free speech
+  // The trial offers a bounded clip of the owner's answer, alongside the drills.
   await panel.getByRole("tab", { name: /P ·/ }).click();
-  await expect(panel).toContainText("chưa đo trên lời nói tự do");
+  await expect(panel).toContainText("máy chép chưa chắc");
+  await expect(panel).toContainText("“study”");
+  await expect(
+    panel.getByRole("link", { name: "Đi tới trang Phát âm" }),
+  ).toHaveAttribute("href", "/phat-am");
+  const player = panel.locator("audio");
+  for (let replay = 0; replay < 2; replay += 1) {
+    await player.evaluate((element: HTMLAudioElement) => {
+      element.dataset.ended = "false";
+      element.addEventListener(
+        "ended",
+        () => (element.dataset.ended = "true"),
+        { once: true },
+      );
+    });
+    await panel.getByRole("button", { name: /Nghe lại Part 1/ }).click();
+    await expect(player).toHaveAttribute("data-ended", "true");
+  }
+  const played = await player.evaluate(async (element: HTMLAudioElement) => {
+    const wav = new DataView(await (await fetch(element.src)).arrayBuffer());
+    return { duration: element.duration, firstSample: wav.getInt16(44, true) };
+  });
+  expect(played.duration).toBeCloseTo(0.6);
+  expect(played.firstSample).toBeGreaterThan(1_900);
   // no band, score or bar anywhere in the panel
   await expect(panel).not.toContainText(/band\s*\d|\d\s*\/\s*9|điểm số/i);
   // an example scrolls to its answer and marks it

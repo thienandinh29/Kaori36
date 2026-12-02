@@ -79,8 +79,8 @@ quotes checked to be exact substrings of the transcript. The model never hears t
 - **Uncertain words:** where Whisper and the phone recogniser (phase 3, no language model, so it keeps learner errors better)
   disagree on a word, the word is marked uncertain and gets no grammar feedback. Built after 5.3 if the 20 typed references
   show Whisper hiding errors.
-- **Pronunciation:** only on read-aloud prompts, from phase 3. In free speech the intended phones are unknown, so phone-level marks
-  would be guesses; free-speech pronunciation is not marked.
+- **Pronunciation:** phase 3 marks read-aloud prompts. In a finished free-speech mock, the owner can try replaying parts where
+  the recogniser was uncertain about a transcribed word (5.12). Free speech has no phone marks or pronunciation band from the app.
 
 ## The band (owner's decision, changed 27 Nov 2026)
 IELTS Speaking has four criteria (Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation). There is
@@ -148,6 +148,7 @@ mode shows nothing while speaking; and NodeTrail is one part of Speaking practic
 | 5.4 | The mock test flow with timing (5.4a, built); guided mode with idea building and repeated answers (**5.4b, built 28 Nov**: `step-5.4b.md`, `/noi/luyen`); no band (see "The band") |
 | 5.5 | Opening to testers (**built 28 Nov, kept shut**: `step-5.5.md`): invite links, per-tester daily limits, the tester report; recording stays owner-only until the owner sets `TESTERS_MAY_RECORD` after the privacy review. The daily cost cap applies from 5.3b |
 | 5.11 | A trial band range from an LLM, owner only (**built 28 Nov**, `step-5.11.md`): after a notice, a range of 0.5 to 1 band for Fluency and Coherence, Lexical Resource and Grammatical Range and Accuracy of a finished full test, read from the transcripts, the official band descriptors and the software's counts, quotes checked by code; up to three runs per test with the earlier ranges shown; the rater's bands beside it and a measured comparison once a rater has marked the test, with a warning after 2 misses in the first 3. Never an overall band, never Pronunciation, never a point, never evidence |
+| 5.12 | Owner-only replay trial in the Phát âm tab after a finished mock (`step-5.12.md`). Up to three clips with uncertain word recognition, with timestamps and the recogniser's word. |
 | 5.10 | A rater marks a kept test (**built 28 Nov**, `step-5.10.md`): the owner sends a kept, finished examiner test to a chosen rater by command; the rater, through the portal, hears each answer and sees the questions and the machine transcript (no numbers, hints or AI points), marks the four criteria as whole bands, may add an overall band, a comment and comments on selected passages; stored as a Gold label; the owner reads the rater's own marks on the result page and enters them into the progress study with `from-rater`. No model call; nothing computed from the bands |
 | 5.9 | "Báo lỗi" on every hint, AI point and transcript (what really was said for a transcript), fillers marked in the sentence, and the word that follows the audio (**built 28 Nov**, `step-5.9.md`): learner feedback (Bronze) that gives a lower bound on how often hints and AI points are wrong and the recogniser's word error rate, without the owner typing 20 references by hand. Migration 0054 |
 | 5.8 | The four IELTS criteria as a page in plain units (**built 28 Nov**, `step-5.8.md`): fluency, vocabulary, grammar numbers pooled over a finished test, each with "Xem ví dụ" and a button to practise the weakest answer, pronunciation "not measured on free speech", the last tests side by side and the rater's own criterion bands in their own table. No band, no bars, no colour that judges |

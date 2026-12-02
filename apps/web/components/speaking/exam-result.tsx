@@ -445,14 +445,18 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
       </p>
       <p className="en-muted">{t.resultIntro}</p>
       {result.summary && <SummaryBlock s={result.summary} />}
-      {result.criteria && result.criteria.answers > 0 && (
-        <CriteriaPanel
-          criteria={result.criteria}
-          onGo={goTo}
-          onPractice={(id) => void improve(id)}
-          busy={improving !== null}
-        />
-      )}
+      {result.criteria &&
+        (result.criteria.answers > 0 ||
+          result.pronunciationReplay !== null) && (
+          <CriteriaPanel
+            criteria={result.criteria}
+            onGo={goTo}
+            onPractice={(id) => void improve(id)}
+            busy={improving !== null}
+            pronunciationReplay={result.pronunciationReplay}
+            audioUrl={(id) => client.speakingAudioUrl(learner, id)}
+          />
+        )}
       {result.estimate && result.finished_at !== null && (
         <EstimatePanel sittingId={result.id} initial={result.estimate} />
       )}

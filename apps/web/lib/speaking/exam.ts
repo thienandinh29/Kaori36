@@ -222,6 +222,14 @@ export interface RaterReview {
   segments: { answerId: string; quote: string; comment: string }[];
   at: string;
 }
+export interface PronunciationReplay {
+  answerId: string;
+  part: Part;
+  word: string;
+  start: number;
+  end: number;
+}
+
 export interface Result {
   id: string;
   test_id: string;
@@ -244,6 +252,8 @@ export interface Result {
   raterReviews: RaterReview[];
   /** Step 5.11: the trial band range (owner only); null for anyone else. */
   estimate: EstimateState | null;
+  /** Step 5.12: null outside the owner-only trial. */
+  pronunciationReplay: PronunciationReplay[] | null;
 }
 export interface MicCheck {
   ok: boolean;
@@ -667,6 +677,22 @@ export function parseResult(value: unknown): Result {
     criteria: parseCriteria(r.criteria),
     raterReviews: parseRaterReviews(r.rater_reviews),
     estimate: parseEstimate(r.estimate),
+    pronunciationReplay:
+      r.pronunciation_replay == null
+        ? null
+        : list(r.pronunciation_replay).map((value) => {
+            const clip = record(value);
+            const start = num(clip.start);
+            const end = num(clip.end);
+            if (start >= end) throw new DataError("contract");
+            return {
+              answerId: string(clip.answer_id),
+              part: part(clip.part),
+              word: string(clip.word),
+              start,
+              end,
+            };
+          }),
   };
 }
 

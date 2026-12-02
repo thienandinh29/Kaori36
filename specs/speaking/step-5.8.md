@@ -11,7 +11,7 @@ A panel with the four IELTS criteria as tabs, each part in **its own unit**, nev
 - **Lexical resource (LR):** lexical diversity (MTLD), the share of words above B1, words the list does not know, the words repeated most.
 - **Grammatical range and accuracy (GRA):** grammar hints per 100 words, and the missing -s/-ed endings per 100 words **apart** (they may be pronunciation
   or the recogniser).
-- **Pronunciation (P):** "not measured on free speech" with a link to the Phát âm page; the pronunciation feature marks read-aloud sounds only.
+- **Pronunciation (P):** a link to Phát âm for read-aloud practice. Step 5.12 adds replay clips to this tab for the owner after a finished mock.
 Each part has **"Xem ví dụ"**: the answers where it shows most (up to 3), each a button that scrolls to that answer, with its sentence, hints and pause
 strip (step 5.7). Each tab has **a button that practises the weakest answer for that criterion** (guided practice, step 5.4b). Numbers are shown as
 numbers: no colour says good or bad.
