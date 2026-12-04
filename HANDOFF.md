@@ -4,14 +4,14 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 4 Dec 2026, Speaking 5.14 on `feat/speaking-pronunciation-replay`, based on `origin/main` at `c93d38a` (#189).
+**Last updated:** 4 Dec 2026, Speaking 5.14 on `feat/speaking-pronunciation-validation`, based on `origin/main` at `c93d38a` (#189).
 
 ## Just finished
 
-- **Speaking 5.14 latency:** two confirmed synthetic clips took 2:28 and 4:07 for the pronunciation stage alone under memory pressure. The full 18-answer transcription sample totalled 5:53. See `evals/baselines/speaking-pronunciation-timing-1.json`.
+- **Speaking 5.14 regression:** the 18-answer synthetic rerun had 2.4% word error and took 8:24 in Whisper. The built-in checks caught 3/6 planted errors. LLM language feedback had 75% precision and recall. Twelve confirmed recordings scored in 4:53 with a raw mean of 86.1, and two of three sound substitution pairs ordered correctly. The first band estimate failed validation. The retry used ASR errors to justify the ranges. See `evals/baselines/speaking-full-regression-1.json`.
 
 - **Speaking 5.14 (4 Dec, owner approved):** finished mocks can queue confirmed recordings for a local pronunciation experiment. It reports raw phone closeness with coverage and opens a replayed word in the dictionary for a new read-aloud take. The mean has no independent comparison on real recordings yet.
-- **Speaking 5.12** (`step-5.12.md`, local branch `feat/speaking-pronunciation-replay`): after a finished mock, the owner's Phát âm tab
+- **Speaking 5.12** (`step-5.12.md`, local branch `feat/speaking-pronunciation-validation`): after a finished mock, the owner's Phát âm tab
   offers up to three clips where the local recogniser was uncertain about a word. The 0.50 probability cutoff selects clips for review.
   Usefulness on real recordings still waits on the owner and a rater.
 - **CP4b step 2** (`step-4.3g.md`, migration 0057): Reading practice, timed Reading and whole-passage Listening return eligible explanations after answering. The flag hides the explanation for that learner. Migration 0057 stores trap codes and flags. The full API suite passed 2,727 tests with 26 skips after a Windows test-ID workaround. The 325 web unit tests, six focused phone-size tests and live proxy check passed. Three wider browser failures and a smoke-script failure are recorded in the step page. Both approved questions in the committed bank have disputed `item_ok` labels, so neither serves on a fresh database.

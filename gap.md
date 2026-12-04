@@ -42,7 +42,7 @@ the owner's request for it; fix them in one small pull request, each to what the
 | G8 (closed) | `dolater.md` "Last updated 20 Nov" and old counts; `specs/listening-reading/tasks.md` and `specs/speaking/tasks.md` top checklists lagged the built steps | Updated `dolater.md` date, Reading counts, and `.env.example`/Speaking notes; ticked built items in both `tasks.md` files |
 
 ## 3. Known gaps in what is measured (never close these by wording)
-- **Speaking 5.14:** the original-audio mean is raw model closeness over aligned phones from confirmed transcripts. The relationship between that mean and a rater's pronunciation judgement on actual learner recordings is unmeasured. See the step spec for measured coverage.
+- **Speaking 5.14:** the original-audio mean covered 12/18 recordings in the synthetic rerun. The paired scorer tied `sheep` and `ship` against the same target. Agreement with a pronunciation rater on learner recordings is unmeasured. The 5.11 retry also used ASR errors in its grading rationale. See `evals/baselines/speaking-full-regression-1.json`.
 - **Speaking 5.12:** low recogniser confidence selects clips for replay. The replay cutoff and the usefulness of the clips
   on the owner's real recordings have no independent measurement.
 - **CP2b has a runner and a 100-case draft** (`specs/listening-reading/step-4.2g.md`). The controls, the

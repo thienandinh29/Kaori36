@@ -24,6 +24,7 @@
 - [x] 5.11 a trial band range from an LLM for three criteria, owner only, measured against the rater (`step-5.11.md`, 28 Nov; owner's decision to change the rule)
 - [x] 5.12 replay clips where word recognition was uncertain, after a finished mock, owner only (`step-5.12.md`)
 - [x] 5.14 confirm original recordings, show the experimental raw mean and coverage, and link replayed words to read-aloud practice
+- [x] 5.14 rerun the 18-answer synthetic mock, measure detections and scorer timings, and record three planted sound comparisons
 - [x] 5.10 a rater marks a kept test through the portal; the owner reads it and enters it in the progress study (`step-5.10.md`, 28 Nov; needs a trained rater to use)
 - [x] 5.9 báo lỗi, fillers in the sentence, the word that follows the audio (`step-5.9.md`, 28 Nov)
 - [x] 5.8 the four criteria as plain numbers with examples, practice and the trend (`step-5.8.md`, 28 Nov)

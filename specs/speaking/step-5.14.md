@@ -50,3 +50,49 @@ The script checks the synthetic reference before running the live phone analysis
 docker cp apps/api/app/speaking/pronunciation_trial.py projectq-worker-1:/tmp/nodetrail-pronunciation-timing.py
 Get-Content scripts/speaking-pronunciation-timing.py -Raw | docker exec -i projectq-worker-1 python - /tmp/speaking-flite-audio --pronunciation-file /tmp/nodetrail-pronunciation-timing.py --answer p1-1-3 --answer p2-closing
 ```
+
+## Full synthetic regression rerun
+
+Rerun all 18 authored questions using the same Flite audio and the newer feedback filter. Keep the four planted language
+errors, two acoustic fluency events and three clean control answers fixed. Count app and AI detections against the planted
+targets, and record false language corrections on both planted and clean answers. Measure word error rate and split
+transcription, feedback and pronunciation timings. A missed issue due to a changed transcript remains an end-to-end miss.
+
+For the original-audio trial, score only full answer transcripts that match their known synthetic input after spelling
+normalisation. Report coverage over all 18 answers. Separately compare each of three synthetic clean-word/substitution
+pairs against the same expected word. Count a pair as ordered correctly only when the clean take receives a strictly
+higher raw mean. Missing pairs and ties stay visible. This is sensitivity to planted substitutions, not a learner band
+or a test of whether the score agrees with a trained examiner.
+
+The 4 Dec rerun transcribed all 18 answers in 504.17 seconds of Whisper calls (21.80 seconds median, 8.06–76.03 seconds
+observed range). Word error rate was 2.4% (95% answer bootstrap interval 1.3–3.3%, 613 reference words). The built-in
+checks caught three of six planted issues, including both fluency events and one of four language errors. The LLM caught
+three of four language errors and made one false correction, for 75% recall and precision. Both left all three clean
+controls alone. Whisper changed `traffics` to `traffic` before either language check could assess it.
+
+All 12 transcript-confirmed recordings scored in 293.25 seconds, with a median of 11.17 seconds per recording and an
+observed range of 5.03–94.67 seconds. The raw average was 86.1 across 732 aligned sounds and 222 scored words, from 12 of
+18 recordings and 609 recognised words in the whole test. Two of the three planted sound pairs received the expected
+ordering. `Sheep` and `ship` both scored 100 against `sheep`. The pairs tested the raw score with the expected word
+supplied, while the mock scored original audio after checking the transcript. The timings cover individual worker
+stages. Upload, learner review and the user-visible wait were outside the measurement.
+
+The first estimate failed validation twice. The retry gave experimental ranges of 6.0–6.5 for fluency/coherence and
+vocabulary, and 5.5–6.5 for grammar. It blamed the speaker for ASR substitutions and deletions. Numeric agreement with
+a trained rater remains unmeasured. Gateway telemetry recorded six feedback and four estimate calls, including internal
+retries, with a combined estimated cost of US$0.034680. See `evals/baselines/speaking-full-regression-1.json` for the
+per-answer timings, detection counts, intervals and examples.
+
+To reproduce, use `scripts/speaking-feedback-simulation.py` from `e7e4e0f` and `apps/api/app/speaking/feedback.py` from
+`1ccd2c8`. Render the mock and paired WAVs in an API environment with FFmpeg/Flite using the fixture's `--render` and
+the validation script's `--render`, respectively. Copy the WAV directories, both Python files from those commits, the
+validation script, `pronunciation_trial.py` and migration 0058 into the worker. With the ASR, phone, phonemiser,
+LanguageTool and model services configured, use the following commands. The first command prints an isolated database
+name and uses the fixture's US$0.05 daily cap. The second command uses that database and checks words before scoring.
+
+```powershell
+$run = docker exec projectq-worker-1 python /tmp/validation.py --fixture-script /tmp/fixture.py --audio-dir /tmp/mock-wavs --repeat-with-feedback /tmp/feedback.py
+$simulationDatabase = ($run | Where-Object { $_ -match '"simulation_database"' } | Select-Object -First 1 | ConvertFrom-Json).simulation_database
+docker exec projectq-worker-1 python /tmp/validation.py --fixture-script /tmp/fixture.py --database $simulationDatabase --migration /tmp/0058.sql --pronunciation-file /tmp/pronunciation_trial.py
+docker exec projectq-worker-1 python /tmp/validation.py --fixture-script /tmp/fixture.py --audio-dir /tmp/pair-wavs --pronunciation-file /tmp/pronunciation_trial.py
+```

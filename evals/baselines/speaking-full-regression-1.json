@@ -1,0 +1,599 @@
+{
+  "date": "2026-12-04",
+  "basis": "Synthetic Flite rehearsal, t01, Parts 1?3. Authored plants and controls; no independent IELTS rater.",
+  "source": {
+    "mock_fixture_commit": "e7e4e0f",
+    "feedback_filter_commit": "1ccd2c8",
+    "pronunciation_branch_commit": "84d3020"
+  },
+  "transcription": {
+    "word_error": {
+      "answers": 18,
+      "reference_words": 613,
+      "wer": 0.024,
+      "low": 0.013,
+      "high": 0.033,
+      "per_answer": [
+        {
+          "answer_id": "p1-1-1",
+          "reference_words": 61,
+          "edits": 1,
+          "wer": 0.016
+        },
+        {
+          "answer_id": "p1-1-2",
+          "reference_words": 63,
+          "edits": 3,
+          "wer": 0.048
+        },
+        {
+          "answer_id": "p1-1-3",
+          "reference_words": 15,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-1-4",
+          "reference_words": 15,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-2-1",
+          "reference_words": 13,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-2-2",
+          "reference_words": 15,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-2-3",
+          "reference_words": 16,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-2-4",
+          "reference_words": 15,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-3-1",
+          "reference_words": 16,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-3-2",
+          "reference_words": 12,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p1-3-3",
+          "reference_words": 14,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p2-long",
+          "reference_words": 132,
+          "edits": 4,
+          "wer": 0.03
+        },
+        {
+          "answer_id": "p2-closing",
+          "reference_words": 62,
+          "edits": 1,
+          "wer": 0.016
+        },
+        {
+          "answer_id": "p3-1",
+          "reference_words": 60,
+          "edits": 2,
+          "wer": 0.033
+        },
+        {
+          "answer_id": "p3-2",
+          "reference_words": 15,
+          "edits": 0,
+          "wer": 0.0
+        },
+        {
+          "answer_id": "p3-3",
+          "reference_words": 64,
+          "edits": 2,
+          "wer": 0.031
+        },
+        {
+          "answer_id": "p3-4",
+          "reference_words": 11,
+          "edits": 2,
+          "wer": 0.182
+        },
+        {
+          "answer_id": "p3-5",
+          "reference_words": 14,
+          "edits": 0,
+          "wer": 0.0
+        }
+      ]
+    },
+    "interval_method": "95% answer bootstrap",
+    "service_timing": {
+      "total_ms": 504170,
+      "median_ms": 21795.5,
+      "minimum_ms": 8064,
+      "maximum_ms": 76033
+    },
+    "per_answer_ms": {
+      "p1-1-1": 31788,
+      "p1-1-2": 15887,
+      "p1-1-3": 15899,
+      "p1-1-4": 11280,
+      "p1-2-1": 8064,
+      "p1-2-2": 16526,
+      "p1-2-3": 11441,
+      "p1-2-4": 76033,
+      "p1-3-1": 50835,
+      "p1-3-2": 33019,
+      "p1-3-3": 19967,
+      "p2-long": 47200,
+      "p2-closing": 24128,
+      "p3-1": 60001,
+      "p3-2": 12833,
+      "p3-3": 25678,
+      "p3-4": 20715,
+      "p3-5": 22876
+    }
+  },
+  "detection": {
+    "plants": [
+      {
+        "answer": "p1-1-1",
+        "criterion": "grammar",
+        "plant": "the shops near our building is open",
+        "built_in_detected": false,
+        "llm_detected": true
+      },
+      {
+        "answer": "p2-long",
+        "criterion": "vocabulary",
+        "plant": "did a decision",
+        "built_in_detected": false,
+        "llm_detected": true
+      },
+      {
+        "answer": "p2-long",
+        "criterion": "fluency",
+        "plant": "um",
+        "built_in_detected": true,
+        "llm_detected": null
+      },
+      {
+        "answer": "p2-long",
+        "criterion": "fluency",
+        "plant": "2.8 s inserted silence; observed 3.15 s",
+        "built_in_detected": true,
+        "llm_detected": null
+      },
+      {
+        "answer": "p3-3",
+        "criterion": "grammar",
+        "plant": "I am agree",
+        "built_in_detected": true,
+        "llm_detected": true
+      },
+      {
+        "answer": "p3-3",
+        "criterion": "vocabulary",
+        "plant": "traffics (ASR wrote traffic)",
+        "built_in_detected": false,
+        "llm_detected": false
+      }
+    ],
+    "built_in_recall": {
+      "count": 3,
+      "total": 6,
+      "rate": 0.5,
+      "wilson_95": [
+        0.1876,
+        0.8124
+      ]
+    },
+    "built_in_language_recall": {
+      "count": 1,
+      "total": 4,
+      "rate": 0.25,
+      "wilson_95": [
+        0.0456,
+        0.6994
+      ]
+    },
+    "llm_language_recall": {
+      "count": 3,
+      "total": 4,
+      "rate": 0.75,
+      "wilson_95": [
+        0.3006,
+        0.9544
+      ]
+    },
+    "llm_language_precision": {
+      "count": 3,
+      "total": 4,
+      "rate": 0.75,
+      "wilson_95": [
+        0.3006,
+        0.9544
+      ]
+    },
+    "clean_answers": [
+      "p1-1-2",
+      "p2-closing",
+      "p3-1"
+    ],
+    "built_in_clean_false_flag_rate": {
+      "count": 0,
+      "total": 3,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "llm_clean_false_flag_rate": {
+      "count": 0,
+      "total": 3,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.5615
+      ]
+    },
+    "false_llm_correction": {
+      "answer": "p1-1-1",
+      "quoted": "is open late, is convenient when we get home from work",
+      "reason": "Whisper had omitted which, which the audio contained."
+    },
+    "criteria_output": {
+      "fluency": {
+        "speech_rate": 197.97,
+        "pauses_inside_per_minute": 0.0,
+        "pauses_between_per_minute": 0.33,
+        "long_pauses": 1,
+        "fillers_per_100_words": 0.16,
+        "repeats_per_100_words": 0.0,
+        "longest_run_words": 101
+      },
+      "vocabulary": {
+        "mtld": 106.546,
+        "beyond_b1_share": 0.014,
+        "unknown_share": 0.014,
+        "words": 437
+      },
+      "grammar": {
+        "hints_per_100_words": 0.23,
+        "endings_per_100_words": 0.0,
+        "words": 438
+      }
+    },
+    "interval_method": "Descriptive 95% Wilson intervals on the observed counts, without a population accuracy claim."
+  },
+  "pronunciation": {
+    "audio_trial": {
+      "summary": {
+        "available": true,
+        "consent": "speaking-pronunciation-trial-v1",
+        "average": 86.1,
+        "recorded": 18,
+        "scored": 12,
+        "words": 222,
+        "transcribed_words": 609,
+        "phones": 732
+      },
+      "confirmed_answers": [
+        "p1-1-3",
+        "p1-1-4",
+        "p1-2-1",
+        "p1-2-2",
+        "p1-2-3",
+        "p1-2-4",
+        "p1-3-1",
+        "p1-3-2",
+        "p1-3-3",
+        "p2-closing",
+        "p3-2",
+        "p3-5"
+      ],
+      "unconfirmed_answers": [
+        "p1-1-1",
+        "p1-1-2",
+        "p2-long",
+        "p3-1",
+        "p3-3",
+        "p3-4"
+      ],
+      "elapsed_ms": 293245,
+      "per_recording_timing": {
+        "total_ms": 293168,
+        "median_ms": 11168.5,
+        "minimum_ms": 5033,
+        "maximum_ms": 94665
+      },
+      "per_recording": [
+        {
+          "answer": "p1-1-3",
+          "audio_seconds": 3.52,
+          "pronunciation_ms": 94665,
+          "result": [
+            "done",
+            {
+              "sum": 3616,
+              "words": 15,
+              "phones": 41
+            }
+          ]
+        },
+        {
+          "answer": "p1-1-4",
+          "audio_seconds": 4.33,
+          "pronunciation_ms": 54164,
+          "result": [
+            "done",
+            {
+              "sum": 3961,
+              "words": 15,
+              "phones": 47
+            }
+          ]
+        },
+        {
+          "answer": "p1-2-1",
+          "audio_seconds": 4.92,
+          "pronunciation_ms": 40990,
+          "result": [
+            "done",
+            {
+              "sum": 4923,
+              "words": 13,
+              "phones": 55
+            }
+          ]
+        },
+        {
+          "answer": "p1-2-2",
+          "audio_seconds": 4.74,
+          "pronunciation_ms": 17941,
+          "result": [
+            "done",
+            {
+              "sum": 4620,
+              "words": 15,
+              "phones": 55
+            }
+          ]
+        },
+        {
+          "answer": "p1-2-3",
+          "audio_seconds": 4.58,
+          "pronunciation_ms": 12974,
+          "result": [
+            "done",
+            {
+              "sum": 3653,
+              "words": 16,
+              "phones": 45
+            }
+          ]
+        },
+        {
+          "answer": "p1-2-4",
+          "audio_seconds": 4.96,
+          "pronunciation_ms": 8476,
+          "result": [
+            "done",
+            {
+              "sum": 4239,
+              "words": 15,
+              "phones": 50
+            }
+          ]
+        },
+        {
+          "answer": "p1-3-1",
+          "audio_seconds": 5.58,
+          "pronunciation_ms": 8028,
+          "result": [
+            "done",
+            {
+              "sum": 5662,
+              "words": 16,
+              "phones": 60
+            }
+          ]
+        },
+        {
+          "answer": "p1-3-2",
+          "audio_seconds": 3.75,
+          "pronunciation_ms": 5033,
+          "result": [
+            "done",
+            {
+              "sum": 3139,
+              "words": 12,
+              "phones": 40
+            }
+          ]
+        },
+        {
+          "answer": "p1-3-3",
+          "audio_seconds": 4.7,
+          "pronunciation_ms": 9363,
+          "result": [
+            "done",
+            {
+              "sum": 3686,
+              "words": 14,
+              "phones": 43
+            }
+          ]
+        },
+        {
+          "answer": "p2-closing",
+          "audio_seconds": 16.99,
+          "pronunciation_ms": 25594,
+          "result": [
+            "done",
+            {
+              "sum": 16662,
+              "words": 62,
+              "phones": 187
+            }
+          ]
+        },
+        {
+          "answer": "p3-2",
+          "audio_seconds": 5.31,
+          "pronunciation_ms": 8843,
+          "result": [
+            "done",
+            {
+              "sum": 4341,
+              "words": 15,
+              "phones": 58
+            }
+          ]
+        },
+        {
+          "answer": "p3-5",
+          "audio_seconds": 4.63,
+          "pronunciation_ms": 7097,
+          "result": [
+            "done",
+            {
+              "sum": 4517,
+              "words": 14,
+              "phones": 51
+            }
+          ]
+        }
+      ]
+    },
+    "substitution_pairs": [
+      {
+        "expected": "three",
+        "substitution": "tree",
+        "control": {
+          "mean": 76.33,
+          "phones": 3
+        },
+        "control_ms": 63614,
+        "planted": {
+          "mean": 71.0,
+          "phones": 3
+        },
+        "planted_ms": 25178
+      },
+      {
+        "expected": "sheep",
+        "substitution": "ship",
+        "control": {
+          "mean": 100.0,
+          "phones": 3
+        },
+        "control_ms": 18049,
+        "planted": {
+          "mean": 100.0,
+          "phones": 3
+        },
+        "planted_ms": 26053
+      },
+      {
+        "expected": "thin",
+        "substitution": "tin",
+        "control": {
+          "mean": 54.0,
+          "phones": 3
+        },
+        "control_ms": 13676,
+        "planted": {
+          "mean": 47.67,
+          "phones": 3
+        },
+        "planted_ms": 14998
+      }
+    ],
+    "strict_ordering": {
+      "count": 2,
+      "total": 3,
+      "rate": 0.6667,
+      "wilson_95": [
+        0.2077,
+        0.9385
+      ]
+    },
+    "ties": 1,
+    "learner_accuracy": null
+  },
+  "experimental_grade": {
+    "first_status": "failed",
+    "first_failure": "Two DeepSeek responses failed the estimate schema.",
+    "retry_status": "done",
+    "retry_ms": 10866,
+    "ranges": {
+      "fc": [
+        6.0,
+        6.5
+      ],
+      "lr": [
+        6.0,
+        6.5
+      ],
+      "gra": [
+        5.5,
+        6.5
+      ]
+    },
+    "pronunciation_range": null,
+    "overall_range": null,
+    "comparison_with_rater": null,
+    "wrong_rationale": [
+      {
+        "answer": "p3-4",
+        "reference": "Tourism can push up rents",
+        "machine_transcript": "Terrorism can push up rents",
+        "rationale": "Lexical error attributed to the speaker."
+      },
+      {
+        "answer": "p3-3",
+        "reference": "Spending should reflect",
+        "machine_transcript": "should reflect",
+        "rationale": "Missing subject attributed to the speaker."
+      },
+      {
+        "answer": "p1-2-4",
+        "reference": "I enjoy quieter music now. When I was a teenager",
+        "machine_transcript": "I enjoy quieter music now, when I was a teenager",
+        "rationale": "Machine punctuation used as grammar evidence."
+      }
+    ]
+  },
+  "gateway_usage": {
+    "speaking_estimate": {
+      "attempts": 4,
+      "total_ms": 16273,
+      "estimated_usd": 0.020152
+    },
+    "speaking_feedback": {
+      "attempts": 6,
+      "total_ms": 14695,
+      "estimated_usd": 0.014528
+    }
+  }
+}
