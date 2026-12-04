@@ -1,0 +1,45 @@
+{
+  "kind": "synthetic_local_latency",
+  "date": "2026-12-04",
+  "asr_model": "Whisper small.en, CPU int8, four threads",
+  "observed_available_host_gib": [0.12, 0.16],
+  "earlier_full_mock": {
+    "method": "Elapsed from answer saved to transcript stored per answer, from the earlier isolated 18-answer synthetic mock.",
+    "answers": 18,
+    "audio_seconds": 191.16,
+    "transcription_seconds_sum": 353.26,
+    "per_answer_seconds_median": 16.01,
+    "per_answer_seconds_observed_range": [6.454, 44.645]
+  },
+  "live_service_samples": [
+    {
+      "answer": "p1-1-3",
+      "audio_seconds": 3.52,
+      "transcription_ms": 32146,
+      "pronunciation_ms": 147514,
+      "total_ms": 179660,
+      "phone_calls_ms": [105305, 41409],
+      "aligned_words": 15,
+      "aligned_phones": 41
+    },
+    {
+      "answer": "p2-closing",
+      "audio_seconds": 16.99,
+      "transcription_ms": 33548,
+      "pronunciation_ms": 247000,
+      "total_ms": 280548,
+      "phone_calls_ms": [33403, 41998, 29896, 28813, 60965, 49146],
+      "aligned_words": 62,
+      "aligned_phones": 187
+    },
+    {
+      "answer": "p3-2",
+      "audio_seconds": 5.31,
+      "transcription_ms": 37322,
+      "pronunciation_ms": null,
+      "note": "The probe was stopped after two complete timings."
+    }
+  ],
+  "exclusions": ["browser upload", "worker queue", "owner review and confirmation"],
+  "full_mock_pronunciation_seconds": null
+}

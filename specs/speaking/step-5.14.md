@@ -29,3 +29,24 @@ including at least one answer from each part. The raw mean was 86.5 across 337 a
 4/18 recording coverage and 609 words in the full machine transcript. An earlier run timed out on the longer Part 2
 answer during build activity. The retry used six-second groups. These figures are deterministic coverage and model
 outputs on one synthetic fixture. See `evals/baselines/speaking-pronunciation-trial-1.json`.
+
+## Local latency measurement
+
+The earlier isolated mock stored transcripts for 18 answers with 191.16 seconds of synthetic audio. The time from saving
+each answer to storing its transcript totalled 353.26 seconds, with a median of 16.01 seconds per answer and an observed
+range of 6.454–44.645 seconds. The worker was invoked immediately after saving each answer in that run.
+
+In the fresh service probe (4 Dec), the 3.52-second Part 1 answer took 32.146 seconds to transcribe and 147.514 seconds
+to analyse for pronunciation. The 16.99-second Part 2 closing answer took 33.548 and 247.000 seconds respectively.
+The probe stopped after two complete timings and one additional completed transcription. Available host memory sampled
+during the run was 0.12–0.16 GiB. The two transient browser-test servers from the previous task were closed after the
+initial memory sample. Browser upload, background job backlog, review and confirmation times, and the full mock's
+pronunciation runtime were outside the measurement. See `evals/baselines/speaking-pronunciation-timing-1.json`.
+
+With the saved synthetic Flite fixtures copied to the worker, this command reproduces the two complete service timings.
+The script checks the synthetic reference before running the live phone analysis:
+
+```powershell
+docker cp apps/api/app/speaking/pronunciation_trial.py projectq-worker-1:/tmp/nodetrail-pronunciation-timing.py
+Get-Content scripts/speaking-pronunciation-timing.py -Raw | docker exec -i projectq-worker-1 python - /tmp/speaking-flite-audio --pronunciation-file /tmp/nodetrail-pronunciation-timing.py --answer p1-1-3 --answer p2-closing
+```

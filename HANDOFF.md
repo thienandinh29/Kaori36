@@ -8,6 +8,8 @@ wins; fix this page.
 
 ## Just finished
 
+- **Speaking 5.14 latency:** two confirmed synthetic clips took 2:28 and 4:07 for the pronunciation stage alone under memory pressure. The full 18-answer transcription sample totalled 5:53. See `evals/baselines/speaking-pronunciation-timing-1.json`.
+
 - **Speaking 5.14 (4 Dec, owner approved):** finished mocks can queue confirmed recordings for a local pronunciation experiment. It reports raw phone closeness with coverage and opens a replayed word in the dictionary for a new read-aloud take. The mean has no independent comparison on real recordings yet.
 - **Speaking 5.12** (`step-5.12.md`, local branch `feat/speaking-pronunciation-replay`): after a finished mock, the owner's Phát âm tab
   offers up to three clips where the local recogniser was uncertain about a word. The 0.50 probability cutoff selects clips for review.
