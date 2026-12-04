@@ -79,8 +79,9 @@ quotes checked to be exact substrings of the transcript. The model never hears t
 - **Uncertain words:** where Whisper and the phone recogniser (phase 3, no language model, so it keeps learner errors better)
   disagree on a word, the word is marked uncertain and gets no grammar feedback. Built after 5.3 if the 20 typed references
   show Whisper hiding errors.
-- **Pronunciation:** phase 3 marks read-aloud prompts. In a finished free-speech mock, the owner can try replaying parts where
-  the recogniser was uncertain about a transcribed word (5.12). Free speech has no phone marks or pronunciation band from the app.
+- **Pronunciation:** phase 3 marks read-aloud prompts. In a finished free-speech mock, the owner can replay uncertain clips
+  (5.12), open the intended word for a new read-aloud take, and request an experimental raw mean across aligned phones from
+  original recordings after confirming their transcripts (5.14). Show coverage and keep unconfirmed recordings unscored.
 
 ## The band (owner's decision, changed 27 Nov 2026)
 IELTS Speaking has four criteria (Fluency and Coherence, Lexical Resource, Grammatical Range and Accuracy, Pronunciation). There is

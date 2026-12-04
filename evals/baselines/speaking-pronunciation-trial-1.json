@@ -1,0 +1,17 @@
+{
+  "kind": "synthetic_service_smoke",
+  "date": "2026-12-04",
+  "source": "Previously recorded 18-answer Flite mock. Four complete transcripts were checked against their synthetic input and selected for this probe.",
+  "scored_answers": [
+    {"question": "p1-1-3", "words": 15, "phones": 41, "closeness_sum": 3616},
+    {"question": "p2-closing", "words": 62, "phones": 187, "closeness_sum": 16662},
+    {"question": "p3-2", "words": 15, "phones": 58, "closeness_sum": 4341},
+    {"question": "p3-5", "words": 14, "phones": 51, "closeness_sum": 4517}
+  ],
+  "recorded_answers": 18,
+  "transcribed_words": 609,
+  "scored_words": 106,
+  "scored_phones": 337,
+  "closeness_average": 86.5,
+  "accuracy_reference": null
+}

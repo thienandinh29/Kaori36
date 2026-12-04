@@ -113,6 +113,11 @@ the trace.
 - Speaking pronunciation replay trial (owner approved 2 Dec 2026, step 5.12): after a finished mock, the owner can replay
   passages where the local recogniser was uncertain about a transcribed word. The tab describes recogniser uncertainty
   and possible recording noise. The trial produces no phone marks, band or mastery evidence and uses the existing audio retention.
+- Speaking original-audio pronunciation trial (owner explicitly approved 4 Dec 2026, step 5.14): after a finished mock,
+  the owner can confirm each answer's transcript and request an experimental average of raw sound closeness across its
+  aligned audio. Show recording, word and phone coverage. Unconfirmed or unalignable audio stays unscored. This exception
+  gives no IELTS pronunciation band, accent grade, per-sound verdict, or mastery evidence. Audio stays local and follows
+  existing retention and deletion.
 - Progress is measured by independent tests (`progress_tests`, touched only by `app/progress/`), never by NodeTrail's own
   estimates.
 
@@ -176,5 +181,5 @@ offered to real learners without a privacy review. History: `docs/archive/contes
 - Content without a trusted, licence-checked source.
 - A band from a model alone shown as a fact, as a point, as an overall band or as evidence (the labelled trial range of step 5.11 is the only exception).
 - Real exam passages or past papers (copyrighted).
-- A native-like or accent score; marking free-speech pronunciation.
+- A native-like or accent score and free-speech pronunciation marks outside the owner-only raw-average trial.
 - A mobile app (the web app works on a phone), payment, login (until testers need it).

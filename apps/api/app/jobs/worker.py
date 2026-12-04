@@ -252,6 +252,7 @@ def loop(
         process_next_essay,
         requeue_stuck_essays,
     )
+    from app.speaking import pronunciation_trial
     from app.speaking.estimate_job import process_next_estimate
     from app.speaking.estimate_job import requeue_stuck as requeue_estimates
     from app.speaking.feedback_job import process_next_feedback, requeue_stuck
@@ -282,6 +283,23 @@ def loop(
     purged_at = 0.0
     analyse = recording_analyser(settings)
     transcribe = transcriber(settings, grammar)
+    if settings.tts_url and settings.pronunciation_url:
+        from functools import partial
+
+        from app.pronunciation.analysis import service_score
+        from app.pronunciation.canonical import phone_set
+        from app.vocabulary.importer import espeak_ipa
+
+        pronunciation_trial.requeue(database_url)
+        score_mock = partial(
+            pronunciation_trial.process_next,
+            database_url,
+            partial(espeak_ipa, settings.tts_url),
+            service_score(settings.pronunciation_url),
+            phone_set(settings.pronunciation_dir / "model-phones.txt"),
+        )
+    else:
+        score_mock = None
     own_model = writing_model(settings)  # Reading tests taken elsewhere (step 4.3d)
     while True:
         try:
@@ -298,6 +316,8 @@ def loop(
                 continue  # the model's feedback on a Speaking answer (step 5.3b)
             if process_next_estimate(database_url, own_model):
                 continue  # the trial range for a whole test (step 5.11)
+            if score_mock is not None and score_mock():
+                continue
             if process_next_rewrite(database_url, grammar):
                 continue
             if process_next_own_test(database_url, own_model):

@@ -24,7 +24,7 @@ from app.pronunciation.quality import check
 from app.services import speaking_rating
 from app.services.backend import learner_uuid
 from app.services.recordings import RETENTION
-from app.speaking import criteria
+from app.speaking import criteria, pronunciation_trial
 from app.speaking import estimate as estimating
 from app.speaking import reports as reporting
 from app.speaking.estimate_job import answers_of
@@ -156,6 +156,7 @@ class SpeakingTests:
         transcripts: bool = False,
         testers_may_record: bool = False,
         limits: DailyLimits | None = None,
+        pronunciation_trial_available: bool = False,
     ) -> None:
         self.pool = pool
         # Invited testers (step 5.5): they record only while the owner's switch is on (set after the
@@ -163,6 +164,7 @@ class SpeakingTests:
         self.testers_may_record = testers_may_record
         self.limits = limits
         self.transcripts = transcripts  # a recogniser is configured (ASR_URL, step 5.1)
+        self.pronunciation_trial_available = pronunciation_trial_available
         self.tests: dict[str, Loaded] = load_tests(folder)
         self.owners = {learner_uuid(x.strip()) for x in draft_learners.split(",") if x.strip()}
         self.clock = clock
@@ -648,6 +650,9 @@ class SpeakingTests:
                 else None
             ),
             "rater_reviews": marked,
+            "pronunciation_trial": (
+                self.pronunciation_trial_state(learner_id, sitting_id) if trial else None
+            ),
             "estimate": self._estimate(learner, sitting, finished is not None),
             "summary": pooled(
                 [
@@ -657,6 +662,59 @@ class SpeakingTests:
                 ]
             ),
         }
+
+    def _pronunciation_owner(self, learner_id: str, sitting_id: str) -> tuple[UUID, UUID]:
+        learner = learner_uuid(learner_id)
+        if learner not in self.owners:
+            raise HTTPException(403, "Thử nghiệm chỉ dành cho chủ dự án.")
+        return learner, _uuid(sitting_id, "bài thi")
+
+    def _pronunciation_rows(
+        self, conn: psycopg.Connection[Any], learner: UUID, sitting: UUID
+    ) -> list[Any]:
+        if not conn.execute(
+            "select 1 from speaking_tests where id=%s and learner_id=%s and mode='exam' "
+            "and finished_at is not null",
+            (sitting, learner),
+        ).fetchone():
+            raise HTTPException(404, "Không tìm thấy bài thi đã hoàn thành.")
+        return conn.execute(
+            "select id, pronunciation_trial_status, "
+            "audio is not null and (delete_after is null or delete_after > now()) "
+            "and quality->'problems'='[]' and transcript_status='done' "
+            "and jsonb_array_length(coalesce(transcript->'words','[]'))>0 as eligible, "
+            "jsonb_array_length(coalesce(transcript->'words','[]')), pronunciation_trial_result "
+            "from speaking_answers where sitting_id=%s order by recorded_at, id",
+            (sitting,),
+        ).fetchall()
+
+    def pronunciation_trial_state(self, learner_id: str, sitting_id: str) -> dict[str, Any]:
+        learner, sitting = self._pronunciation_owner(learner_id, sitting_id)
+        with self.pool().connection() as conn:
+            rows = self._pronunciation_rows(conn, learner, sitting)
+        return pronunciation_trial.summary(rows, self.pronunciation_trial_available)
+
+    def request_pronunciation_trial(
+        self, learner_id: str, sitting_id: str, consent: str, answer_ids: list[UUID]
+    ) -> dict[str, Any]:
+        learner, sitting = self._pronunciation_owner(learner_id, sitting_id)
+        if not self.pronunciation_trial_available:
+            raise HTTPException(503, "Dịch vụ phân tích phát âm chưa được bật.")
+        if consent != pronunciation_trial.CONSENT:
+            raise HTTPException(422, "Hãy xác nhận các bản chép trước khi phân tích.")
+        with self.pool().connection() as conn:
+            rows = self._pronunciation_rows(conn, learner, sitting)
+            allowed = {row[0] for row in rows if row[2]}
+            if not set(answer_ids) <= allowed:
+                raise HTTPException(409, "Có bản ghi hoặc bản chép chưa sẵn sàng.")
+            conn.execute(
+                "update speaking_answers set pronunciation_trial_status='queued' "
+                "where sitting_id=%s and id=any(%s) "
+                "and (pronunciation_trial_status is null or pronunciation_trial_status='failed')",
+                (sitting, answer_ids),
+            )
+            rows = self._pronunciation_rows(conn, learner, sitting)
+        return pronunciation_trial.summary(rows, True)
 
     def _attach_feedback(self, learner: UUID, answers: list[dict[str, Any]]) -> None:
         """Each answer's AI feedback state (step 5.3b): `status` none, queued, working, done or

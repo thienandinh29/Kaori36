@@ -2,6 +2,10 @@
 import { DataError, record, string } from "@/lib/decode";
 import { parseCriteria, type Criteria } from "./criteria";
 import { parseEstimate, type EstimateState } from "./estimate";
+import {
+  parsePronunciationTrial,
+  type PronunciationTrial,
+} from "./pronunciation-trial";
 
 export type Part = 1 | 2 | 3;
 
@@ -254,6 +258,7 @@ export interface Result {
   estimate: EstimateState | null;
   /** Step 5.12: null outside the owner-only trial. */
   pronunciationReplay: PronunciationReplay[] | null;
+  pronunciationTrial: PronunciationTrial | null;
 }
 export interface MicCheck {
   ok: boolean;
@@ -693,6 +698,10 @@ export function parseResult(value: unknown): Result {
               end,
             };
           }),
+    pronunciationTrial:
+      r.pronunciation_trial == null
+        ? null
+        : parsePronunciationTrial(r.pronunciation_trial),
   };
 }
 

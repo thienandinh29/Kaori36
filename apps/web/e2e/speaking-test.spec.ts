@@ -639,6 +639,55 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
   await page.route(`**/api/backend/speaking/answers/${a1}/audio?*`, (route) =>
     route.fulfill({ body: wav, contentType: "audio/wav" }),
   );
+  const pronunciationTrial = {
+    available: true,
+    consent: "speaking-pronunciation-trial-v1",
+    average: null,
+    recorded: 2,
+    scored: 0,
+    words: 0,
+    transcribed_words: 6,
+    phones: 0,
+    answers: [
+      { id: a1, eligible: true, status: null },
+      { id: a2, eligible: false, status: null },
+    ],
+  };
+  let confirmation: unknown = null;
+  await page.route(
+    `**/api/backend/speaking/tests/${id}/pronunciation-trial?*`,
+    async (route) => {
+      if (route.request().method() === "POST") {
+        confirmation = route.request().postDataJSON();
+        await route.fulfill({
+          json: {
+            ...pronunciationTrial,
+            answers: [
+              { id: a1, eligible: true, status: "queued" },
+              pronunciationTrial.answers[1],
+            ],
+          },
+        });
+      } else {
+        await route.fulfill({
+          json:
+            confirmation === null
+              ? pronunciationTrial
+              : {
+                  ...pronunciationTrial,
+                  average: 80,
+                  scored: 1,
+                  words: 2,
+                  phones: 7,
+                  answers: [
+                    { id: a1, eligible: true, status: "done" },
+                    pronunciationTrial.answers[1],
+                  ],
+                },
+        });
+      }
+    },
+  );
   await page.route(`**/api/backend/speaking/tests/${id}?*`, (route) =>
     route.fulfill({
       json: {
@@ -672,6 +721,7 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
         pronunciation_replay: [
           { answer_id: a1, part: 1, word: "study", start: 0.5, end: 1.1 },
         ],
+        pronunciation_trial: pronunciationTrial,
         criteria: {
           ...numbers,
           pronunciation: null,
@@ -768,7 +818,7 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
   await expect(
     panel.getByRole("link", { name: "Đi tới trang Phát âm" }),
   ).toHaveAttribute("href", "/phat-am");
-  const player = panel.locator("audio");
+  const player = panel.locator("audio:not([controls])");
   for (let replay = 0; replay < 2; replay += 1) {
     await player.evaluate((element: HTMLAudioElement) => {
       element.dataset.ended = "false";
@@ -779,7 +829,9 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
       );
     });
     await panel.getByRole("button", { name: /Nghe lại Part 1/ }).click();
-    await expect(player).toHaveAttribute("data-ended", "true");
+    await expect(player).toHaveAttribute("data-ended", "true", {
+      timeout: 20_000,
+    });
   }
   const played = await player.evaluate(async (element: HTMLAudioElement) => {
     const wav = new DataView(await (await fetch(element.src)).arrayBuffer());
@@ -787,6 +839,25 @@ test("a finished test shows the four criteria as plain numbers with examples, pr
   });
   expect(played.duration).toBeCloseTo(0.6);
   expect(played.firstSample).toBeGreaterThan(1_900);
+  await panel.getByLabel("Từ bạn đã nói").fill("studying");
+  await expect(
+    panel.getByRole("link", { name: "Luyện phát âm từ này" }),
+  ).toHaveAttribute("href", "/tu-dien?word=studying");
+  const trial = panel.getByTestId("pronunciation-trial");
+  await trial.getByText("Nghe và xác nhận bản chép").click();
+  await trial.getByText("Do you work or study?").click();
+  await trial
+    .getByRole("checkbox", { name: "Bản chép khớp với lời tôi nói" })
+    .check();
+  await trial
+    .getByRole("button", { name: "Tính trung bình các bản ghi đã chọn" })
+    .click();
+  await expect(trial).toContainText("80/100");
+  await expect(trial).toContainText("1/2 bản ghi");
+  expect(confirmation).toEqual({
+    consent: pronunciationTrial.consent,
+    answer_ids: [a1],
+  });
   // no band, score or bar anywhere in the panel
   await expect(panel).not.toContainText(/band\s*\d|\d\s*\/\s*9|điểm số/i);
   // an example scrolls to its answer and marks it

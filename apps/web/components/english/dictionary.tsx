@@ -13,8 +13,8 @@ const t = vi.english.dictionary;
 const WAIT_MS = 250; // search once typing pauses
 
 /** Dictionary search over NodeTrail's word list (specs/vocabulary/step-dictionary.md). */
-export function Dictionary() {
-  const [text, setText] = useState("");
+export function Dictionary({ initial = "" }: { initial?: string }) {
+  const [text, setText] = useState(dictionaryQuery(initial));
   const [found, setFound] = useState<DictionaryResult | null>(null);
   const [error, setError] = useState<unknown>(null);
   const [attempt, setAttempt] = useState(0);

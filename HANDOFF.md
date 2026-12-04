@@ -4,9 +4,11 @@ The state of the work for whoever picks it up next. **Update it at the end of ev
 the sections below, do not append history (history goes in `PLAN.md`, "Log"). If this page disagrees with `PLAN.md`, `PLAN.md`
 wins; fix this page.
 
-**Last updated:** 2 Dec 2026, based on `origin/main` at `c93d38a` (#189, CP4b step 2).
+**Last updated:** 4 Dec 2026, Speaking 5.14 on `feat/speaking-pronunciation-replay`, based on `origin/main` at `c93d38a` (#189).
 
 ## Just finished
+
+- **Speaking 5.14 (4 Dec, owner approved):** finished mocks can queue confirmed recordings for a local pronunciation experiment. It reports raw phone closeness with coverage and opens a replayed word in the dictionary for a new read-aloud take. The mean has no independent comparison on real recordings yet.
 - **Speaking 5.12** (`step-5.12.md`, local branch `feat/speaking-pronunciation-replay`): after a finished mock, the owner's Phát âm tab
   offers up to three clips where the local recogniser was uncertain about a word. The 0.50 probability cutoff selects clips for review.
   Usefulness on real recordings still waits on the owner and a rater.

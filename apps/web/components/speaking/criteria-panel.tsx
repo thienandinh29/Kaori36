@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { encodeWav, RATE } from "@/lib/pronunciation/wav";
 import type { Criteria, CriteriaExample } from "@/lib/speaking/criteria";
 import type { PronunciationReplay } from "@/lib/speaking/exam";
@@ -19,6 +19,12 @@ function ReplayClip({ clip, url }: { clip: PronunciationReplay; url: string }) {
   const recording = useRef<string | null>(null);
   const request = useRef<AbortController | null>(null);
   const [failed, setFailed] = useState(false);
+  const [word, setWord] = useState(
+    clip.word.replace(/^[^a-z]+|[^a-z]+$/gi, ""),
+  );
+  const practiceWord = /^[a-z][a-z'-]{0,39}$/i.test(word.trim())
+    ? word.trim()
+    : "";
   const time = t.pronunciationReplayTime(clip.start, clip.end);
   const label = `${t.partQuestion(clip.part)} · ${time}`;
 
@@ -81,6 +87,21 @@ function ReplayClip({ clip, url }: { clip: PronunciationReplay; url: string }) {
         {t.pronunciationReplayAudio(label)}
       </button>
       <audio ref={player} preload="none" />
+      <p>
+        <label>
+          {t.pronunciationTrial.word}{" "}
+          <input
+            value={word}
+            onChange={(e) => setWord(e.target.value)}
+            maxLength={40}
+          />
+        </label>{" "}
+        {practiceWord && (
+          <Link href={{ pathname: "/tu-dien", query: { word: practiceWord } }}>
+            {t.pronunciationTrial.practise}
+          </Link>
+        )}
+      </p>
       {failed && (
         <p role="status" className="en-muted small">
           {t.pronunciationReplayFailed}
@@ -99,6 +120,7 @@ export function CriteriaPanel({
   busy,
   pronunciationReplay,
   audioUrl,
+  pronunciationSummary,
 }: {
   criteria: Criteria;
   /** Scrolls to an answer on the page. */
@@ -108,6 +130,7 @@ export function CriteriaPanel({
   busy: boolean;
   pronunciationReplay: PronunciationReplay[] | null;
   audioUrl: (answerId: string) => string;
+  pronunciationSummary?: ReactNode;
 }) {
   const [tab, setTab] = useState<Tab>(
     criteria.answers > 0 ? "fluency" : "pronunciation",
@@ -176,6 +199,7 @@ export function CriteriaPanel({
       </div>
       {tab === "pronunciation" ? (
         <div data-testid="criteria-pronunciation">
+          {pronunciationSummary}
           {pronunciationReplay === null ? (
             <p>{t.pronunciationText}</p>
           ) : (

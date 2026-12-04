@@ -69,6 +69,7 @@ import {
 } from "@/lib/speaking/practice";
 import { parseTrend, type Trend } from "@/lib/speaking/criteria";
 import { parseEstimate, type EstimateState } from "@/lib/speaking/estimate";
+import { parsePronunciationTrial } from "@/lib/speaking/pronunciation-trial";
 import {
   parseAnswerSaved,
   parseMicCheck,
@@ -907,6 +908,33 @@ export function englishClient(fetcher: Fetch = (...a) => fetch(...a)) {
       const q = new URLSearchParams({ learner_id: learnerId });
       return parseResult(
         await request(`speaking/tests/${encodeURIComponent(sittingId)}?${q}`),
+      );
+    },
+    async speakingPronunciationTrial(
+      learnerId: string,
+      sittingId: string,
+      signal?: AbortSignal,
+    ) {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      return parsePronunciationTrial(
+        await request(
+          `speaking/tests/${encodeURIComponent(sittingId)}/pronunciation-trial?${q}`,
+          { signal },
+        ),
+      );
+    },
+    async requestSpeakingPronunciationTrial(
+      learnerId: string,
+      sittingId: string,
+      consent: string,
+      answerIds: string[],
+    ) {
+      const q = new URLSearchParams({ learner_id: learnerId });
+      return parsePronunciationTrial(
+        await post(
+          `speaking/tests/${encodeURIComponent(sittingId)}/pronunciation-trial?${q}`,
+          { consent, answer_ids: answerIds },
+        ),
       );
     },
     /** Step 5.3b: ask for the model's feedback on an answer's transcript (after the notice). */

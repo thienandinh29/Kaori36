@@ -19,6 +19,7 @@ import type { Trend } from "@/lib/speaking/criteria";
 import { buildMarks } from "@/lib/speaking/inline";
 import { FeedbackBlock } from "./answer-feedback";
 import { CriteriaPanel } from "./criteria-panel";
+import { PronunciationTrialPanel } from "./pronunciation-trial-panel";
 import { makeExaminer } from "./examiner";
 import { InlineText } from "./inline-text";
 import { PauseStrip } from "./pause-strip";
@@ -455,6 +456,17 @@ export function ExamResult({ sittingId }: { sittingId: string }) {
             busy={improving !== null}
             pronunciationReplay={result.pronunciationReplay}
             audioUrl={(id) => client.speakingAudioUrl(learner, id)}
+            pronunciationSummary={
+              result.pronunciationTrial && (
+                <PronunciationTrialPanel
+                  key={result.id}
+                  initial={result.pronunciationTrial}
+                  questions={result.questions}
+                  learner={learner}
+                  sitting={result.id}
+                />
+              )
+            }
           />
         )}
       {result.estimate && result.finished_at !== null && (

@@ -1632,6 +1632,38 @@ export const vi = {
       pronunciationReplayAudio: (label: string) => `Nghe lại ${label}`,
       pronunciationReplayFailed:
         "Không phát được đoạn ghi âm. Bạn có thể thử lại.",
+      pronunciationTrial: {
+        title: "Độ gần âm trung bình (thử nghiệm)",
+        intro:
+          "So sánh âm trên bản ghi gốc với bản chép bạn xác nhận, xử lý trên máy chủ NodeTrail. Chỉ số này không phải band IELTS.",
+        noAverage: "Chưa có số liệu",
+        average: (v: number) => `${v.toLocaleString("vi-VN")}/100`,
+        coverage: (
+          scored: number,
+          recorded: number,
+          words: number,
+          total: number,
+          phones: number,
+        ) =>
+          `${scored}/${recorded} bản ghi · ${words}/${total} từ đã chép · ${phones} âm`,
+        pending: "Đang phân tích các bản ghi bạn đã xác nhận…",
+        off: "Dịch vụ phân tích phát âm chưa được bật.",
+        review: "Nghe và xác nhận bản chép",
+        confirmHelp:
+          "Chỉ chọn câu có bản chép khớp với lời bạn nói. Bạn có thể để trống câu máy chép sai hoặc không nghe rõ.",
+        confirm: "Bản chép khớp với lời tôi nói",
+        submit: "Tính trung bình các bản ghi đã chọn",
+        unavailable: "Bản ghi hoặc bản chép chưa sẵn sàng.",
+        status: {
+          queued: "Đang chờ phân tích",
+          working: "Đang phân tích",
+          done: "Đã tính các âm căn chỉnh được",
+          unscored: "Chưa tính được các âm của bản ghi này",
+          failed: "Phân tích chưa thành công. Bạn có thể thử lại.",
+        },
+        word: "Từ bạn đã nói",
+        practise: "Luyện phát âm từ này",
+      },
       seeExamples: "Xem ví dụ",
       noExamples: "Chưa có ví dụ nào cho mục này.",
       practiceWeakest: (what: string) => `Luyện lại câu yếu nhất: ${what}`,

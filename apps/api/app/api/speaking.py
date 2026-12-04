@@ -2,6 +2,7 @@
 their own session (header `X-Tester-Session`) while the owner's switch is on."""
 
 from typing import Any
+from uuid import UUID
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from fastapi.concurrency import run_in_threadpool
@@ -42,6 +43,10 @@ class ReportIn(BaseModel):
 class FeedbackIn(BaseModel):
     model_config = ConfigDict(extra="forbid")
     consent: str = Field(min_length=1, max_length=40)  # the notice's version (step 5.3b)
+
+
+class PronunciationTrialIn(FeedbackIn):
+    answer_ids: list[UUID] = Field(min_length=1, max_length=40)
 
 
 async def _body(request: Request, limit: int) -> bytes | None:
@@ -166,6 +171,18 @@ def create_router(service: SpeakingTests) -> APIRouter:
         session: str | None = SESSION,
     ) -> dict[str, Any]:
         return service.request_estimate(learner_id, sitting_id, body.consent, session)
+
+    @router.get("/speaking/tests/{sitting_id}/pronunciation-trial")
+    def pronunciation_trial(sitting_id: str, learner_id: str = LEARNER) -> dict[str, Any]:
+        return service.pronunciation_trial_state(learner_id, sitting_id)
+
+    @router.post("/speaking/tests/{sitting_id}/pronunciation-trial", status_code=202)
+    def request_pronunciation_trial(
+        sitting_id: str, body: PronunciationTrialIn, learner_id: str = LEARNER
+    ) -> dict[str, Any]:
+        return service.request_pronunciation_trial(
+            learner_id, sitting_id, body.consent, body.answer_ids
+        )
 
     @router.get("/speaking/answers/{answer_id}/feedback")
     def feedback_state(

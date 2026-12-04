@@ -191,6 +191,7 @@ def create_app(
                 transcripts=bool(settings.asr_url),
                 testers_may_record=settings.testers_may_record,
                 limits=tester_limits,
+                pronunciation_trial_available=bool(settings.pronunciation_url and settings.tts_url),
             )
         )
     )
